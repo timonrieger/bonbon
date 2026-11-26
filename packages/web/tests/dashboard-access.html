@@ -62,7 +62,7 @@
     const comparison = () => root.querySelector('[aria-labelledby="monthly-comparison"]')?.textContent;
     const selectedMonthLabel = () => root.querySelector('[aria-live="polite"]')?.textContent;
     const chf = (amount, signDisplay = 'auto') =>
-      new Intl.NumberFormat('de-CH', { style:'currency', currency:'CHF', signDisplay }).format(amount);
+      `CHF ${new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay }).format(amount)}`;
 
     defaults.baseUrl = 'https://api.invalid';
     defaults.fetch = async (input, init) => {

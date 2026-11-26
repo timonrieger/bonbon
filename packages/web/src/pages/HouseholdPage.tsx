@@ -19,6 +19,7 @@ import {
 } from '@/api';
 import { requestPrivateResource } from '@/api/privateQuery';
 import { useSessionMutation, useSessionSignal } from '@/components/AuthenticatedSession';
+import { buttonStyles } from '@/components/buttonStyles';
 import { HouseholdReceiptList, useHouseholdReceiptList } from '@/components/HouseholdReceiptList';
 import { ReceiptUploadSection } from '@/components/ReceiptUploadSection';
 import {
@@ -272,7 +273,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
             leave.reset();
             setShowLeaveDialog(true);
           }}
-          className="mt-3 block rounded border border-red-300 px-3 py-2 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50"
+          className={`${buttonStyles.dangerOutline} mt-3 block`}
         >
           Haushalt verlassen
         </button>
@@ -305,9 +306,12 @@ function HouseholdContent({ householdId }: { householdId: string }) {
         {members.data && members.data.members.length > 0 && (
           <ul className="divide-y divide-gray-200 rounded border border-gray-200">
             {members.data.members.map((member) => (
-              <li key={member.user_id} className="flex justify-between gap-4 px-3 py-2 text-sm">
-                <span>{member.display_name}</span>
-                <div className="flex flex-wrap items-center justify-end gap-3">
+              <li
+                key={member.user_id}
+                className="flex flex-col gap-2 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+              >
+                <span className="min-w-0 break-words">{member.display_name}</span>
+                <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                   <span className="text-gray-600">{householdRoleLabel(member.role)}</span>
                   {isOwner && user?.userId !== undefined && member.user_id !== user.userId && (
                     <>
@@ -318,7 +322,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
                           transferButtonRef.current = event.currentTarget;
                           setSelectedMember(member);
                         }}
-                        className="text-sm underline"
+                        className={buttonStyles.text}
                       >
                         Haushaltsleitung übergeben
                       </button>
@@ -329,7 +333,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
                           removeMemberButtonRef.current = event.currentTarget;
                           setMemberToRemove(member);
                         }}
-                        className="text-sm text-red-700 underline"
+                        className={buttonStyles.dangerText}
                       >
                         Mitglied entfernen
                       </button>
@@ -370,7 +374,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
           triggerRef={leaveButtonRef}
           confirmLabel="Haushalt verlassen"
           pendingLabel="Wird verlassen…"
-          confirmClassName="rounded bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+          confirmClassName={buttonStyles.danger}
         />
       )}
       {selectedMember && (
@@ -390,7 +394,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
           triggerRef={transferButtonRef}
           confirmLabel="Haushaltsleitung übergeben"
           pendingLabel="Wird übergeben…"
-          confirmClassName="rounded bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          confirmClassName={buttonStyles.primary}
         />
       )}
       {memberToRemove && (
@@ -409,7 +413,7 @@ function HouseholdContent({ householdId }: { householdId: string }) {
           triggerRef={removeMemberButtonRef}
           confirmLabel="Mitglied entfernen"
           pendingLabel="Wird entfernt…"
-          confirmClassName="rounded bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+          confirmClassName={buttonStyles.danger}
         />
       )}
     </div>
@@ -549,7 +553,7 @@ function ConfirmDialog({
           type="button"
           disabled={isPending}
           onClick={close}
-          className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+          className={buttonStyles.secondary}
         >
           Abbrechen
         </button>
@@ -592,7 +596,7 @@ function InviteCodeSection({ householdId }: { householdId: string }) {
         type="button"
         onClick={() => inviteMutation.mutate()}
         disabled={inviteMutation.isPending}
-        className="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 disabled:opacity-50"
+        className={buttonStyles.secondary}
       >
         {inviteMutation.isPending ? 'Wird erstellt…' : 'Einladungscode erstellen'}
       </button>
@@ -610,11 +614,7 @@ function InviteCodeSection({ householdId }: { householdId: string }) {
             <code className="select-all rounded bg-gray-100 px-2 py-1 font-mono">
               {invite.code}
             </code>
-            <button
-              type="button"
-              onClick={copyInviteCode}
-              className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-100"
-            >
+            <button type="button" onClick={copyInviteCode} className={buttonStyles.secondary}>
               Code kopieren
             </button>
           </div>
