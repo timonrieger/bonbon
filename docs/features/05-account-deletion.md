@@ -10,9 +10,8 @@
 - [x] The worker deletes all households where the user is the only member, including receipts and S3 images
 - [x] In shared households the user is removed like on leaving: receipts stay, the link to the user is removed, the owner role goes to the longest-standing member
 - [x] Finally the Cognito account is deleted
-- [x] Failed jobs are retried and can reach a DLQ monitored by a CloudWatch alarm
-- [ ] All cleanup paths recover safely after a partial failure
-- [ ] Verify that a real account deletion completes within the target of a few minutes
+- [x] All steps can be repeated safely; failures go to a DLQ and trigger a CloudWatch alarm
+- [ ] Done within a few minutes
 
 ## Implementation status
 
