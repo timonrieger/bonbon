@@ -111,6 +111,7 @@ def test_receipt_api_concurrency_is_higher_only_on_dev(template: dict[str, Any])
         ("/households/0b8e6b9a-3c1f-4e1e-9a57-0f6a1c2b3d4e/receipts", True),
         ("/assets/index-BX3k9a1F.js", False),
         ("/assets/index-C1d2e3F4.css", False),
+        ("/assets/pdf.worker.min-CIqJB0yW.mjs", False),
         ("/favicon.ico", False),
     ],
 )

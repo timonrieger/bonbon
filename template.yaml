@@ -821,9 +821,10 @@ Resources:
       Name: !Sub bonbon-${Stage}
       Platform: WEB
       # Client-side routes (BrowserRouter) aren't files: every path without a file extension
-      # serves index.html with status 200, and the router takes over.
+      # serves index.html with status 200, and the router takes over. Every extension the
+      # build emits must be in the exclusion list, e.g. `mjs` for the pdf.js worker.
       CustomRules:
-        - Source: "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>"
+        - Source: "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|mjs|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>"
           Target: /index.html
           Status: "200"
 
