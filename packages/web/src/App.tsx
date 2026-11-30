@@ -2,6 +2,7 @@ import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router';
 import { AuthenticatedSession } from '@/components/AuthenticatedSession';
+import { buttonStyles } from '@/components/buttonStyles';
 import { DeleteAccountDialog } from '@/components/DeleteAccountDialog';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { HomePage } from '@/pages/HomePage';
@@ -24,20 +25,23 @@ function App({ setDeletionAccepted }: { setDeletionAccepted: (accepted: boolean)
 
   return (
     <div className="mx-auto max-w-3xl p-4">
-      <header className="mb-6 flex items-center justify-between">
-        <Link to="/" className="text-xl font-semibold">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/"
+          className="rounded text-xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
           Bonbon
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <button
             ref={deleteButtonRef}
             type="button"
             onClick={() => setShowDeleteDialog(true)}
-            className="text-sm text-gray-400 underline hover:text-gray-700"
+            className={buttonStyles.dangerText}
           >
             Konto löschen
           </button>
-          <button type="button" onClick={signOut} className="text-sm underline">
+          <button type="button" onClick={signOut} className={buttonStyles.text}>
             Abmelden
           </button>
         </div>
@@ -82,7 +86,7 @@ export function Bonbon() {
         <div className="mx-auto max-w-3xl px-4">
           <button
             type="button"
-            className="text-sm underline"
+            className={buttonStyles.text}
             onClick={() => setDeletionAccepted(false)}
           >
             Meldung schliessen
