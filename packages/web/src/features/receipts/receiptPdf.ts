@@ -1,8 +1,34 @@
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { ContentType } from '@/api';
 import { formatBytes, MAX_UPLOAD_BYTES } from './receiptImage';
 
 export function isPdfCandidate(file: File): boolean {
   return file.type === ContentType.ApplicationPdf || file.name.toLowerCase().endsWith('.pdf');
+}
+
+async function countPages(file: File, signal: AbortSignal): Promise<number> {
+  // pdf.js is loaded only for a PDF selection and parses in its own worker.
+  const pdfjs = await import('pdfjs-dist').catch(() => {
+    throw new Error('Die PDF-Prüfung konnte nicht gestartet werden.');
+  });
+  signal.throwIfAborted();
+  pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+  const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  const cancel = () => void task.destroy();
+  signal.addEventListener('abort', cancel, { once: true });
+  try {
+    return (await task.promise).numPages;
+  } catch (error) {
+    signal.throwIfAborted();
+    throw new Error(
+      error instanceof Error && error.name === 'PasswordException'
+        ? 'Verschlüsselte oder passwortgeschützte PDFs werden nicht unterstützt.'
+        : 'Das PDF konnte nicht gelesen werden. Bitte wähle ein gültiges PDF.'
+    );
+  } finally {
+    signal.removeEventListener('abort', cancel);
+    void task.destroy();
+  }
 }
 
 export async function validateReceiptPdf(file: File, signal: AbortSignal): Promise<void> {
@@ -21,36 +47,8 @@ export async function validateReceiptPdf(file: File, signal: AbortSignal): Promi
     );
   }
 
-  // Vite bundles the parser in this worker, which is loaded only for a PDF selection.
-  let worker: Worker;
-  try {
-    worker = new Worker(new URL('./receiptPdf.worker.ts', import.meta.url), { type: 'module' });
-  } catch {
-    throw new Error('Die PDF-Prüfung konnte nicht gestartet werden.');
-  }
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  let abort: (() => void) | undefined;
-  try {
-    await new Promise<void>((resolve, reject) => {
-      abort = () => reject(signal.reason);
-      signal.addEventListener('abort', abort, { once: true });
-      timeout = setTimeout(
-        () => reject(new Error('Die PDF-Prüfung dauert zu lange. Bitte wähle ein anderes PDF.')),
-        10_000
-      );
-      worker.onmessage = ({ data }: MessageEvent<string | null>) => {
-        if (data === null) resolve();
-        else reject(new Error(data));
-      };
-      worker.onerror = (event) => {
-        event.preventDefault();
-        reject(new Error('Die PDF-Prüfung konnte nicht gestartet werden.'));
-      };
-      worker.postMessage(file);
-    });
-  } finally {
-    worker.terminate();
-    clearTimeout(timeout);
-    if (abort) signal.removeEventListener('abort', abort);
-  }
+  const pages = await countPages(file, signal);
+  signal.throwIfAborted();
+  if (pages === 0) throw new Error('Das PDF enthält keine Seite.');
+  if (pages > 1) throw new Error('Das PDF darf nur eine Seite enthalten.');
 }

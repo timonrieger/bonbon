@@ -46,20 +46,16 @@ The core of the architecture: the upload ends in S3, everything after runs async
 
 **Browser memory:** The 5 MB file limit bounds compressed bytes. Decoding can allocate a much larger bitmap before resizing. Test long and high-resolution receipts on memory-constrained mobile devices.
 
-**PDF support (#59, team decision by Timon):** The browser validates a single page
-with the actual PDF page tree in a dedicated, on-demand `@pdfme/pdf-lib` 6.2.8
-worker. This MIT-licensed parser includes a fix for unbounded growth of
-decoded stream buffers. The browser checks that the final `startxref` and
-`%%EOF` identify a complete cross-reference table and trailer or a complete
-cross-reference stream, including after incremental updates.
-It rejects empty, oversized, encrypted, multi-page, and unparseable files before
-creating a receipt. Missing and generic MIME types are accepted for a `.pdf`
-candidate only after parsing. The worker is terminated when the selection
-changes, the session ends, or the validation deadline expires. The 5 MiB input
-limit and deadline do not guarantee a hard memory bound. These checks detect
-incomplete revisions and invalid page counts. They do not validate every
-object reference or page content, establish PDF conformance or safety, or
-guarantee Textract compatibility.
+**PDF support (#59, [decision](https://github.com/timonrieger/bonbon/issues/59#issuecomment-7125085501)):**
+The browser reads the page count with Mozilla's `pdfjs-dist` before it creates a
+receipt. pdf.js is loaded only when a PDF is selected and parses in its own
+worker. The browser rejects empty, oversized, encrypted, multi-page and
+unreadable files. Missing and generic MIME types are accepted for a `.pdf`
+file. Parsing is cancelled when the selection changes or the session ends.
+pdf.js tolerates damaged files and trusts the page tree's `/Count`, so this is a
+best-effort check, not a conformance or safety check. A PDF that gets through
+and that Textract rejects ends up `failed` through the existing worker
+handling.
 
 PDFs are uploaded unchanged as `application/pdf`, without image compression,
 conversion, or page splitting. Unsupported documents reaching Textract use the
@@ -105,19 +101,14 @@ resets the preview while keeping the keyboard control mounted.
   rejected with the upload button disabled. Stored S3 bytes were not independently
   compared with the original, and mobile browser rendering was not separately
   tested.
-- The updated [PDF browser fixture](../../packages/web/tests/receipt-pdf.html)
-  reported `PASS (14 groups)` in the developer's browser. It uses the real PDF
-  parser with simulated API and S3 responses, including a byte-for-byte check of
-  the simulated PDF PUT. Run it with `mise run //packages/web:dev` at
-  `/tests/receipt-pdf.html`. The existing receipt-image and dashboard-access
-  fixtures passed before the latest corrections.
-- `mise run check` passed with 194 backend tests. TypeScript, lint, the production
-  build, and the updated PDF fixture build also passed. Thirteen cases passed
-  directly against the built PDF worker. The production worker measures 532.84 kB
-  before transport compression and loads on demand. The manifest, lockfile, and
-  installed parser agree on `@pdfme/pdf-lib@6.2.8`. The React peer warning from
-  `@xstate/react` and the low-severity `fast-xml-parser` advisory through Amplify
-  Storage were already present on `origin/main`.
+- The [PDF browser fixture](../../packages/web/tests/receipt-pdf.html) runs the
+  real pdf.js parser with simulated API and S3 responses, including a
+  byte-for-byte check of the simulated PDF PUT. It covers a cross-reference
+  stream with a PNG predictor, trailing bytes after `%%EOF`, incremental
+  updates, and multi-page, encrypted, empty, oversized and malformed files. Run
+  it with `mise run //packages/web:dev` at `/tests/receipt-pdf.html`. On
+  2026-11-30 the upload and validation groups passed in headless Chrome. The
+  run stops at the expired-URL preview fallback, tracked in #78.
 
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified receipt upload to S3, automatic refresh of the household receipt list, asynchronous Textract processing, and automatic status polling.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.
