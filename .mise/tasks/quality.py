@@ -18,7 +18,8 @@ the total is NOT scored against the sum of items (discounts, Cumulus, Pfand and 
 them differ legitimately).
 
 Inputs live in tests/data/:
-  <name>.json            the raw Textract AnalyzeExpense response
+  <name>.json            the Textract AnalyzeExpense response, stripped of personal data by the
+                         scrub-receipts pre-commit hook
   <name>.expected.json   ground truth: store, purchase_date, total_rappen, items[{name, category}]
 
 It uses the worker's own categorize() (so it can't drift from the deployed behavior) with the

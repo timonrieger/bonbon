@@ -11,7 +11,7 @@
 - [x] Show possible duplicate and missing purchase date hints in the list and detail view (#30)
 - [x] Monthly totals are computed in SQL at query time (`GROUP BY` month, category, store), so corrections, deletions and date changes are reflected immediately ([decisions/0006](../decisions/0006-postgresql-on-rds.md))
 - [x] Duplicates are excluded from all totals
-- [ ] Totals are current within a few seconds of a change
+- [x] Totals are current within a few seconds of a change (2–3 s after a correction, manual test on 2026-11-29)
 
 ## Implementation status
 
@@ -19,14 +19,24 @@
 - **UI** (`DashboardPage.tsx`, #8, #10): month navigation, six-month trend chart, charts per category and per store for the selected month.
 - The dashboard shares the household access query with the household and receipt pages. It verifies access on entry before showing cached reports. A confirmed access denial hides the dashboard and evicts cached private data for that household.
 - **Receipt UI:** `HouseholdPage.tsx` composes `HouseholdReceiptList`, which renders the receipts in API order and links to `ReceiptPage.tsx`. Its companion hook owns the month filter and list polling. The list opens with all months and can be filtered by month using the API's purchase-date and upload-date rules. Uploads and corrections invalidate all cached list variants for that household. The detail view shows the original image and receipt items. Both views flag possible duplicates separately from the processing status and explicitly label missing purchase dates. The list labels the upload timestamp separately.
+- **Receipt item pagination (#62):** The read-only detail table shows up to 20 items per page in receipt order. Longer lists show «Zurück», the page number and «Weiter». Changing receipts or households, saving a correction or cancelling one returns to page 1. If a refreshed list shrinks, the current page moves back to the last available page as needed.
 - **Previous-month comparison** (#63): The dashboard starts on the current month. It shows spending for the selected month and the preceding calendar month, plus the signed difference in CHF and as a percentage of the previous total. The CHF difference remains visible when the previous total is zero, including months without receipts. The API gives the same zero total for both cases, so the UI explains why the percentage is unavailable.
 - **Open in the dashboard UI:** receipt count for the month and the receipt list placeholder.
 
 ## Verification
 
+- For #62, the developer confirmed `PASS (7 groups)` in the receipt pagination browser fixture on desktop and mobile. It covers page sizes and boundaries, row order and amounts, keyboard focus, correction and navigation resets, shorter refresh responses, and household access revocation with a late response. The existing `receipt-image.html` and `dashboard-access.html` fixtures also passed.
 - To run the local [dashboard access browser fixture](../../packages/web/tests/dashboard-access.html), start `mise run //packages/web:dev` and open `/tests/dashboard-access.html`. It uses mocked responses and covers previous-month totals, positive and negative changes, and the zero baseline.
 - Month selection, duplicate and missing-date hints, and list refresh after uploads and corrections (#30) were checked locally in Chromium with mocked responses.
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified that the dashboard reflected the [receipt category correction](02-extraction-categorization.md#verification).
+- On 2026-11-29, a manual MVP walkthrough on the live `bonbon-dev` stack (commit `eee099b`) verified:
+  - Uploads switch from «In Bearbeitung» to «Verarbeitet» without a reload.
+  - Uploading the same file again ends as «Duplikat» and doesn't count towards the totals.
+  - Totals per category and per store match the receipts.
+  - The month filter and the upload-month rule for receipts without a purchase date work.
+  - The six-month trend shows months without spending as 0.
+  - The detail view loads the original image and the items.
+  - A category correction showed up in the dashboard after 2–3 s.
 
 ## API
 

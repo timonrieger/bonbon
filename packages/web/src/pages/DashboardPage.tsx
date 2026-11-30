@@ -13,6 +13,7 @@ import {
   YAxis
 } from 'recharts';
 import { getMonthlyReport, getSpendingTrend, type MonthlyReport } from '@/api';
+import { buttonStyles } from '@/components/buttonStyles';
 import { readHouseholdResource } from '@/features/households/householdAccess';
 import { useHouseholdAccess } from '@/features/households/useHouseholdAccess';
 
@@ -34,11 +35,11 @@ function formatRappenAsChf(value: TooltipValueType | undefined) {
 }
 
 function formatChf(value: number, signDisplay: Intl.NumberFormatOptions['signDisplay'] = 'auto') {
-  return new Intl.NumberFormat('de-CH', {
-    style: 'currency',
-    currency: 'CHF',
+  return `CHF ${new Intl.NumberFormat('de-CH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
     signDisplay
-  }).format(value / 100);
+  }).format(value / 100)}`;
 }
 
 const percentFormat = new Intl.NumberFormat('de-CH', {
@@ -180,7 +181,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
             type="button"
             aria-label="Vorheriger Monat"
             onClick={() => changeMonth(-1)}
-            className="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100"
+            className={buttonStyles.icon}
           >
             ←
           </button>
@@ -192,7 +193,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
             aria-label="Nächster Monat"
             onClick={() => changeMonth(1)}
             disabled={selectedMonth >= currentMonth}
-            className="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className={buttonStyles.icon}
           >
             →
           </button>
@@ -229,11 +230,8 @@ function DashboardContent({ householdId }: { householdId: string }) {
         </article>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section
-          aria-labelledby="monthly-spending"
-          className="rounded border border-gray-200 p-4 md:col-span-2"
-        >
+      <div className="grid grid-cols-1 gap-4">
+        <section aria-labelledby="monthly-spending" className="rounded border border-gray-200 p-4">
           <div className="mb-4">
             <h2 id="monthly-spending" className="font-semibold">
               Ausgaben pro Monat
@@ -289,7 +287,10 @@ function DashboardContent({ householdId }: { householdId: string }) {
               aria-label={`Ausgaben nach Kategorie für ${displayedMonth}, in CHF`}
               className="mt-3"
             >
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer
+                width="100%"
+                height={Math.max(160, categoryData.length * 44 + 40)}
+              >
                 <BarChart
                   data={categoryData}
                   layout="vertical"
@@ -297,7 +298,13 @@ function DashboardContent({ householdId }: { householdId: string }) {
                 >
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis type="number" tickFormatter={formatRappenAsChf} />
-                  <YAxis type="category" dataKey="category" width={112} />
+                  <YAxis
+                    type="category"
+                    dataKey="category"
+                    width={156}
+                    interval={0}
+                    tick={{ fontSize: 12 }}
+                  />
                   <Tooltip formatter={(value) => formatRappenAsChf(value)} />
                   <Bar dataKey="total_rappen" fill="#16a34a" name="Ausgaben" />
                 </BarChart>
@@ -324,7 +331,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
               aria-label={`Ausgaben nach Supermarkt für ${displayedMonth}, in CHF`}
               className="mt-3"
             >
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={Math.max(160, storeData.length * 44 + 40)}>
                 <BarChart
                   data={storeData}
                   layout="vertical"
@@ -332,7 +339,13 @@ function DashboardContent({ householdId }: { householdId: string }) {
                 >
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis type="number" tickFormatter={formatRappenAsChf} />
-                  <YAxis type="category" dataKey="store" width={112} />
+                  <YAxis
+                    type="category"
+                    dataKey="store"
+                    width={156}
+                    interval={0}
+                    tick={{ fontSize: 12 }}
+                  />
                   <Tooltip formatter={(value) => formatRappenAsChf(value)} />
                   <Bar dataKey="total_rappen" fill="#f97316" name="Ausgaben" />
                 </BarChart>
@@ -341,10 +354,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
           )}
         </section>
 
-        <section
-          aria-labelledby="receipt-list"
-          className="rounded border border-gray-200 p-4 md:col-span-2"
-        >
+        <section aria-labelledby="receipt-list" className="rounded border border-gray-200 p-4">
           <h2 id="receipt-list" className="font-semibold">
             Kassenzettel
           </h2>

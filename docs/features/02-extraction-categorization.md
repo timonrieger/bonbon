@@ -22,7 +22,9 @@
   - Each item row edits `name`, `quantity`, `unit_price_rappen`, `amount_rappen` and `category`. The form uses the choices from `listCategories`.
   - Validates fields locally and sends the generated `ReceiptCorrection` shape to `onSave`. Prices are entered in CHF and sent in integer Rappen, including negative amounts.
   - A refetch of the same receipt keeps unsaved edits.
-- `src/pages/ReceiptPage.tsx` mounts the form for processed (`done`) receipts and saves through `updateReceipt`. The response updates the detail cache and invalidates the household's receipt lists, monthly reports and trends.
+  - Correction mode includes every receipt item, regardless of the read-only table pagination (#62).
+- The receipt detail header offers the correction action for accessible, processed (`done`) receipts. It opens the form in the items section and focuses the store field. Cancelling or saving returns focus to the header action.
+- `src/pages/ReceiptPage.tsx` saves through `updateReceipt`. The response updates the detail cache and invalidates the household's receipt lists, monthly reports and trends.
 - Before replacing items, the frontend checks the current item list against the draft's starting snapshot. A write between that check and PATCH can still overwrite a concurrent edit. Closing that window requires a backend version precondition.
 
 ### API (#26)
@@ -62,6 +64,12 @@ correct per store (target ≥ 90 %) and typical errors. The stored Migros fixtur
 so it provides no measure of date recognition. Migration `0007` adds keyword rules for
 brands and product lines such as Ragusa, Twist, Bon Chef, Nivea and Cantadou.
 
+The test receipts are our own and the repo is public, so the `scrub-receipts` pre-commit hook
+(`.mise/tasks/scrub-receipts.py`) strips every stored Textract response down to the fields
+`parse_expense()` reads: store name, date, totals (labels reduced to the currency) and item rows.
+Time, address, phone, payment card, Cumulus and other fields are dropped, including any field it
+doesn't know. If `parse_expense()` starts reading a new field, add it to the hook's allowlist.
+
 - Typical remaining errors (two on the Migros receipt): OCR abbreviations Textract can't expand
   (`F Kug.` for Frey Kugeln → `Sonstiges`), and a descriptive suffix that hijacks the
   rightmost-match rule (`M Apfelmus ohne Zucker` matches `zucker` → Grundnahrungsmittel instead
@@ -74,8 +82,10 @@ brands and product lines such as Ragusa, Twist, Bon Chef, Nivea and Cantadou.
 
 ## Verification
 
+- For #62, the desktop and mobile pagination fixture passed the correction scenario starting on page 3. The form showed all 41 items, the PATCH preserved the complete ordered list with the last item corrected, and saving or cancelling returned to page 1. See [dashboard verification](03-dashboard.md#verification).
 - On 2026-11-20, a separate manual test on the live `bonbon-dev` stack verified that a processed Migros receipt showed a purchase date of 09.05.2018 and a total of CHF 26.00. The detail view displayed the original image and extracted items.
 - An item category was corrected through the live PATCH API. The correction persisted after a full browser reload and appeared in the [dashboard](03-dashboard.md#verification).
+- For #61, the developer confirmed successful desktop and mobile browser tests, including keyboard activation of the header action. The `packages/web/tests/receipt-correction.html` fixture covers header layout and access for non-uploaders, keyboard activation and focus after cancellation, focus after a successful save, processing and failed states, and denied or revoked household access.
 
 ## Rules
 
