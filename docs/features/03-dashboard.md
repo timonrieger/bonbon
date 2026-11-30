@@ -11,7 +11,7 @@
 - [x] Show possible duplicate and missing purchase date hints in the list and detail view (#30)
 - [x] Monthly totals are computed in SQL at query time (`GROUP BY` month, category, store), so corrections, deletions and date changes are reflected immediately ([decisions/0006](../decisions/0006-postgresql-on-rds.md))
 - [x] Duplicates are excluded from all totals
-- [ ] Totals are current within a few seconds of a change
+- [x] Totals are current within a few seconds of a change (2–3 s after a correction, manual test on 2026-11-29)
 
 ## Implementation status
 
@@ -29,6 +29,14 @@
 - To run the local [dashboard access browser fixture](../../packages/web/tests/dashboard-access.html), start `mise run //packages/web:dev` and open `/tests/dashboard-access.html`. It uses mocked responses and covers previous-month totals, positive and negative changes, and the zero baseline.
 - Month selection, duplicate and missing-date hints, and list refresh after uploads and corrections (#30) were checked locally in Chromium with mocked responses.
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified that the dashboard reflected the [receipt category correction](02-extraction-categorization.md#verification).
+- On 2026-11-29, a manual MVP walkthrough on the live `bonbon-dev` stack (commit `eee099b`) verified:
+  - Uploads switch from «In Bearbeitung» to «Verarbeitet» without a reload.
+  - Uploading the same file again ends as «Duplikat» and doesn't count towards the totals.
+  - Totals per category and per store match the receipts.
+  - The month filter and the upload-month rule for receipts without a purchase date work.
+  - The six-month trend shows months without spending as 0.
+  - The detail view loads the original image and the items.
+  - A category correction showed up in the dashboard after 2–3 s.
 
 ## API
 

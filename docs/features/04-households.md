@@ -21,7 +21,13 @@
 ## Verification
 
 - On 2026-11-20, manual testing on the live `bonbon-dev` stack verified Cognito login and basic household data isolation between different user accounts.
-- Direct receipt URL access by an unauthorized account and cross-tab identity switching have yet to be tested separately on live AWS.
+- On 2026-11-29, a manual MVP walkthrough on the live `bonbon-dev` stack (commit `eee099b`) with three accounts verified:
+  - Invites: codes are single use and accepted in any case and without dashes. Any member can create one. A second join by a member is rejected as «already a member». The sixth failed join attempt within an hour is blocked.
+  - Members: the member list shows the owner first, with display names.
+  - Roles: the owner can't leave while other members remain. A member can't remove others. A removed member loses access immediately.
+  - Handover: after handing over the role, the former owner can leave.
+  - Isolation: a non-member opening a receipt URL or the dashboard URL directly gets no data. Switching accounts in the same browser shows no data of the previous account in other tabs.
+  - Deletion: when the last member left a household with 7 receipts, the household, its memberships, receipts and items were gone from the database. Its 7 images and 7 Textract results were gone from S3 (checked with `db:migrate status` and `aws s3 ls`).
 - Mocked session isolation and membership denial tests previously passed locally. The earlier local checks also passed 180 backend tests and frontend type checking.
 
 ## Rules
