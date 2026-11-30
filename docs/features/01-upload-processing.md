@@ -7,10 +7,10 @@ The core of the architecture: the upload ends in S3, everything after runs async
 ## Done when
 
 - [x] Upload a photo (JPG/PNG) from the household page
-- [x] Verify a single-page PDF upload reaches `done` through Bonbon on a dev stack
+- [x] Upload a single-page PDF; it reaches `done` on a dev stack and shows in the browser's PDF viewer (#59)
 - [x] Frontend compresses receipt images before upload (#32). Roughly 300–500 KB is a best-effort target, and 5 MB is the strict upload limit.
 - [x] Upload via presigned URL; file type (JPG, PNG, PDF) and size (max. 5 MB) are limited (`createReceipt`)
-- [x] Verify that the browser rejects multi-page PDFs before creating a receipt
+- [x] The browser rejects multi-page PDFs before a receipt is created (#59)
 - [x] Processing runs S3 → SQS → Textract Lambda → results queue → database Lambda ([decisions/0007](../decisions/0007-worker-split-and-db-credentials.md)); tested end to end on a dev stack (#41, #38, #27)
 - [x] Status visible in the app: «In Bearbeitung» (`uploaded`) / «Verarbeitet» (`done`) / «Fehlgeschlagen» (`failed`) / «Duplikat» (`duplicate`)
 - [x] The receipt list and detail view update processing status automatically
