@@ -1,3 +1,4 @@
+import { buttonStyles } from '@/components/buttonStyles';
 import { ReceiptFilePicker } from '@/components/ReceiptFilePicker';
 import { ReceiptProcessingNotice } from '@/components/ReceiptProcessingNotice';
 import { formatBytes } from '@/features/receipts/receiptImage';
@@ -42,7 +43,7 @@ export function ReceiptUploadSection({
           type="button"
           onClick={handleUpload}
           disabled={disabled || validatingPdf || Boolean(fileError)}
-          className="mt-3 w-full rounded bg-black px-4 py-2 text-sm text-white sm:w-auto disabled:opacity-50"
+          className={`${buttonStyles.primary} mt-3 w-full sm:w-auto`}
         >
           {upload.isPending ? 'Upload läuft…' : 'Hochladen'}
         </button>

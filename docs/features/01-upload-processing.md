@@ -62,8 +62,10 @@ conversion, or page splitting. Unsupported documents reaching Textract use the
 existing failure handling. The receipt detail classifies the original through
 the S3 response's Content-Type using a bounded presigned GET. PDFs use the
 browser's native viewer, with a new-tab link and authorized renewal. JPG/PNG
-retain their image preview, including when the MIME request fails. Renewal
-resets the preview while keeping the keyboard control mounted.
+retain their image preview when the MIME request fails on the network. An HTTP
+error (an expired URL) shows the fallback instead, and every new presigned URL
+is classified again. Renewal resets the preview while keeping the keyboard
+control mounted.
 
 ### Backend / infrastructure — @timonrieger, @Dam-Mil
 
@@ -121,8 +123,8 @@ resets the preview while keeping the keyboard control mounted.
   stream with a PNG predictor, trailing bytes after `%%EOF`, incremental
   updates, and multi-page, encrypted, empty, oversized and malformed files. Run
   it with `mise run //packages/web:dev` at `/tests/receipt-pdf.html`. On
-  2026-11-30 the upload and validation groups passed in headless Chrome. The
-  run stops at the expired-URL preview fallback, tracked in #78.
+  2026-11-30 all 13 groups passed in headless Chrome. Firefox and Safari were
+  not rerun after the switch to pdf.js.
 
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified receipt upload to S3, automatic refresh of the household receipt list, asynchronous Textract processing, and automatic status polling.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.

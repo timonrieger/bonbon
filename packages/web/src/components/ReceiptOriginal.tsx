@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { ContentType, type ReceiptDetail } from '@/api';
 import { useSessionSignal } from '@/components/AuthenticatedSession';
+import { buttonStyles } from '@/components/buttonStyles';
 
 function isOriginalUrl(url: string): boolean {
   if (!URL.canParse(url)) return false;
@@ -31,7 +32,8 @@ async function probeOriginal(
   // A server may ignore Range. The response headers are sufficient, so never read its body.
   void response.body?.cancel().catch(() => {});
   signal.throwIfAborted();
-  if (!response.ok) throw new Error('Original document unavailable');
+  // An HTTP error means the URL itself is dead (expired, deleted), so an <img> would fail too.
+  if (!response.ok) return null;
   const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
   if (!type || type === 'application/octet-stream') return 'unclassified';
   return type === ContentType.ApplicationPdf ||
@@ -102,11 +104,13 @@ export function ReceiptOriginal({
   const {
     data: type,
     isPending,
-    isError,
-    refetch
+    isError
   } = useQuery({
-    queryKey: ['receipt', householdId, receiptId, 'originalType', revision],
+    // Keyed by URL so a fresh presigned URL replaces a probe of an expired, cached one.
+    // The previous result stays visible meanwhile, so polls don't flicker the preview.
+    queryKey: ['receipt', householdId, receiptId, 'originalType', revision, url],
     queryFn: ({ signal }) => probeOriginal(url, AbortSignal.any([signal, getSessionSignal()])),
+    placeholderData: keepPreviousData,
     gcTime: 0,
     staleTime: Infinity,
     retry: false,
@@ -114,15 +118,6 @@ export function ReceiptOriginal({
     refetchOnWindowFocus: false,
     refetchOnReconnect: false
   });
-  const retryAfterProcessing = useRef<number>(undefined);
-
-  useEffect(() => {
-    if (processing) retryAfterProcessing.current = revision;
-    else if (retryAfterProcessing.current === revision && isError) {
-      retryAfterProcessing.current = undefined;
-      void refetch();
-    }
-  }, [processing, isError, refetch, revision]);
 
   return (
     <div className="flex flex-col items-start gap-2">
@@ -151,7 +146,7 @@ export function ReceiptOriginal({
           type="button"
           aria-disabled={renewing}
           onClick={onRenew}
-          className="underline aria-disabled:opacity-50"
+          className={`${buttonStyles.text} aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
         >
           {renewing ? 'Link wird erneuert…' : 'Original-Link erneuern'}
         </button>

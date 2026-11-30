@@ -215,7 +215,7 @@
     function Fixture() {
       navigate = useNavigate();
       queryClient = useQueryClient();
-      return createElement(App);
+      return createElement(App, { setDeletionAccepted() {} });
     }
     const picker = () => host.querySelector('input[type=file]');
     const uploadButton = () => [...host.querySelectorAll('button')].find(button => button.textContent.trim() === 'Hochladen');
