@@ -30,6 +30,10 @@
   - Handover: after handing over the role, the former owner can leave.
   - Isolation: a non-member opening a receipt URL or the dashboard URL directly gets no data. Switching accounts in the same browser shows no data of the previous account in other tabs.
   - Deletion: when the last member left a household with 7 receipts, the household, its memberships, receipts and items were gone from the database. Its 7 images and 7 Textract results were gone from S3 (checked with `db:migrate status` and `aws s3 ls`).
+- On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) with three accounts (owner on desktop, member on a phone, outsider) verified:
+  - Isolation: the outsider gets `404` for another household's routes; a tampered token gets `403`, and an unsigned S3 URL to a receipt image gets `403`.
+  - Invites, joining, the failed-attempt limit, member removal and the handover work as on dev. The owner can't leave while members remain; the dialog only says so after confirming (#81).
+  - When the last member left, the household's rows were gone from the database and its files from S3.
 - Mocked session isolation and membership denial tests previously passed locally. The earlier local checks also passed 180 backend tests and frontend type checking.
 
 ## Rules
