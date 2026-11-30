@@ -1379,7 +1379,8 @@ def test_load_scheduler_records_all_receipts_and_paces_actual_starts() -> None:
         actual >= planned
         for actual, planned in zip(actual_starts, (50.0, 50.5, 51.0, 51.5), strict=True)
     )
-    assert all(later - earlier >= 0.5 for earlier, later in pairwise(actual_starts))
+    # Worker threads may take start slots out of index order; pacing applies to the slots.
+    assert all(later - earlier >= 0.5 for earlier, later in pairwise(sorted(actual_starts)))
 
 
 def test_load_scheduler_paces_client_starts_after_delayed_executor_submission(
@@ -1506,11 +1507,12 @@ def test_load_scheduler_records_expected_failures_and_continues() -> None:
         "s3_http_error",
         "s3_http_error",
     ]
-    assert [result.receipt_id for result in results] == [
+    # Concurrent workers may create receipts out of index order.
+    assert {result.receipt_id for result in results} == {
         "synthetic-receipt-1",
         "synthetic-receipt-2",
         "synthetic-receipt-3",
-    ]
+    }
     assert len(fake_client.create_calls) == len(fake_client.upload_calls) == 3
 
 
