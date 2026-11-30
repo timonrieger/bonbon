@@ -37,6 +37,7 @@
   - The six-month trend shows months without spending as 0.
   - The detail view loads the original image and the items.
   - A category correction showed up in the dashboard after 2–3 s.
+- On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) verified the month total and the per-store totals against the receipts, duplicates left out, and corrections reflected right away. The categories added up to CHF 61.94 against a month total of CHF 54.37, because they sum the extracted items (see [02](02-extraction-categorization.md#notes), #82).
 
 ## API
 

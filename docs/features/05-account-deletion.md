@@ -4,14 +4,14 @@
 
 ## Done when
 
-- [ ] The app previews the consequences for each household and requires explicit checkbox confirmation
-- [ ] After HTTP 202 the app confirms acceptance and signs out. HTTP 5xx, network errors and timeouts allow manual retry.
+- [x] The app previews the consequences for each household and requires explicit checkbox confirmation
+- [x] After HTTP 202 the app confirms acceptance and signs out. HTTP 5xx, network errors and timeouts allow manual retry.
 - [x] The API queues a deletion job (own SQS queue), then disables the Cognito account
 - [x] The worker deletes all households where the user is the only member, including receipts and S3 images
 - [x] In shared households the user is removed like on leaving: receipts stay, the link to the user is removed, the owner role goes to the longest-standing member
 - [x] Finally the Cognito account is deleted
 - [x] All steps can be repeated safely; failures go to a DLQ and trigger a CloudWatch alarm
-- [ ] Done within a few minutes
+- [x] Done within a few minutes
 
 ## Implementation status
 
@@ -43,8 +43,16 @@
 **Validation:** The browser regression fixture runs against mocked responses.
 Start `mise run //packages/web:dev` and open `/tests/account-deletion.html`.
 The AWS dev deployment succeeded, the deletion worker is enabled, and migrations
-0007 and 0008 were applied. Actual end-to-end account deletion and its duration
-remain unverified on AWS.
+0007 and 0008 were applied.
+
+On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) verified
+all three cases. A sole member with a receipt was fully deleted in 6 s, with the
+household and its S3 files gone and then the Cognito user. The owner of a shared
+household was deleted in under 1 s; the other member became owner, and the
+receipt stayed with uploader `null` («Unbekannt», #85). A user without a
+household was deleted in 4 s. The deletion DLQ stayed empty and the alarm `OK`.
+The preview in the dialog reloads on every tab focus and briefly disables the
+buttons (#86).
 
 ### Backend / worker — @Dam-Mil
 

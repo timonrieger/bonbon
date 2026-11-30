@@ -24,9 +24,24 @@ Only the infra owner deploys prod, by hand, from `main`. GitHub Actions doesn't 
    mise run deploy:web
    ```
 
-   It prints the app's address at the end.
+   It prints the app's address at the end. Run it after every `deploy:prod` that changes `WebApp` (e.g. its `CustomRules`), too: CloudFront keeps serving the old response for cached files until the next frontend deploy.
+
+   Both tasks ask for confirmation. Without a terminal (a script or an agent), they fail with «task requires confirmation but there was nobody to ask»; pass `--yes` (`mise run --yes deploy:web`).
+
+5. Check the deploy:
+
+   ```sh
+   WEB=$(aws cloudformation describe-stacks --stack-name bonbon-prod \
+     --query "Stacks[0].Outputs[?OutputKey=='WebUrl'].OutputValue" --output text)
+   curl -sI "$WEB/assets/$(basename packages/web/dist/assets/pdf.worker.min-*.mjs)" | grep -i content-type
+   ```
+
+   It must print `application/javascript`. `text/html` means the rewrite rule answers the pdf.js worker with `index.html`, and every PDF upload fails (#80). Every file extension the build emits must be in the rule's exclusion list in `template.yaml`.
+
+6. Before a demo or a load test, upload one receipt and wait for «Verarbeitet». After `stack:workers` turns the queue triggers back on, the first upload took 56 s while the SQS pollers warmed up; the next ones take about 6 s.
 
 ## If something fails
 
 - `explicit deny … voc-cancel-cred` or `ExpiredToken`: the lab session has ended. Start the lab, save new credentials (step 1), run the command again.
+- The app shows `{"message": "Internal server error"}` and the Lambda logs have no entry for the request: the lab session has ended, so API Gateway can no longer call the Lambdas. It looks like an app bug, but isn't. Start the lab; the app works again without a deploy (turn the worker triggers back on, see below).
 - The worker queue triggers are off after a new lab session: `deploy:prod` turns them back on. Without a deploy, run `mise run stack:workers bonbon-prod`.

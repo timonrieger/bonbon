@@ -127,6 +127,13 @@ control mounted.
   not rerun after the switch to pdf.js.
 
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified receipt upload to S3, automatic refresh of the household receipt list, asynchronous Textract processing, and automatic status polling.
+- On 2026-11-30, the end-to-end test of the MVP release on `bonbon-prod` (commit `3531026`, real Textract, desktop Chrome and a phone) verified:
+  - JPG uploads from desktop and phone reach «Verarbeitet» in about 6 s, with the list and status updating without a reload. Images were compressed (4.2 MB → 726 KB, above the 300–500 KB target, #86).
+  - A single-page PDF reaches «Verarbeitet» and shows in the preview with «PDF öffnen». A two-page PDF is rejected with «Das PDF darf nur eine Seite enthalten.» and «Hochladen» stays disabled. PDF uploads only worked after #80.
+  - The PDF preview still loads after the presigned URL expired (more than 5 minutes).
+  - Uploading the same file again ends as «Duplikat».
+  - A non-receipt image ends as «Verarbeitet» with nothing extracted, not as «Fehlgeschlagen» (#84), so the `failed` path couldn't be tested from the UI.
+  - Both DLQs stayed empty, the alarm `OK`, and no Lambda logged an error.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.
 - The [image compression browser fixture](../../packages/web/tests/receipt-image.html) checks wide, tall, narrow and small JPG/PNG files and displays text crops at native output size. To run it locally, start `mise run //packages/web:dev` and open `/tests/receipt-image.html`. The combined path of compressing a large image and processing it with live Textract has yet to be tested separately.
 
