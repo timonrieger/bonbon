@@ -51,7 +51,9 @@ def scrub(result: dict) -> dict:
                 "LineItems": [
                     {
                         "LineItemExpenseFields": [
-                            f for f in row.get("LineItemExpenseFields", []) if _type(f) in ITEM_TYPES
+                            f
+                            for f in row.get("LineItemExpenseFields", [])
+                            if _type(f) in ITEM_TYPES
                         ]
                     }
                     for row in group.get("LineItems", [])
