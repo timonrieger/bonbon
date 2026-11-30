@@ -7,10 +7,10 @@ The core of the architecture: the upload ends in S3, everything after runs async
 ## Done when
 
 - [x] Upload a photo (JPG/PNG) from the household page
-- [ ] Upload a single-page PDF (optional; the API accepts `application/pdf`, the UI doesn't yet)
+- [x] Upload a single-page PDF; it reaches `done` on a dev stack and shows in the browser's PDF viewer (#59)
 - [x] Frontend compresses receipt images before upload (#32). Roughly 300–500 KB is a best-effort target, and 5 MB is the strict upload limit.
 - [x] Upload via presigned URL; file type (JPG, PNG, PDF) and size (max. 5 MB) are limited (`createReceipt`)
-- [ ] PDFs with more than one page are rejected (synchronous `AnalyzeExpense` only accepts single-page documents; a multi-page PDF raises and the receipt ends up `failed`)
+- [x] The browser rejects multi-page PDFs before a receipt is created (#59)
 - [x] Processing runs S3 → SQS → Textract Lambda → results queue → database Lambda ([decisions/0007](../decisions/0007-worker-split-and-db-credentials.md)); tested end to end on a dev stack (#41, #38, #27)
 - [x] Status visible in the app: «In Bearbeitung» (`uploaded`) / «Verarbeitet» (`done`) / «Fehlgeschlagen» (`failed`) / «Duplikat» (`duplicate`)
 - [x] The receipt list and detail view update processing status automatically
@@ -27,13 +27,13 @@ The core of the architecture: the upload ends in S3, everything after runs async
 
 **Implemented** (#16):
 
-- `src/components/ReceiptFilePicker.tsx`: file picker with client-side validation
-  - Accepts JPG/PNG only (MIME-type check), rejects all other formats
+- `src/components/ReceiptFilePicker.tsx`: accepts JPG, PNG, and single-page PDF receipts.
+  The picker shows the filename, size, PDF validation progress, and validation errors.
   - Rejects empty files and files larger than 5 MB with a human-readable error message
   - Shows selected filename and size; allows replacing or removing the file
   - Controlled: the parent passes `file` and gets `onChange(file | null)`, so it owns the selection
 - `src/api/receipts.ts` exports `uploadToS3(upload: ReceiptUpload, file: File, signal: AbortSignal): Promise<void>`. It sends the prepared file to `upload.upload_url` with a plain `fetch` PUT, forwards `upload.upload_headers` verbatim, and passes the abort signal. The URL supplies authorization. A non-2xx response rejects the upload.
-- `HouseholdPage.tsx` composes `ReceiptUploadSection` and `HouseholdReceiptList` and coordinates uploads with leaving the household. `useReceiptUpload` owns image preparation and the authenticated `createReceipt` request followed by the direct S3 PUT. `ReceiptUploadSection` renders the picker, progress and per-receipt completion notices.
+- `HouseholdPage.tsx` composes `ReceiptUploadSection` and `HouseholdReceiptList` and coordinates uploads with leaving the household. `useReceiptUpload` owns PDF validation, image preparation, and the authenticated `createReceipt` request followed by the direct S3 PUT. `ReceiptUploadSection` renders the picker, progress and per-receipt completion notices.
 - `src/features/receipts/receiptImage.ts`: validates the original type and size, checks its signature and decodes the image with EXIF orientation. Images up to 500 KiB keep their original bytes. Larger images are candidates for JPEG conversion over a white background. Resizing retains the aspect ratio without upscaling and aims for a 2800 px long edge. The preferred short edge adapts to the original width of narrow receipts so they can still be downscaled without losing too much text detail. There are at most three JPEG encodes, including at most one further resize. The best-effort target allows larger outputs when readability needs more pixels. If re-encoding saves less than 10%, the validated original is used. The picker rejects source files over 5 MB before decoding, and the prepared image must also meet the strict 5 MB upload limit.
 - The upload signs the prepared file's actual size and type. Decode or encode failures show an error before the API creates a receipt. Changing households during preparation or signing out prevents a new upload from starting. The UI shows preparation progress and reports the size reduction after upload. Leaving a household in the same session is blocked until an active upload settles. Cancelling the browser request cannot undo an upload accepted by S3.
 - The authenticated API transport attaches the session's abort signal when requesting the presigned URL. The upload also uses explicit cancellation for local image preparation and the direct S3 PUT.
@@ -46,9 +46,26 @@ The core of the architecture: the upload ends in S3, everything after runs async
 
 **Browser memory:** The 5 MB file limit bounds compressed bytes. Decoding can allocate a much larger bitmap before resizing. Test long and high-resolution receipts on memory-constrained mobile devices.
 
-**Still planned:**
+**PDF support (#59, [decision](https://github.com/timonrieger/bonbon/issues/59#issuecomment-7125085501)):**
+The browser reads the page count with Mozilla's `pdfjs-dist` before it creates a
+receipt. pdf.js is loaded only when a PDF is selected and parses in its own
+worker. The browser rejects empty, oversized, encrypted, multi-page and
+unreadable files. Missing and generic MIME types are accepted for a `.pdf`
+file. Parsing is cancelled when the selection changes or the session ends.
+pdf.js tolerates damaged files and trusts the page tree's `/Count`, so this is a
+best-effort check, not a conformance or safety check. A PDF that gets through
+and that Textract rejects ends up `failed` through the existing worker
+handling.
 
-- PDF support (single-page only; rejected with a clear error message)
+PDFs are uploaded unchanged as `application/pdf`, without image compression,
+conversion, or page splitting. Unsupported documents reaching Textract use the
+existing failure handling. The receipt detail classifies the original through
+the S3 response's Content-Type using a bounded presigned GET. PDFs use the
+browser's native viewer, with a new-tab link and authorized renewal. JPG/PNG
+retain their image preview when the MIME request fails on the network. An HTTP
+error (an expired URL) shows the fallback instead, and every new presigned URL
+is classified again. Renewal resets the preview while keeping the keyboard
+control mounted.
 
 ### Backend / infrastructure — @timonrieger, @Dam-Mil
 
@@ -90,6 +107,24 @@ The core of the architecture: the upload ends in S3, everything after runs async
 - The synthetic PNGs exercise the processing path, not OCR quality.
 
 ## Verification
+
+- A direct, unmocked AWS Textract call in `us-east-1` accepted a real single-page
+  PDF through `AnalyzeExpense(Document={"Bytes": pdf})` and returned one expense
+  document.
+- For #59, the developer verified the full Bonbon upload on the AWS dev stack
+  with `TextractMock=0`. A real single-page PDF uploaded successfully, reached
+  `done`, and displayed in the native receipt preview. A multi-page PDF was
+  rejected with the upload button disabled. Stored S3 bytes were not independently
+  compared with the original, and mobile browser rendering was not separately
+  tested.
+- The [PDF browser fixture](../../packages/web/tests/receipt-pdf.html) runs the
+  real pdf.js parser with simulated API and S3 responses, including a
+  byte-for-byte check of the simulated PDF PUT. It covers a cross-reference
+  stream with a PNG predictor, trailing bytes after `%%EOF`, incremental
+  updates, and multi-page, encrypted, empty, oversized and malformed files. Run
+  it with `mise run //packages/web:dev` at `/tests/receipt-pdf.html`. On
+  2026-11-30 all 13 groups passed in headless Chrome. Firefox and Safari were
+  not rerun after the switch to pdf.js.
 
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified receipt upload to S3, automatic refresh of the household receipt list, asynchronous Textract processing, and automatic status polling.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.

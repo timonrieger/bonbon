@@ -82,7 +82,7 @@
     function Fixture() {
       client = useQueryClient();
       navigate = useNavigate();
-      return createElement(App);
+      return createElement(App, { setDeletionAccepted() {} });
     }
     function assert(condition, message) {
       if (!condition) throw new Error(message);

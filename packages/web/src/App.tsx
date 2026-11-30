@@ -9,7 +9,7 @@ import { HomePage } from '@/pages/HomePage';
 import { HouseholdPage } from '@/pages/HouseholdPage';
 import { ReceiptPage } from '@/pages/ReceiptPage';
 
-function App({ setDeletionAccepted }: { setDeletionAccepted: (accepted: boolean) => void }) {
+export function App({ setDeletionAccepted }: { setDeletionAccepted: (accepted: boolean) => void }) {
   const { signOut, user } = useAuthenticator((context) => [context.user]);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   // Users sign in with their email (UsernameAttributes: email), so the login id is the email.
