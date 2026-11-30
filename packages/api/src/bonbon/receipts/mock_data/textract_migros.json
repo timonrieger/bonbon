@@ -1,7 +1,4 @@
 {
- "DocumentMetadata": {
-  "Pages": 1
- },
  "ExpenseDocuments": [
   {
    "ExpenseIndex": 1,
@@ -30,10 +27,6 @@
       "Text": "AMOUNT_PAID",
       "Confidence": 99.43462371826172
      },
-     "LabelDetection": {
-      "Text": "Mastercard",
-      "Confidence": 99.42788696289062
-     },
      "ValueDetection": {
       "Text": "185.70",
       "Confidence": 99.4247817993164
@@ -42,57 +35,8 @@
     },
     {
      "Type": {
-      "Text": "DISCOUNT",
-      "Confidence": 75.42535400390625
-     },
-     "LabelDetection": {
-      "Text": "Bonus-Coupon 2x",
-      "Confidence": 74.8619384765625
-     },
-     "ValueDetection": {
-      "Text": "431.40",
-      "Confidence": 70.18856811523438
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "SUBTOTAL",
-      "Confidence": 99.9052734375
-     },
-     "LabelDetection": {
-      "Text": "Zwischentotal",
-      "Confidence": 99.87256622314453
-     },
-     "ValueDetection": {
-      "Text": "215.70",
-      "Confidence": 99.8570785522461
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "SUBTOTAL",
-      "Confidence": 82.0181884765625
-     },
-     "LabelDetection": {
-      "Text": "Sie sparen total",
-      "Confidence": 81.926025390625
-     },
-     "ValueDetection": {
-      "Text": "12.40",
-      "Confidence": 81.9794692993164
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
       "Text": "TOTAL",
       "Confidence": 98.89620208740234
-     },
-     "LabelDetection": {
-      "Text": "Total CHF",
-      "Confidence": 98.89427185058594
      },
      "ValueDetection": {
       "Text": "185.70",
@@ -101,16 +45,15 @@
      "PageNumber": 1,
      "Currency": {
       "Code": "CHF"
+     },
+     "LabelDetection": {
+      "Text": "CHF"
      }
     },
     {
      "Type": {
       "Text": "TOTAL",
       "Confidence": 89.09514617919922
-     },
-     "LabelDetection": {
-      "Text": "Total in EUR",
-      "Confidence": 89.04586791992188
      },
      "ValueDetection": {
       "Text": "206.33",
@@ -119,6 +62,9 @@
      "PageNumber": 1,
      "Currency": {
       "Code": "EUR"
+     },
+     "LabelDetection": {
+      "Text": "EUR"
      }
     },
     {
@@ -131,101 +77,10 @@
       "Confidence": 99.14598083496094
      },
      "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "VENDOR_PHONE",
-      "Confidence": 99.65726470947266
-     },
-     "LabelDetection": {
-      "Text": "Tel.",
-      "Confidence": 99.34587097167969
-     },
-     "ValueDetection": {
-      "Text": "058 712 82 00",
-      "Confidence": 97.92188262939453
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "OTHER",
-      "Confidence": 76.93580627441406
-     },
-     "LabelDetection": {
-      "Text": "Cumulus-Bons",
-      "Confidence": 77.05720520019531
-     },
-     "ValueDetection": {
-      "Text": "CUMULUS BON 20.\n-\n20.00- 9",
-      "Confidence": 62.81734085083008
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "OTHER",
-      "Confidence": 98.189697265625
-     },
-     "LabelDetection": {
-      "Text": "CUMULUS BON 20.\n-",
-      "Confidence": 72.351318359375
-     },
-     "ValueDetection": {
-      "Text": "20.00- 9",
-      "Confidence": 97.89988708496094
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "OTHER",
-      "Confidence": 99.41102600097656
-     },
-     "LabelDetection": {
-      "Text": "CUMULUS BON 10.\n-",
-      "Confidence": 72.3565444946289
-     },
-     "ValueDetection": {
-      "Text": "10.00- 9",
-      "Confidence": 98.88909912109375
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "OTHER",
-      "Confidence": 91.73074340820312
-     },
-     "LabelDetection": {
-      "Text": "Cumulus-Bonuspunkte",
-      "Confidence": 92.02717590332031
-     },
-     "ValueDetection": {
-      "Text": "+3xPkt. Ges. .Sort. 647.10\nBonus-Coupon 2x 431.40",
-      "Confidence": 83.00789642333984
-     },
-     "PageNumber": 1
-    },
-    {
-     "Type": {
-      "Text": "OTHER",
-      "Confidence": 97.53713989257812
-     },
-     "LabelDetection": {
-      "Text": "+3xPkt. Ges. .Sort.",
-      "Confidence": 79.34940338134766
-     },
-     "ValueDetection": {
-      "Text": "647.10",
-      "Confidence": 93.9949951171875
-     },
-     "PageNumber": 1
     }
    ],
    "LineItemGroups": [
     {
-     "LineItemGroupIndex": 1,
      "LineItems": [
       {
        "LineItemExpenseFields": [

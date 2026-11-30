@@ -62,6 +62,12 @@ correct per store (target ≥ 90 %) and typical errors. The stored Migros fixtur
 so it provides no measure of date recognition. Migration `0007` adds keyword rules for
 brands and product lines such as Ragusa, Twist, Bon Chef, Nivea and Cantadou.
 
+The test receipts are our own and the repo is public, so the `scrub-receipts` pre-commit hook
+(`.mise/tasks/scrub-receipts.py`) strips every stored Textract response down to the fields
+`parse_expense()` reads: store name, date, totals (labels reduced to the currency) and item rows.
+Time, address, phone, payment card, Cumulus and other fields are dropped, including any field it
+doesn't know. If `parse_expense()` starts reading a new field, add it to the hook's allowlist.
+
 - Typical remaining errors (two on the Migros receipt): OCR abbreviations Textract can't expand
   (`F Kug.` for Frey Kugeln → `Sonstiges`), and a descriptive suffix that hijacks the
   rightmost-match rule (`M Apfelmus ohne Zucker` matches `zucker` → Grundnahrungsmittel instead
