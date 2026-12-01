@@ -12,6 +12,8 @@
 - [x] Monthly totals are computed in SQL at query time (`GROUP BY` month, category, store), so corrections, deletions and date changes are reflected immediately ([decisions/0006](../decisions/0006-postgresql-on-rds.md))
 - [x] Duplicates are excluded from all totals
 - [x] Totals are current within a few seconds of a change (2–3 s after a correction, manual test on 2026-11-29)
+- [x] Category bars add up to the month total: the difference between receipt totals and items is its own row (#82)
+- [x] The dashboard shows the receipt count and the receipt list of the selected month (#82)
 
 ## Implementation status
 
@@ -21,7 +23,8 @@
 - **Receipt UI:** `HouseholdPage.tsx` composes `HouseholdReceiptList`, which renders the receipts in API order and links to `ReceiptPage.tsx`. Its companion hook owns the month filter and list polling. The list opens with all months and can be filtered by month using the API's purchase-date and upload-date rules. Uploads and corrections invalidate all cached list variants for that household. The detail view shows the original image and receipt items. Both views flag possible duplicates separately from the processing status and explicitly label missing purchase dates. The list labels the upload timestamp separately.
 - **Receipt item pagination (#62):** The read-only detail table shows up to 20 items per page in receipt order. Longer lists show «Zurück», the page number and «Weiter». Changing receipts or households, saving a correction or cancelling one returns to page 1. If a refreshed list shrinks, the current page moves back to the last available page as needed.
 - **Previous-month comparison** (#63): The dashboard starts on the current month. It shows spending for the selected month and the preceding calendar month, plus the signed difference in CHF and as a percentage of the previous total. The CHF difference remains visible when the previous total is zero, including months without receipts. The API gives the same zero total for both cases, so the UI explains why the percentage is unavailable.
-- **Open in the dashboard UI:** receipt count for the month and the receipt list placeholder.
+- **Category gap (#82):** The category chart adds `unassigned_rappen` as a grey row: «Nicht zugeordnet» if the receipt totals exceed the items, «Rabatte und Abweichungen» if the items exceed the totals (e.g. an unrecognized discount). A note below the chart says that the bars add up to the month total.
+- **Receipt count and list (#82):** The «Kassenzettel» card shows `receipt_count` for the selected month. The list at the bottom shows all receipts of that month with their status and links to the detail view. It uses `HouseholdReceiptList`'s query hook and row component, so it shares the cache entries `['receipts', householdId, month]` with the household page.
 
 ## Verification
 
@@ -47,7 +50,7 @@ All routes check membership (404 for non-members). Amounts are integers in Rappe
 | `GET /households/{household_id}/receipts?month=` | `listReceipts` | All receipts, newest purchase date first (upload date if none, then latest upload); `month` is optional. Uploads whose file never arrived (still `uploaded` after 30 minutes) are left out |
 | `GET /households/{household_id}/receipts/{receipt_id}` | `getReceipt` | Receipt with items and a presigned `image_url` |
 | `PATCH /households/{household_id}/receipts/{receipt_id}` | `updateReceipt` | Corrects a `done` receipt, see [02](02-extraction-categorization.md#api-26) |
-| `GET /households/{household_id}/reports/monthly?month=` | `getMonthlyReport` | Total, receipt count, per category, per store, previous month's total |
+| `GET /households/{household_id}/reports/monthly?month=` | `getMonthlyReport` | Total, receipt count, per category, per store, the amount not covered by categories (`unassigned_rappen`), previous month's total |
 | `GET /households/{household_id}/reports/trend?months=6` | `getSpendingTrend` | Total per month, oldest first, months without spending as 0 (`months` 1–24) |
 
 A receipt that belongs to another household is a 404 as well.
@@ -55,6 +58,9 @@ A receipt that belongs to another household is a 404 as well.
 ## Rules
 
 - Only receipts with status `done` count; duplicates and failed receipts are left out.
+- A receipt counts with its total. Without a recognized total it counts with the sum of its items (#82). This applies to the month total, the stores and the trend.
+- Categories sum the items. `unassigned_rappen` is the month total minus all items, so categories plus `unassigned_rappen` equal the month total. It is negative when the items add up to more than the totals.
+- `receipt_count` counts every `done` receipt of the month, also one with nothing recognized: it is in the list and can be corrected. `by_store` leaves out stores without an amount; a receipt with an amount but no recognized store is `store: null` («Geschäft nicht erkannt»).
 - Only the same file (file hash) makes a receipt a `duplicate`. Two receipts with the same store, date and total are both kept as `done` and both count, because a household can buy the same thing twice on one day. The API marks such a receipt with `possible_duplicate: true` (list and detail) so the UI can point it out; the member decides. Receipts without store, date or total are never flagged.
 - A receipt without a recognized purchase date counts towards the month it was uploaded in (`COALESCE(purchase_date, created_at::date)`, upload date in Swiss time). The current month of the trend is Swiss time as well; the database runs in UTC. The API returns `purchase_date: null` for it, so the UI can point it out. The worker stores `NULL` rather than guessing a date.
 - The receipt month filter accepts `0001-01` through `9999-11`. The backend needs a representable first day of the following month as the exclusive upper bound.

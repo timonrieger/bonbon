@@ -18,7 +18,9 @@ def household_id() -> str:
     return created["id"]
 
 
-def add_receipt(database: FakeDatabase, household_id: str, day: date, total: int, **fields: Any):
+def add_receipt(
+    database: FakeDatabase, household_id: str, day: date, total: int | None, **fields: Any
+):
     fields = {"status": "done", "store": "Migros", **fields}
     database.add_receipt(
         UUID(household_id), "user-1", purchase_date=day, total_rappen=total, **fields
@@ -49,6 +51,7 @@ def test_monthly_report_of_an_empty_month(household_id: str) -> None:
         "month": "2026-11",
         "total_rappen": 0,
         "receipt_count": 0,
+        "unassigned_rappen": 0,
         "previous_month_total_rappen": 0,
         "by_category": [],
         "by_store": [],
@@ -75,6 +78,7 @@ def test_monthly_report_sums_done_receipts(database: FakeDatabase, household_id:
     report = monthly(household_id, "2026-11")
     assert report["total_rappen"] == 4000
     assert report["receipt_count"] == 2
+    assert report["unassigned_rappen"] == 0
     assert report["previous_month_total_rappen"] == 700
     assert report["by_category"] == [
         {"category": "Milchprodukte", "total_rappen": 3000},
@@ -84,6 +88,59 @@ def test_monthly_report_sums_done_receipts(database: FakeDatabase, household_id:
         {"store": "Coop", "total_rappen": 3000},
         {"store": "Migros", "total_rappen": 1000},
     ]
+
+
+def category_sum(report: dict) -> int:
+    return sum(c["total_rappen"] for c in report["by_category"])
+
+
+def test_unassigned_covers_items_below_the_total(database: FakeDatabase, household_id: str) -> None:
+    add_receipt(database, household_id, date(2026, 11, 2), 1000, items=[item("Getränke", 600)])
+    add_receipt(database, household_id, date(2026, 11, 3), 500)  # no items recognized
+
+    report = monthly(household_id, "2026-11")
+    assert report["total_rappen"] == 1500
+    assert report["unassigned_rappen"] == 900
+    assert category_sum(report) + report["unassigned_rappen"] == report["total_rappen"]
+
+
+def test_unassigned_is_negative_when_items_exceed_the_total(
+    database: FakeDatabase, household_id: str
+) -> None:
+    # E.g. a discount line that wasn't recognized.
+    add_receipt(database, household_id, date(2026, 11, 2), 5437, items=[item("Getränke", 6194)])
+
+    report = monthly(household_id, "2026-11")
+    assert report["unassigned_rappen"] == -757
+    assert category_sum(report) + report["unassigned_rappen"] == report["total_rappen"]
+
+
+def test_receipt_without_total_counts_with_its_items(
+    database: FakeDatabase, household_id: str
+) -> None:
+    add_receipt(
+        database,
+        household_id,
+        date(2026, 11, 2),
+        None,
+        store=None,
+        items=[item("Getränke", 300), item("Brot", 200)],
+    )
+
+    report = monthly(household_id, "2026-11")
+    assert report["total_rappen"] == 500
+    assert report["unassigned_rappen"] == 0
+    assert report["by_store"] == [{"store": None, "total_rappen": 500}]
+
+
+def test_receipt_with_nothing_recognized(database: FakeDatabase, household_id: str) -> None:
+    add_receipt(database, household_id, date(2026, 11, 2), None, store=None)
+
+    report = monthly(household_id, "2026-11")
+    assert report["receipt_count"] == 1
+    assert report["total_rappen"] == 0
+    assert report["unassigned_rappen"] == 0
+    assert report["by_store"] == []
 
 
 def test_trend_ends_with_the_current_month(database: FakeDatabase, household_id: str) -> None:

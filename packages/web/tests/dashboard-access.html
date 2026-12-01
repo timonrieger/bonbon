@@ -87,6 +87,7 @@
           ? {
               month,
               receipt_count:totals.total_rappen === 0 ? 0 : 1,
+              unassigned_rappen:0,
               by_category:[],
               by_store:[],
               ...totals
@@ -142,7 +143,7 @@
       client.setQueryData(['households','alice'], {households:[household,{id:'other'}]});
       client.setQueryData(['receipts','h','2026-11'], {receipts:[]});
       client.setQueryData(['receipt','h','r'], {id:'r'});
-      client.setQueryData(['monthlyReport','h','2026-11'], {month:'2026-11', by_category:[], by_store:[], receipt_count:0, total_rappen:0, previous_month_total_rappen:0});
+      client.setQueryData(['monthlyReport','h','2026-11'], {month:'2026-11', by_category:[], by_store:[], receipt_count:0, unassigned_rappen:0, total_rappen:0, previous_month_total_rappen:0});
       client.setQueryData(['spendingTrend','h',6], {months:[]});
       client.setQueryData(['spendingTrend','other',6], {months:[]});
     }

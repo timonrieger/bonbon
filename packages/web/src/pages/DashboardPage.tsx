@@ -6,6 +6,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   type TooltipValueType,
@@ -14,6 +15,7 @@ import {
 } from 'recharts';
 import { getMonthlyReport, getSpendingTrend, type MonthlyReport } from '@/api';
 import { buttonStyles } from '@/components/buttonStyles';
+import { ReceiptRows, useReceiptListQuery } from '@/components/HouseholdReceiptList';
 import { readHouseholdResource } from '@/features/households/householdAccess';
 import { useHouseholdAccess } from '@/features/households/useHouseholdAccess';
 
@@ -86,6 +88,13 @@ function MonthComparison({
   );
 }
 
+const UNASSIGNED_LABEL = 'Nicht zugeordnet';
+const DEVIATION_LABEL = 'Rabatte und Abweichungen';
+
+function receiptCountLabel(count: number) {
+  return count === 1 ? '1 ausgewerteter Kassenzettel' : `${count} ausgewertete Kassenzettel`;
+}
+
 function reportErrorMessage(error: Error) {
   return error instanceof HttpError && error.status === 501
     ? 'Diese Auswertung ist derzeit nicht verfügbar.'
@@ -143,12 +152,29 @@ function DashboardContent({ householdId }: { householdId: string }) {
     enabled: accessVerified,
     retry: shouldRetryReport
   });
-  const categoryData = [...(monthlyReport.data?.by_category ?? [])].sort(
-    (a, b) => b.total_rappen - a.total_rappen
-  );
-  const storeData = [...(monthlyReport.data?.by_store ?? [])].sort(
-    (a, b) => b.total_rappen - a.total_rappen
-  );
+  const receiptList = useReceiptListQuery(householdId, selectedMonth, accessVerified);
+  const receiptRows = receiptList.data?.receipts;
+
+  // Items rarely add up to the receipt totals exactly. The difference gets its own row,
+  // so the bars add up to the month total (#82).
+  const unassigned = monthlyReport.data?.unassigned_rappen ?? 0;
+  const categoryData = [
+    ...[...(monthlyReport.data?.by_category ?? [])]
+      .sort((a, b) => b.total_rappen - a.total_rappen)
+      .map((entry) => ({ ...entry, unassigned: false })),
+    ...(unassigned === 0
+      ? []
+      : [
+          {
+            category: unassigned > 0 ? UNASSIGNED_LABEL : DEVIATION_LABEL,
+            total_rappen: unassigned,
+            unassigned: true
+          }
+        ])
+  ];
+  const storeData = [...(monthlyReport.data?.by_store ?? [])]
+    .sort((a, b) => b.total_rappen - a.total_rappen)
+    .map((entry) => ({ ...entry, store: entry.store ?? 'Geschäft nicht erkannt' }));
   const trendMonths = spendingTrend.data?.months ?? [];
 
   function changeMonth(offset: number) {
@@ -233,9 +259,22 @@ function DashboardContent({ householdId }: { householdId: string }) {
             />
           ) : null}
         </article>
-        <article className="rounded border border-gray-200 p-4">
-          <h2 className="font-semibold">Kassenzettel</h2>
-          <p className="mt-2 text-sm text-gray-600">Auswertungen sind noch nicht verfügbar.</p>
+        <article aria-labelledby="receipt-count" className="rounded border border-gray-200 p-4">
+          <h2 id="receipt-count" className="font-semibold">
+            Kassenzettel
+          </h2>
+          {monthlyReport.isPending ? (
+            <p className="mt-2 text-sm text-gray-600">Anzahl wird geladen…</p>
+          ) : monthlyReport.isError ? (
+            <p className="mt-2 text-sm text-red-600">{reportErrorMessage(monthlyReport.error)}</p>
+          ) : monthlyReport.data ? (
+            <>
+              <p className="mt-2 text-sm font-medium">
+                {receiptCountLabel(monthlyReport.data.receipt_count)}
+              </p>
+              <p className="mt-1 text-sm text-gray-600">im {displayedMonth}</p>
+            </>
+          ) : null}
         </article>
       </section>
 
@@ -315,10 +354,23 @@ function DashboardContent({ householdId }: { householdId: string }) {
                     tick={{ fontSize: 12 }}
                   />
                   <Tooltip formatter={(value) => formatRappenAsChf(value)} />
-                  <Bar dataKey="total_rappen" fill="#16a34a" name="Ausgaben" />
+                  <Bar dataKey="total_rappen" fill="#16a34a" name="Ausgaben">
+                    {categoryData.map((entry) => (
+                      <Cell key={entry.category} fill={entry.unassigned ? '#9ca3af' : '#16a34a'} />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
+          )}
+          {monthlyReport.data && unassigned !== 0 && (
+            <p className="mt-3 text-sm text-gray-600">
+              {unassigned > 0
+                ? `«${UNASSIGNED_LABEL}» sind Beträge, die keiner erkannten Position zugeordnet werden konnten.`
+                : `«${DEVIATION_LABEL}» gleicht aus, dass die erkannten Positionen mehr ergeben als die Belegtotale, etwa wegen nicht erkannter Rabatte.`}{' '}
+              Zusammen ergeben die Balken die Gesamtausgaben von{' '}
+              {formatChf(monthlyReport.data.total_rappen)}.
+            </p>
           )}
         </section>
 
@@ -367,9 +419,28 @@ function DashboardContent({ householdId }: { householdId: string }) {
           <h2 id="receipt-list" className="font-semibold">
             Kassenzettel
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Die Kassenzettelliste ist noch nicht verfügbar.
+          <p className="mt-1 text-sm text-gray-600">
+            Alle Kassenzettel im {displayedMonth}. Nur verarbeitete zählen in die Auswertung.
           </p>
+          {receiptList.isPending ? (
+            <p role="status" className="mt-2 text-sm text-gray-600">
+              Kassenzettel werden geladen…
+            </p>
+          ) : receiptList.isError || receiptList.data === null ? (
+            <p role={receiptRows ? 'status' : 'alert'} className="mt-2 text-sm text-red-600">
+              {receiptRows
+                ? 'Die Kassenzettel konnten nicht aktualisiert werden.'
+                : 'Die Kassenzettel konnten nicht geladen werden.'}
+            </p>
+          ) : null}
+          {receiptRows?.length === 0 && (
+            <p className="mt-2 text-sm text-gray-600">Keine Kassenzettel in diesem Monat.</p>
+          )}
+          {receiptRows && receiptRows.length > 0 && (
+            <div className="mt-3">
+              <ReceiptRows householdId={householdId} receipts={receiptRows} />
+            </div>
+          )}
         </section>
       </div>
     </main>
