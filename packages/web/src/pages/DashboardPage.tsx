@@ -166,7 +166,16 @@ function DashboardContent({ householdId }: { householdId: string }) {
     );
   }
   if (!household.isFetchedAfterMount || household.isPending) return <p>Laden…</p>;
-  if (household.isError) return <p className="text-red-600">{household.error.message}</p>;
+  if (household.isError) {
+    return (
+      <div className="text-red-600">
+        <p role="alert">{household.error.message}</p>
+        <Link to="/" className="underline">
+          Zu meinen Haushalten
+        </Link>
+      </div>
+    );
+  }
   return (
     <main>
       <header className="mb-6">
@@ -363,10 +372,6 @@ function DashboardContent({ householdId }: { householdId: string }) {
           </p>
         </section>
       </div>
-
-      <Link to={`/households/${householdId}`} className="mt-6 inline-block text-sm underline">
-        Zur Haushaltsseite
-      </Link>
     </main>
   );
 }
