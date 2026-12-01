@@ -19,7 +19,8 @@
 
 **Implemented**:
 
-- The header opens a modal that loads the signed-in user's households and their
+- «Konto löschen» sits in the account menu («Konto» in the header, next to
+  «Abmelden»), not in the main view (#81). It opens a modal that loads the signed-in user's households and their
   membership lists through the existing API and a session-scoped preview query.
   A confirmed access denial evicts cached private household data, and the dialog
   refreshes the household list before enabling confirmation. It shows the

@@ -17,6 +17,8 @@
 - [x] The household detail page lets the owner hand over the role to another member after confirmation
 - [x] The household detail page lets the owner remove another member after confirmation
 - [x] Owner hands over the role before leaving; when the last member leaves, the household, its receipts and images are deleted
+- [x] Inside a household, the header links to «Haushalt» and «Dashboard»; «Bonbon» leads back to «Meine Haushalte» (#81)
+- [x] An owner with other members who chooses «Haushalt verlassen» is asked to hand over the role first and taken to «Mitglieder», instead of a confirm button the API refuses (#81)
 
 ## Verification
 
@@ -37,6 +39,7 @@
 - At most 5 failed join attempts per user and hour (`join_attempts`); further attempts are rejected until the hour has passed.
 - The owner can't leave without handing over the role first: the API answers `409`. The role passes automatically only on account deletion ([05](05-account-deletion.md)).
 - An owner who is the only member can leave: that deletes the household.
+- The household page checks this up front from the loaded member list. If the list isn't loaded or changes in the meantime, the API's `409` is shown as an error in the dialog.
 - Only the owner can remove other members and hand over the role. Everyone can leave.
 - Leaving, removing and handing over lock the household row, so parallel requests can't leave a household without members or without an owner. Joining and creating an invite also lock the household (`FOR KEY SHARE`) before any invite code, the same order as leaving, so a join can't deadlock with the last member leaving.
 

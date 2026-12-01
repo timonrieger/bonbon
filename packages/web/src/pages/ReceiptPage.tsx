@@ -379,7 +379,7 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
     <main className="flex flex-col gap-6">
       <div>
         <Link to={`/households/${householdId}`} className="text-sm underline">
-          Zur Haushaltsseite
+          <span aria-hidden="true">← </span>Zurück zum Haushalt
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">Kassenzettel</h1>

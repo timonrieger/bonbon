@@ -239,13 +239,24 @@ function HouseholdContent({ householdId }: { householdId: string }) {
   }
   if (!household.data) {
     return (
-      <p role="alert" className="text-red-600">
-        Der Haushalt konnte nicht geladen werden.
-      </p>
+      <div className="text-red-600">
+        <p role="alert">Der Haushalt konnte nicht geladen werden.</p>
+        <Link to="/" className="underline">
+          Zu meinen Haushalten
+        </Link>
+      </div>
     );
   }
 
   const isOwner = household.data.my_role === MyRole.Owner;
+  // The API refuses to let an owner leave while others remain, so say so up front.
+  // If the member list is unknown, the dialog falls back to the API's 409 message.
+  const mustHandOverFirst = isOwner && (members.data?.members.length ?? 0) > 1;
+
+  function showMembers() {
+    setShowLeaveDialog(false);
+    window.requestAnimationFrame(() => membersHeadingRef.current?.focus());
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -259,12 +270,6 @@ function HouseholdContent({ householdId }: { householdId: string }) {
         <p className="text-sm text-gray-600">
           Deine Rolle: {householdRoleLabel(household.data.my_role)}
         </p>
-        <Link
-          to={`/households/${householdId}/dashboard`}
-          className="mt-2 inline-block text-sm underline"
-        >
-          Zum Dashboard
-        </Link>
         <button
           ref={leaveButtonRef}
           type="button"
@@ -354,7 +359,26 @@ function HouseholdContent({ householdId }: { householdId: string }) {
         workflow={receiptUpload}
       />
       <HouseholdReceiptList householdId={householdId} list={receiptList} />
-      {showLeaveDialog && (
+      {showLeaveDialog && mustHandOverFirst && (
+        <ConfirmDialog
+          title="Haushaltsleitung zuerst übergeben"
+          description={
+            <p>
+              Du leitest diesen Haushalt. Bevor du ihn verlassen kannst, übergib die
+              Haushaltsleitung unter «Mitglieder» an ein anderes Mitglied.
+            </p>
+          }
+          error={null}
+          isPending={false}
+          onClose={() => setShowLeaveDialog(false)}
+          onConfirm={showMembers}
+          triggerRef={leaveButtonRef}
+          confirmLabel="Zu den Mitgliedern"
+          pendingLabel="Zu den Mitgliedern"
+          confirmClassName={buttonStyles.primary}
+        />
+      )}
+      {showLeaveDialog && !mustHandOverFirst && (
         <ConfirmDialog
           title="Haushalt verlassen?"
           description={
