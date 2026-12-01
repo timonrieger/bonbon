@@ -1,7 +1,7 @@
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
-import { listReceipts } from '@/api';
+import { listReceipts, type ReceiptSummary } from '@/api';
 import {
   formatDate,
   formatRappen,
@@ -17,31 +17,38 @@ import { readHouseholdResource } from '@/features/households/householdAccess';
 const FIRST_RECEIPT_MONTH = '0001-01';
 const LAST_RECEIPT_MONTH = '9999-11';
 
-export function useHouseholdReceiptList(
+function isInvalidReceiptMonth(month: string) {
+  return (
+    month !== '' &&
+    (month.length !== 7 ||
+      !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) ||
+      month < FIRST_RECEIPT_MONTH ||
+      month > LAST_RECEIPT_MONTH)
+  );
+}
+
+// Receipts of one household, all months for ''. An invalid month requests nothing.
+// The household and dashboard pages share these cache entries.
+export function useReceiptListQuery(
   householdId: string,
-  hasHouseholdAccess: boolean,
-  uploadCompletedAt: number | undefined
+  month: string,
+  enabled: boolean,
+  uploadCompletedAt?: number
 ) {
   const queryClient = useQueryClient();
-  const [selectedMonth, setSelectedMonth] = useState('');
-  const invalidMonth =
-    selectedMonth !== '' &&
-    (selectedMonth.length !== 7 ||
-      !/^\d{4}-(0[1-9]|1[0-2])$/.test(selectedMonth) ||
-      selectedMonth < FIRST_RECEIPT_MONTH ||
-      selectedMonth > LAST_RECEIPT_MONTH);
-  const receipts = useQuery({
-    queryKey: ['receipts', householdId, selectedMonth],
+  const invalidMonth = isInvalidReceiptMonth(month);
+  return useQuery({
+    queryKey: ['receipts', householdId, month],
     queryFn: invalidMonth
       ? skipToken
       : ({ signal }) =>
           readHouseholdResource(
             queryClient,
             householdId,
-            (options) => listReceipts({ householdId, month: selectedMonth || undefined }, options),
+            (options) => listReceipts({ householdId, month: month || undefined }, options),
             signal
           ),
-    enabled: hasHouseholdAccess && !invalidMonth,
+    enabled: enabled && !invalidMonth,
     retry: false,
     refetchIntervalInBackground: false,
     refetchInterval: ({ state }) => {
@@ -61,6 +68,21 @@ export function useHouseholdReceiptList(
       return refreshFailed ? RECEIPT_POLL_ERROR_INTERVAL : RECEIPT_POLL_INTERVAL;
     }
   });
+}
+
+export function useHouseholdReceiptList(
+  householdId: string,
+  hasHouseholdAccess: boolean,
+  uploadCompletedAt: number | undefined
+) {
+  const [selectedMonth, setSelectedMonth] = useState('');
+  const invalidMonth = isInvalidReceiptMonth(selectedMonth);
+  const receipts = useReceiptListQuery(
+    householdId,
+    selectedMonth,
+    hasHouseholdAccess,
+    uploadCompletedAt
+  );
 
   return { selectedMonth, setSelectedMonth, invalidMonth, receipts };
 }
@@ -137,53 +159,63 @@ export function HouseholdReceiptList({
       )}
 
       {receiptRows && receiptRows.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {receiptRows.map((receipt) => {
-            const store = receipt.store?.trim();
-            const uploadedAt =
-              !store || !receipt.purchase_date || receipt.total_rappen === null
-                ? formatUploadTimestamp(receipt.created_at)
-                : null;
-            return (
-              <li key={receipt.id}>
-                <Link
-                  to={`/households/${householdId}/receipts/${receipt.id}`}
-                  className="flex flex-col gap-1 rounded border border-gray-200 px-4 py-3 hover:bg-gray-50 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="break-words font-medium">
-                      {store || 'Geschäft nicht erkannt'}
-                    </span>
-                    <span className="text-sm text-gray-500">
-                      <span className="sr-only">Kaufdatum: </span>
-                      {receipt.purchase_date
-                        ? formatDate(receipt.purchase_date)
-                        : 'Kein Kaufdatum erkannt'}
-                    </span>
-                    {uploadedAt && (
-                      <span className="text-sm text-gray-500">
-                        Hochgeladen am <time dateTime={receipt.created_at}>{uploadedAt}</time>
-                      </span>
-                    )}
-                    {receipt.possible_duplicate && (
-                      <span className="self-start rounded bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-800">
-                        Mögliches Duplikat
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-3 sm:gap-4">
-                    <span className="text-sm font-medium">
-                      <span className="sr-only">Total: </span>
-                      {formatRappen(receipt.total_rappen)}
-                    </span>
-                    <ReceiptStatusBadge status={receipt.status} />
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ReceiptRows householdId={householdId} receipts={receiptRows} />
       )}
     </section>
+  );
+}
+
+export function ReceiptRows({
+  householdId,
+  receipts
+}: {
+  householdId: string;
+  receipts: ReceiptSummary[];
+}) {
+  return (
+    <ul className="flex flex-col gap-2">
+      {receipts.map((receipt) => {
+        const store = receipt.store?.trim();
+        const uploadedAt =
+          !store || !receipt.purchase_date || receipt.total_rappen === null
+            ? formatUploadTimestamp(receipt.created_at)
+            : null;
+        return (
+          <li key={receipt.id}>
+            <Link
+              to={`/households/${householdId}/receipts/${receipt.id}`}
+              className="flex flex-col gap-1 rounded border border-gray-200 px-4 py-3 hover:bg-gray-50 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="break-words font-medium">{store || 'Geschäft nicht erkannt'}</span>
+                <span className="text-sm text-gray-500">
+                  <span className="sr-only">Kaufdatum: </span>
+                  {receipt.purchase_date
+                    ? formatDate(receipt.purchase_date)
+                    : 'Kein Kaufdatum erkannt'}
+                </span>
+                {uploadedAt && (
+                  <span className="text-sm text-gray-500">
+                    Hochgeladen am <time dateTime={receipt.created_at}>{uploadedAt}</time>
+                  </span>
+                )}
+                {receipt.possible_duplicate && (
+                  <span className="self-start rounded bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-800">
+                    Mögliches Duplikat
+                  </span>
+                )}
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-3 sm:gap-4">
+                <span className="text-sm font-medium">
+                  <span className="sr-only">Total: </span>
+                  {formatRappen(receipt.total_rappen)}
+                </span>
+                <ReceiptStatusBadge status={receipt.status} />
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

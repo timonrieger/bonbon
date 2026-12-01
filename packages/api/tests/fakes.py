@@ -54,6 +54,17 @@ class FakeReceipt:
         """Like RECEIPT_DAY in bonbon/receipts/repo.py (without the time zone)."""
         return self.purchase_date or self.created_at.date()
 
+    @property
+    def items_rappen(self) -> int:
+        return sum(item.amount_rappen for item in self.items)
+
+    @property
+    def amount(self) -> int | None:
+        """Like `amount` in bonbon/reports/repo.py: the total, else the item sum."""
+        if self.total_rappen is not None:
+            return self.total_rappen
+        return self.items_rappen if self.items else None
+
 
 @dataclass
 class FakeInvite:
@@ -380,15 +391,19 @@ class FakeDatabase:
         by_category: dict[str, int] = defaultdict(int)
         by_store: dict[str | None, int] = defaultdict(int)
         for r in receipts:
-            by_store[r.store] += r.total_rappen or 0
+            if r.amount is not None:
+                by_store[r.store] += r.amount
             for item in r.items:
                 by_category[item.category] += item.amount_rappen
         return MonthlyReport(
             month=month,
-            total_rappen=sum(r.total_rappen or 0 for r in receipts),
+            total_rappen=sum(r.amount or 0 for r in receipts),
             receipt_count=len(receipts),
+            unassigned_rappen=sum(
+                r.amount - r.items_rappen for r in receipts if r.amount is not None
+            ),
             previous_month_total_rappen=sum(
-                r.total_rappen or 0 for r in self._done(household_id, previous, start)
+                r.amount or 0 for r in self._done(household_id, previous, start)
             ),
             by_category=[
                 CategoryTotal(category=c, total_rappen=t)
@@ -397,6 +412,7 @@ class FakeDatabase:
             by_store=[
                 StoreTotal(store=s, total_rappen=t)
                 for s, t in sorted(by_store.items(), key=lambda st: (-st[1], st[0] is None, st[0]))
+                if t != 0
             ],
         )
 
@@ -410,7 +426,7 @@ class FakeDatabase:
                 MonthTotal(
                     month=first.strftime("%Y-%m"),
                     total_rappen=sum(
-                        r.total_rappen or 0
+                        r.amount or 0
                         for r in self._done(household_id, *month_bounds(first.strftime("%Y-%m")))
                     ),
                 )

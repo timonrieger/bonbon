@@ -114,6 +114,7 @@ export type MonthlyReport = {
     month: string;
     total_rappen: number;
     receipt_count: number;
+    unassigned_rappen: number;
     previous_month_total_rappen: number;
     by_category: CategoryTotal[];
     by_store: StoreTotal[];

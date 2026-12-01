@@ -1545,6 +1545,10 @@
             "type": "integer",
             "title": "Receipt Count"
           },
+          "unassigned_rappen": {
+            "type": "integer",
+            "title": "Unassigned Rappen"
+          },
           "previous_month_total_rappen": {
             "type": "integer",
             "title": "Previous Month Total Rappen"
@@ -1569,6 +1573,7 @@
           "month",
           "total_rappen",
           "receipt_count",
+          "unassigned_rappen",
           "previous_month_total_rappen",
           "by_category",
           "by_store"
