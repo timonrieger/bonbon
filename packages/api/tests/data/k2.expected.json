@@ -1,0 +1,16 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": null,
+  "total_rappen": 2620,
+  "items": [
+    {
+      "name": "HM Supreme Tab Lem 35",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Gebührensack 35L",
+      "category": "Haushalt & Reinigung"
+    }
+  ]
+}

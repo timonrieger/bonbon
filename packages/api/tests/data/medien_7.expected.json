@@ -1,0 +1,236 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-16",
+  "total_rappen": 22250,
+  "items": [
+    {
+      "name": "MClass Joghurt Mokke",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Vermicelles-Becher",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Philadelphia Nature",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Poulet Schnitzel",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Valflora Drink UHI",
+      "category": "Getränke"
+    },
+    {
+      "name": "Migros Hörnli gross",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "MBud Doppelkeks",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Älplermagronen",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Bon Chef Minestrone",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Valflora Vollrahm UHT",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Nacho Chips",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Le Gruyère 130g",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Chicken Mix",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Speckwürfeli",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Spearmint 154g",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "MBud Puffreis Milcher",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MBud Flûtes",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Bon Chef Currysauce",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Binden Normal",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Rindshackfleisch",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Poulet Geschnetzeltes",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Cipollata",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Mehrzweckbeutel",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Äpfel Jonagold",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Migros Erdbeer -Milch",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Knorr Noodles Vegeta",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Wilk Aftershave Lotion",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Emilio Grana Padano",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Valflora Crème Fraîche",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "MClass Apfelmus",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Poulet Schnitzel",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Trockenfleisch",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Klaus Lebkuchen",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MBud Pizza",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "HH Supreme Tab Len 35",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Bon Chef Bratensauce",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Magen- und Darmtee",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "MBud Tortell.Ric./Spin",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "MBud Tortell. Tonate",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "MBud Tortellini Käse",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Vorderschinken",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Migros Ice Coffee",
+      "category": "Getränke"
+    },
+    {
+      "name": "St. Galler Brot ruch",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Picknick Eier Import",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Pfeffer Mutschli",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Eisbergsalat",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Rapelli Salametti",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Bananen",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "NC Cremereiniger",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Syoss Max H. Vax",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Heinz MayoMix 415ml",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Rhabarberwähe 215g",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MBud Joghurt Natur",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Nüsslisalat",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Kart.mehligkochend",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Peperoni gemischt",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "MBud Butter ModelI",
+      "category": "Milchprodukte & Eier"
+    }
+  ]
+}

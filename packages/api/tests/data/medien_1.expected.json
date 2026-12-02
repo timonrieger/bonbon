@@ -1,0 +1,112 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-20",
+  "total_rappen": 10140,
+  "items": [
+    {
+      "name": "MClass Chäs-Chüechli",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Antirutschmatte",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "MBud Orangensaft",
+      "category": "Getränke"
+    },
+    {
+      "name": "Alnatura Cashewdrink",
+      "category": "Getränke"
+    },
+    {
+      "name": "Alnatura Tomatenstücke",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Bio Sonnenblumenkerne",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Bio Kürbiskerne",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Alnatura Buchweizenfl.",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Frey Clouds Almonds",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Clouds Hazelnuts 150g",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Clementinen",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Candida Sensit. Floss",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Migros Kirschen entst.",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Olma Bratwurst",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "M-Clas Ice Coffee",
+      "category": "Getränke"
+    },
+    {
+      "name": "Blévita mit Sesam",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Bio Pfefferminze",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "MPower CR2032 4Stk.",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "MClass Jog. Haselnuss",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Alnatura Gemüsebouill.",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Appenzeller Schmelzkäs",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "MClass Butterzopf",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Bio Twister rustico",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Bio Urchiges Brot",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "H-Schinken Vivandi",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Migros Léger Paprika",
+      "category": "Früchte & Gemüse"
+    }
+  ]
+}

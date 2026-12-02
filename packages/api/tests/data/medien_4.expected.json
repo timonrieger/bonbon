@@ -1,0 +1,156 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-24",
+  "total_rappen": 13915,
+  "items": [
+    {
+      "name": "MClass Joghurt Mokka",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "MBud Joghurt Natur",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Valflora Crème Fraîche",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Fleischkäse",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Rindshackfleisch",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Rindshackfleisch",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Doppelkeks",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Fleischkäse Appenz.",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Barilla Fusilli",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Tempo 56x10",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "MBud Pizza",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Tortillas",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MBud Flûtes",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "M-Bud Puffreis Milcher",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MClass Bärentatzen",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "MBud Toast hell",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Bon Chef Chili Carne",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Rote Kidney Bohnen",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "I AM Shower Men Energy",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "MClass Wienerli",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Klaus Lebkuchen",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Sandwiches",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Pane Passione classic",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MClass Meersalz",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Picknick Eier Import",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Ice Coffee",
+      "category": "Getränke"
+    },
+    {
+      "name": "Migros Erdbeer-Milch",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Kartoffeln festkochend",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Knorr Steinpilzcrème",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "MCLEAN Lurex Schwämme",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Bananen",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Butterkuchenteig",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Zwiebeln",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Valflora Vollrahm UHT",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Vorderschinken",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Tortell.Ric./Spin",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Le Gruyère 130g",
+      "category": "Milchprodukte & Eier"
+    }
+  ]
+}

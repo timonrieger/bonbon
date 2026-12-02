@@ -1,0 +1,12 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Lidl",
+  "purchase_date": "2026-10-21",
+  "total_rappen": 269,
+  "items": [
+    {
+      "name": "Chips Paprika",
+      "category": "Süsswaren & Snacks"
+    }
+  ]
+}

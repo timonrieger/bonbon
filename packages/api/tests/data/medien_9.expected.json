@@ -1,0 +1,200 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-10-26",
+  "total_rappen": 20705,
+  "items": [
+    {
+      "name": "MBud Doppelkeks",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "M-Bud Puffreis Milcher",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MClass Joghurt Mokka",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Erdbeer-Milch",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Ice Coffee",
+      "category": "Getränke"
+    },
+    {
+      "name": "Binden Normal",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Sélec Chips Roots",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "MBud Toast hell",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "M-Drink UHT Brik 12x11",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Valflora Kaffeerahm",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "MClass Bärentatzen",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Paprika Wave Chips",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "MBud Pizza",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Spaghetti",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Migros Sandwiches",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Äpfel Braeburn",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "NC Cremereiniger",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Fleischkäse",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Toastauflage",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MBud Bratspeck",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Knorr Noodles Vegeta.",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Borot Deo Active Citru",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "MBud Wienerli Hot Dog",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "I AM Shower Men Energy",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "I am men Show Re-Fresh",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Tomatenpüree 140g",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Migros Spätzle",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "St. Galler Brot ruch",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Emilio Grana Padano",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Bündnerfleisch",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Schweinsgeschnetzeltes",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Migros Mandeln gestift",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Tuist Dry Ersatztücher",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "MBud Butter Mödeli",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Elmex Sensitive Zahnp,",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Sennenmutschli",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Sojasauce 150ml",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Ketec Glyco. Gloss Sh",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Bananen",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Klaus Lebkuchen",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Sun Queen Ananasstücke",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Philadelphia Nature",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Peperoni gemischt",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Cherrytomaten am Zweig",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "MCLEAN Lurex Schwämme",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Rhabarberwähe 215g",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Mandarinenschnitze",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Zitrone",
+      "category": "Früchte & Gemüse"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-23",
+  "total_rappen": 3220,
+  "items": [
+    {
+      "name": "MBud getr. Tomaten",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Alnatura Bulgur",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Alnatura Quinoa bunt",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Zwiebeln",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Broccoli",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Knoblauch",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "MBud Tofu nature",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Datteltomaten",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Migros Mandeln gemahle",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Migros Haselnüsse gema",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Alnatura Zitronat",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "lnatura Orangeat",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Eier Freiland",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Frey Kochschokolade",
+      "category": "Süsswaren & Snacks"
+    }
+  ]
+}
