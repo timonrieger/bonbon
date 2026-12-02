@@ -47,7 +47,10 @@ export function ReceiptProcessingNotice({
   });
 
   const status = result?.status;
-  const receiptLabel = result?.store || `Upload vom ${formatUploadTimestamp(uploadedAt)}`;
+  const uploadTimestamp = formatUploadTimestamp(uploadedAt);
+  const receiptLabel = [result?.store, uploadTimestamp ? `Upload vom ${uploadTimestamp}` : null]
+    .filter(Boolean)
+    .join(', ');
   const receiptUrl = `/households/${householdId}/receipts/${receiptId}`;
   return (
     <div>
