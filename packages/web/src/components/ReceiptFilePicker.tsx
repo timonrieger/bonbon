@@ -6,6 +6,7 @@
  */
 import { useId } from 'react';
 import { ContentType } from '@/api';
+import { Button } from '@/components/ui/button';
 import { formatBytes, RECEIPT_IMAGE_TYPES } from '@/features/receipts/receiptImage';
 
 interface ReceiptFilePickerProps {
@@ -41,37 +42,44 @@ export function ReceiptFilePicker({
         disabled={disabled}
         className="peer sr-only"
         aria-label="Kassenzettel-Datei auswählen"
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${inputId}-error` : undefined}
         onChange={handleChange}
       />
 
       {selectedFile ? (
         /* Selected state */
-        <div className="flex items-center justify-between rounded border border-gray-300 bg-gray-50 px-3 py-2 text-sm">
-          <span className="truncate text-gray-800" title={selectedFile.name}>
-            {selectedFile.name}{' '}
-            <span className="text-gray-500">({formatBytes(selectedFile.size)})</span>
+        <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted px-3 py-2 text-sm">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-foreground">
+            <span className="truncate" title={selectedFile.name}>
+              {selectedFile.name}
+            </span>{' '}
+            <span className="shrink-0 text-muted-foreground">
+              ({formatBytes(selectedFile.size)})
+            </span>
           </span>
-          <button
+          <Button
             type="button"
+            size="icon"
+            variant="outline"
             onClick={() => onChange(null)}
             disabled={disabled}
-            className="ml-3 shrink-0 text-gray-500 hover:text-gray-800 disabled:opacity-50"
             aria-label="Ausgewählte Datei entfernen"
           >
-            ✕
-          </button>
+            <span aria-hidden="true">✕</span>
+          </Button>
         </div>
       ) : (
         /* Empty state – click-to-browse trigger */
         <label
           htmlFor={inputId}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-gray-300 px-4 py-6 text-center text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+          className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-input px-4 py-6 text-center text-sm text-muted-foreground hover:border-foreground hover:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
         >
           <span className="text-2xl" aria-hidden="true">
             📄
           </span>
           <span className="mt-1">JPG, PNG oder einseitiges PDF auswählen</span>
-          <span className="text-xs text-gray-400">Maximal 5 MB</span>
+          <span className="text-xs text-muted-foreground">Maximal 5 MB</span>
         </label>
       )}
 
@@ -79,7 +87,7 @@ export function ReceiptFilePicker({
       {selectedFile && !disabled && (
         <label
           htmlFor={inputId}
-          className="cursor-pointer text-xs text-gray-500 underline hover:text-gray-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
+          className="w-fit cursor-pointer rounded-md text-xs text-muted-foreground underline hover:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
         >
           Andere Datei auswählen
         </label>
@@ -89,7 +97,7 @@ export function ReceiptFilePicker({
         {validating && 'Das PDF wird geprüft…'}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p id={`${inputId}-error`} role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
