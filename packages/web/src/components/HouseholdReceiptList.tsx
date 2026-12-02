@@ -1,7 +1,7 @@
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
-import { listReceipts, type ReceiptSummary } from '@/api';
+import { listReceipts, type ReceiptSummary, Status } from '@/api';
 import {
   formatDate,
   formatRappen,
@@ -98,6 +98,7 @@ export function HouseholdReceiptList({
   const monthInputId = useId();
   const monthErrorId = `${monthInputId}-error`;
   const receiptRows = receipts.data?.receipts;
+  const loadingReceipts = receipts.isPending || (receipts.isFetching && receiptRows?.length === 0);
 
   return (
     <section aria-labelledby="receipts-heading">
@@ -136,7 +137,7 @@ export function HouseholdReceiptList({
         </p>
       )}
 
-      {receipts.isPending && !invalidMonth && (
+      {loadingReceipts && !invalidMonth && (
         <p role="status" className="text-sm text-gray-600">
           Kassenzettel werden geladen…
         </p>
@@ -150,7 +151,7 @@ export function HouseholdReceiptList({
         </p>
       )}
 
-      {receiptRows?.length === 0 && (
+      {receiptRows?.length === 0 && !loadingReceipts && (
         <p className="text-sm text-gray-500">
           {selectedMonth
             ? 'Keine Kassenzettel in diesem Monat.'
@@ -175,9 +176,10 @@ export function ReceiptRows({
   return (
     <ul className="flex flex-col gap-2">
       {receipts.map((receipt) => {
+        const processing = receipt.status === Status.Uploaded;
         const store = receipt.store?.trim();
         const uploadedAt =
-          !store || !receipt.purchase_date || receipt.total_rappen === null
+          processing || !store || !receipt.purchase_date || receipt.total_rappen === null
             ? formatUploadTimestamp(receipt.created_at)
             : null;
         return (
@@ -187,13 +189,17 @@ export function ReceiptRows({
               className="flex flex-col gap-1 rounded border border-gray-200 px-4 py-3 hover:bg-gray-50 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="break-words font-medium">{store || 'Geschäft nicht erkannt'}</span>
-                <span className="text-sm text-gray-500">
-                  <span className="sr-only">Kaufdatum: </span>
-                  {receipt.purchase_date
-                    ? formatDate(receipt.purchase_date)
-                    : 'Kein Kaufdatum erkannt'}
+                <span className="break-words font-medium">
+                  {processing ? 'Wird verarbeitet' : store || 'Geschäft nicht erkannt'}
                 </span>
+                {!processing && (
+                  <span className="text-sm text-gray-500">
+                    <span className="sr-only">Kaufdatum: </span>
+                    {receipt.purchase_date
+                      ? formatDate(receipt.purchase_date)
+                      : 'Kein Kaufdatum erkannt'}
+                  </span>
+                )}
                 {uploadedAt && (
                   <span className="text-sm text-gray-500">
                     Hochgeladen am <time dateTime={receipt.created_at}>{uploadedAt}</time>
@@ -206,10 +212,12 @@ export function ReceiptRows({
                 )}
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-3 sm:gap-4">
-                <span className="text-sm font-medium">
-                  <span className="sr-only">Total: </span>
-                  {formatRappen(receipt.total_rappen)}
-                </span>
+                {!processing && (
+                  <span className="text-sm font-medium">
+                    <span className="sr-only">Total: </span>
+                    {formatRappen(receipt.total_rappen)}
+                  </span>
+                )}
                 <ReceiptStatusBadge status={receipt.status} />
               </div>
             </Link>

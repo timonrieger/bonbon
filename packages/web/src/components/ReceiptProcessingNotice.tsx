@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { getReceipt, Status } from '@/api';
 import { readPrivateResource } from '@/api/privateQuery';
 import {
+  formatUploadTimestamp,
   isReceiptProcessing,
   RECEIPT_POLL_ERROR_INTERVAL,
   RECEIPT_POLL_INTERVAL
@@ -19,7 +20,7 @@ export function ReceiptProcessingNotice({
   uploadedAt: string;
 }) {
   const queryClient = useQueryClient();
-  const { data: status } = useQuery({
+  const { data: result } = useQuery({
     queryKey: ['receipt', householdId, receiptId, 'processingStatus'],
     queryFn: async ({ signal }) => {
       const receipt = await readPrivateResource(
@@ -34,10 +35,10 @@ export function ReceiptProcessingNotice({
         // Extraction can move the receipt to a different month.
         void queryClient.invalidateQueries({ queryKey: ['receipts', householdId] });
       }
-      return receipt?.status ?? null;
+      return receipt ? { status: receipt.status, store: receipt.store?.trim() } : null;
     },
     enabled: ({ state }) =>
-      (state.data === undefined || state.data === Status.Uploaded) &&
+      (state.data === undefined || state.data?.status === Status.Uploaded) &&
       isReceiptProcessing({ status: Status.Uploaded, created_at: uploadedAt }),
     retry: false,
     refetchIntervalInBackground: false,
@@ -45,13 +46,15 @@ export function ReceiptProcessingNotice({
       state.status === 'error' ? RECEIPT_POLL_ERROR_INTERVAL : RECEIPT_POLL_INTERVAL
   });
 
+  const status = result?.status;
+  const receiptLabel = result?.store || `Upload vom ${formatUploadTimestamp(uploadedAt)}`;
   const receiptUrl = `/households/${householdId}/receipts/${receiptId}`;
   return (
     <div>
       <div role="status">
         {status === Status.Done && (
           <p className="mt-2 rounded bg-green-50 p-3 text-sm text-green-800">
-            Der Kassenzettel wurde erfolgreich verarbeitet.{' '}
+            Der Kassenzettel ({receiptLabel}) wurde erfolgreich verarbeitet.{' '}
             <Link to={receiptUrl} className="underline">
               Kassenzettel ansehen
             </Link>
