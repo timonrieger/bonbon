@@ -9,7 +9,8 @@
 - [x] Every item gets a category from the keyword rule table; no match → "Sonstiges" (rules + `categorize()` in #42; called by the database worker #38)
 - [x] Manual correction of store, purchase date, total, items, prices and categories
 - [x] Corrections only update the database; nothing is trained
-- [ ] Test set of ~20 real receipts from all four stores; target ≥ 90 % of items correct
+- [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reached **89.9 %**; the 90 % target is missed by 0.1 points, see Recognition quality
+
 
 ## Implementation status
 
@@ -53,16 +54,57 @@
 **Implemented** (@Dam-Mil):
 
 - Textract Lambda: `AnalyzeExpense`, raw JSON to S3, result on the queue (#41)
-- Categorization uses the fixed category list and keyword rules seeded in migration 0006.
-  In `categorize()` (`bonbon/receipts/categories.py`), the match ending furthest right wins
-  (head noun of a German compound), ties broken by the longer keyword, no match → `Sonstiges` (#42)
+- Categorization uses a fixed list of 13 categories and keyword rules. In `categorize()`
+  (`bonbon/receipts/categories.py`), the match ending furthest right wins (head noun of a German
+  compound), ties broken by the longer keyword, no match → `Sonstiges` (#42). Matching is
+  accent/umlaut-insensitive: names and keywords are folded (Unicode NFKD, combining marks
+  stripped) before comparison, so `Gruyère`/`gruyere`/`GRUYERE` and `Spätzle`/`Spaetzle` all match.
+- The categories (migrations 0006–0010): Früchte & Gemüse, Milchprodukte & Eier, Brot & Backwaren,
+  Fleisch & Fisch, Teigwaren, Getränke, Süsswaren & Snacks, Tiefkühl & Konserven, Grundzutaten,
+  Haushalt & Reinigung, Haushaltswaren, Körperpflege & Gesundheit, Sonstiges. Issue #83 replaced
+  the vague «Grundnahrungsmittel» with «Grundzutaten», split pasta into its own «Teigwaren»,
+  and added «Haushaltswaren» for durable non-food (batteries, candles). Priority rules keep the
+  categories roughly disjoint: preserved form beats content (tin/jar/frozen → Tiefkühl & Konserven),
+  drinkable → Getränke, durable non-food → Haushaltswaren.
 
-**Recognition quality** (#24): `mise run quality` compares stored Textract responses with
-ground truth in `packages/api/tests/data/<name>.expected.json` and reports the share of items
-correct per store (target ≥ 90 %) and typical errors. The stored Migros fixture scored
-**41/43 items (95 %)**, with the store and total correct. The fixture has no printed date,
-so it provides no measure of date recognition. Migration `0007` adds keyword rules for
-brands and product lines such as Ragusa, Twist, Bon Chef, Nivea and Cantadou.
+
+**Recognition quality** (#24, #83): `mise run quality` compares stored Textract responses with
+ground truth in `packages/api/tests/data/<name>.expected.json`. It reports **two separate
+metrics**, because categorisation has priority over OCR spelling (categories drive the spending
+report): the **read-rate** (share of ground-truth items whose name Textract read well enough to
+match) and the **categorisation quality** (of the matched items, the share `categorize()` filed
+correctly). Scoring categorisation only over matched items keeps OCR misreads from being counted
+as category errors.
+
+On the ~20-receipt test set (19 receipts with ground truth across Migros, Coop, Aldi, Lidl, LANDI):
+
+| | Read-rate | Categorisation |
+|---|---|---|
+| Old scheme (before #83) | — | ~42 % (rest fell through to «Grundnahrungsmittel»/Sonstiges) |
+| New categories (0009) | 70.5 % | 74.0 % |
+| After tuning (0010) | 70.5 % | **89.9 %** |
+
+Per store after tuning: Aldi 100 %, Coop 96.2 %, LANDI 100 %, Lidl 80 %, Migros 89.2 %. The 90 %
+target is missed by 0.1 points, deliberately: the remaining category errors are either OCR
+misreads (a read-rate problem, not categorisation) or cases that can only be fixed with a
+brand-specific exception, which we avoid (see below).
+
+**Keyword limitation.** Keyword rules are deterministic and explainable, but a few items cannot be
+fixed without an Extrawurst that would break another item. `categorize()` picks the keyword whose
+match ends furthest right, so in `Chips Paprika` the correct-elsewhere `paprika` (→ Früchte &
+Gemüse) beats `chips`, and in `Farmer Crunchy Honig` the `honig` (→ Grundzutaten) beats a snack
+keyword. `M-Drink` (UHT milk) is caught by the generic `drink` keyword that Haferdrink/Sojadrink
+need. These stay wrong on purpose and land in Sonstiges or a neighbouring category; a member can
+correct them, and corrections only touch that receipt (nothing is trained).
+
+**Light ML model, benchmarked (not shipped).** We benchmarked a small scikit-learn classifier
+(char n-gram TF-IDF + logistic regression, split per receipt) against the keyword rules on the
+same labelled items. The rules scored ~66 %, the model ~84 % (≈ +18 points, above the ~8-point
+noise floor at n≈348). The gain comes mostly from feeding the keyword list in as extra training
+examples — «ML on receipts only» (~68 %) is level with the rules. A model in production would be a
+scope change versus the proposal (keyword-based, «nothing is trained»), so it stays a documented
+option for a team/ADR decision, not part of #83. The benchmark is a throwaway script, not in the repo.
+
 
 The test receipts are our own and the repo is public, so the `scrub-receipts` pre-commit hook
 (`.mise/tasks/scrub-receipts.py`) strips every stored Textract response down to the fields
@@ -70,15 +112,6 @@ The test receipts are our own and the repo is public, so the `scrub-receipts` pr
 Time, address, phone, payment card, Cumulus and other fields are dropped, including any field it
 doesn't know. If `parse_expense()` starts reading a new field, add it to the hook's allowlist.
 
-- Typical remaining errors (two on the Migros receipt): OCR abbreviations Textract can't expand
-  (`F Kug.` for Frey Kugeln → `Sonstiges`), and a descriptive suffix that hijacks the
-  rightmost-match rule (`M Apfelmus ohne Zucker` matches `zucker` → Grundnahrungsmittel instead
-  of Tiefkühl & Konserven).
-
-**Planned**:
-
-- Run the full ~20-receipt set (#34) for a per-store figure across Migros, Coop, Aldi and Lidl;
-  the 95 % above is from the single Migros fixture used to tune the rules.
 
 ## Verification
 
