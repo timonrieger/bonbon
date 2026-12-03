@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; frame-src 'none'; img-src 'self' data: blob:">
   <title>PDF receipt browser tests</title>
   <main id="app"></main>
   <pre id="result">PENDING</pre>
   <script type="module">
+    import '../src/index.css';
     import { Authenticator } from '@aws-amplify/ui-react';
     import { useQueryClient } from '@tanstack/react-query';
     import { Amplify } from 'aws-amplify';
@@ -269,11 +271,21 @@
       assert(host.textContent.includes('wird geprüft'), 'Validation was not announced');
       host.querySelector('[aria-label="Ausgewählte Datei entfernen"]').click();
       await until(() => !uploadButton(), 'Removed PDF remained selected');
-      const image = file('placeholder', ContentType.ImagePng, 'replacement.png');
+      const image = file('placeholder', ContentType.ImagePng, `replacement-${'x'.repeat(160)}.png`);
       select(original);
       assert(host.textContent.includes('wird geprüft'), 'Replacement race did not start');
       select(image);
       await until(() => host.textContent.includes(image.name) && !uploadButton()?.disabled, 'Image did not replace pending PDF');
+      // Exercise a narrow picker even when the fixture is opened in a desktop viewport.
+      const remove = host.querySelector('[aria-label="Ausgewählte Datei entfernen"]');
+      const row = remove.parentElement;
+      row.style.maxWidth = '18rem';
+      const rowRect = row.getBoundingClientRect();
+      const actionRect = remove.getBoundingClientRect();
+      assert(rowRect.width > 0 && row.scrollWidth <= row.clientWidth &&
+        actionRect.width > 0 && actionRect.left >= rowRect.left && actionRect.right <= rowRect.right &&
+        actionRect.right <= innerWidth, 'A long filename pushed the remove action outside the picker');
+      row.style.removeProperty('max-width');
       pass('Picker rejects invalid PDFs and ignores removed or replaced validation results');
 
       select(original);
