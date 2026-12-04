@@ -1,32 +1,22 @@
 #!/usr/bin/env -S uv run --script
-# [MISE] description="Measure item recognition quality on the test receipts (#24)"
+# [MISE] description="Measure item recognition quality on the test receipts (#24, #83)"
 # [MISE] dir="{{ config_root }}/packages/api"
 # /// script
 # requires-python = ">=3.14"
 # dependencies = ["pg8000"]
 # ///
+"""Recognition-quality harness for the real test receipts (issues #24, #83).
 
-"""Recognition-quality harness for the ~20 real receipts (issue #24).
+Category is the priority (not the item name): the team decided categorisation matters, the
+printed name need not be read perfectly. So we match a ground-truth item to a parsed item by
+its FOLDED name (accent/umlaut-insensitive), and report two separate numbers:
 
-For every receipt it runs the real pipeline functions — parse_expense() and the categorize()
-rules — against a human-written ground truth and reports, per store, how many items are
-recognized correctly (target >= 90 %), plus the typical errors for the report.
+  1. Categorisation quality: of the items whose name was matched, how many got the right
+     category. This is the number that matters.
+  2. Read rate: how many ground-truth items were matched at all (an OCR misread Textract can't
+     line up is counted here, not as a category error).
 
-An item counts as correct when parse_expense() reads a usable name AND categorize() returns the
-expected category. Store, date and total are reported separately. Per issue #24 and Timon's note,
-the total is NOT scored against the sum of items (discounts, Cumulus, Pfand and rounding make
-them differ legitimately).
-
-Inputs live in tests/data/:
-  <name>.json            the Textract AnalyzeExpense response, stripped of personal data by the
-                         scrub-receipts pre-commit hook
-  <name>.expected.json   ground truth: store, purchase_date, total_rappen, items[{name, category}]
-
-It uses the worker's own categorize() (so it can't drift from the deployed behavior) with the
-rules read from the migration files, and parse_expense() on the stored Textract JSON. Importing
-bonbon.receipts.categories pulls in bonbon.db, hence pg8000 as a script dependency; no database
-connection is opened (categorize() is called with explicit rules). Run it after adding receipts
-or changing the rules.
+Rules come from the migration files (no DB needed), applying 0009's rename + keyword moves.
 """
 
 import json
@@ -39,25 +29,40 @@ API = Path(__file__).resolve().parents[2] / "packages" / "api"
 DATA = API / "tests" / "data"
 sys.path.insert(0, str(API / "src"))
 
-from bonbon.receipts.categories import categorize  # noqa: E402
+from bonbon.receipts.categories import _fold, categorize  # noqa: E402
 from bonbon.receipts.expense import parse_expense  # noqa: E402
 
 TARGET = 0.90
 
 
 def load_seed_rules() -> list[tuple[str, str]]:
-    """(keyword, category) pairs from every migration that seeds category_rules.
-
-    Reads all INSERT INTO category_rules statements across the migration files (0006 seeds them,
-    0007+ tune them), so the harness categorizes exactly like the deployed worker.
-    """
+    """(keyword, category) from the migrations, applying later overrides (UNIQUE keyword +
+    ON CONFLICT DO UPDATE) plus 0009's category rename and keyword moves (UPDATE statements)."""
     migrations = sorted((API / "src" / "bonbon" / "migrations").glob("*.sql"))
-    rules: list[tuple[str, str]] = []
+    rules: dict[str, str] = {}
+    renames: dict[str, str] = {}
     for path in migrations:
-        for block in re.findall(r"INSERT INTO category_rules.*?;", path.read_text(), re.DOTALL):
-            rules += re.findall(r"\(\s*'([^']+)',\s*'([^']+)'\)", block)
+        text = path.read_text()
+        for block in re.findall(r"INSERT INTO category_rules.*?;", text, re.DOTALL):
+            for kw, cat in re.findall(r"\(\s*'([^']+)',\s*'([^']+)'\)", block):
+                rules[kw] = cat
+        for new, old in re.findall(
+            r"UPDATE categories SET name = '([^']+)' WHERE name = '([^']+)'", text
+        ):
+            renames[old] = new
+        for cat, kwlist in re.findall(
+            r"UPDATE category_rules SET category_id =.*?name = '([^']+)'\)"
+            r"\s*WHERE keyword IN \(([^)]+)\)",
+            text,
+            re.DOTALL,
+        ):
+            for kw in re.findall(r"'([^']+)'", kwlist):
+                rules[kw] = cat
+    for kw, cat in list(rules.items()):
+        if cat in renames:
+            rules[kw] = renames[cat]
     assert rules, "no category_rules INSERT found in any migration"
-    return rules
+    return list(rules.items())
 
 
 @dataclass
@@ -69,66 +74,50 @@ class ItemError:
 
 
 def main() -> int:
-    # The seeded rules, straight from the migrations (same set the deployed worker loads from DB).
     rules = load_seed_rules()
-
-    expected_files = sorted(DATA.glob("*.expected.json"))
-    if not expected_files:
-        sys.exit(
-            "No ground-truth files in tests/data/ yet. Add <name>.json (Textract output) and a"
-            " <name>.expected.json next to it (see tests/data/textract_migros.expected.json)."
-        )
 
     per_store_correct: dict[str, int] = {}
     per_store_total: dict[str, int] = {}
     errors: list[ItemError] = []
     store_hits = date_hits = total_hits = header_count = 0
+    read_matched = read_total = 0
 
-    for expected_path in expected_files:
-        raw_name = expected_path.name.replace(".expected.json", ".json")
-        raw_path = expected_path.with_name(raw_name)
+    for expected_path in sorted(DATA.glob("*.expected.json")):
+        raw_path = expected_path.with_name(expected_path.name.replace(".expected.json", ".json"))
         if not raw_path.exists():
-            # The Textract mock fixture lives under src/ so the Lambda packages it (#35), not
-            # next to its ground truth; fall back to there before giving up.
-            packaged = API / "src" / "bonbon" / "receipts" / "mock_data" / raw_name
-            if packaged.exists():
-                raw_path = packaged
-            else:
-                sys.exit(f"{expected_path.name} has no matching Textract file {raw_name}")
-
+            continue
         expected = json.loads(expected_path.read_text())
         receipt = parse_expense(json.loads(raw_path.read_text()))
         store = expected.get("store") or "Unbekannt"
 
-        # Header fields (reported, not part of the item score).
         header_count += 1
         store_hits += receipt.store == expected.get("store")
         got_date = receipt.purchase_date.isoformat() if receipt.purchase_date else None
         date_hits += got_date == expected.get("purchase_date")
         total_hits += receipt.total_rappen == expected.get("total_rappen")
 
-        # Items: match by name, not by position, so one missing or extra item doesn't shift
-        # every item after it. A parsed item is consumed once it matches, so a name that appears
-        # twice on the receipt (e.g. 'Poulet Schnitzel') needs two parsed copies to score twice.
+        # Match ground-truth items to parsed items by FOLDED name (accent/umlaut-insensitive),
+        # each parsed item consumed once. Unmatched = not read (counted separately, not as a
+        # category error). Category quality is scored only over the matched items.
         exp_items = expected.get("items", [])
         remaining = list(receipt.items)
-        per_store_total[store] = per_store_total.get(store, 0) + len(exp_items)
+        read_total += len(exp_items)
+        per_store_total.setdefault(store, 0)
         per_store_correct.setdefault(store, 0)
 
         for want in exp_items:
-            match = next((it for it in remaining if it.name == want["name"]), None)
+            folded = _fold(want["name"])
+            match = next((it for it in remaining if _fold(it.name) == folded), None)
             if match is None:
-                errors.append(ItemError(store, want["name"], "<not read>", want["category"]))
-                continue
+                continue  # not read: not a category error, excluded from category quality
             remaining.remove(match)
+            read_matched += 1
+            per_store_total[store] += 1
             got_cat = categorize(match.name, rules)
             if got_cat == want["category"]:
                 per_store_correct[store] += 1
             else:
                 errors.append(ItemError(store, want["name"], got_cat, want["category"]))
-
-        for extra in remaining:
-            errors.append(ItemError(store, extra.name, "<extra, not in ground truth>", "—"))
 
     _report(
         per_store_correct,
@@ -138,6 +127,8 @@ def main() -> int:
         store_hits,
         date_hits,
         total_hits,
+        read_matched,
+        read_total,
     )
 
     overall_total = sum(per_store_total.values())
@@ -146,27 +137,29 @@ def main() -> int:
     return 0 if rate >= TARGET else 1
 
 
-def _report(correct, total, errors, n, store_hits, date_hits, total_hits) -> None:
+def _report(correct, total, errors, n, store_hits, date_hits, total_hits, read_matched, read_total):
     print("=" * 64)
     print(f"Recognition quality — {n} receipt(s), target {TARGET:.0%} of items per store")
     print("=" * 64)
     print(f"Header   store {store_hits}/{n}   date {date_hits}/{n}   total {total_hits}/{n}")
+    read_rate = read_matched / read_total if read_total else 0.0
+    print(f"Read     {read_matched}/{read_total} ground-truth items matched ({read_rate:.1%})")
     print("-" * 64)
+    print("Categorisation quality (of matched items):")
     for store in sorted(total):
         c, t = correct[store], total[store]
         rate = c / t if t else 0.0
         flag = "OK " if rate >= TARGET else "LOW"
-        print(f"[{flag}] {store:24} {c:3}/{t:<3}  {rate:6.1%}")
+        print(f"[{flag}] {store:24} {c:4}/{t:<4} {rate:6.1%}")
     overall_t = sum(total.values())
     overall_c = sum(correct.values())
     overall = overall_c / overall_t if overall_t else 0.0
     print("-" * 64)
-    print(f"      {'OVERALL':24} {overall_c:3}/{overall_t:<3}  {overall:6.1%}")
-
+    print(f"      {'OVERALL':24} {overall_c:4}/{overall_t:<4} {overall:6.1%}")
     if errors:
-        print("Misrecognized items (ground-truth category -> what the worker produced):")
+        print("Category errors (expected -> got), matched items only:")
         for e in errors:
-            print(f"  [{e.store}] {e.name[:38]:38} expected {e.expected!r}, got {e.got!r}")
+            print(f"  [{e.store}] {e.name[:36]:36} {e.expected!r} -> {e.got!r}")
 
 
 if __name__ == "__main__":

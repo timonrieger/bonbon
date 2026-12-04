@@ -1,0 +1,24 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Coop",
+  "purchase_date": "2026-11-21",
+  "total_rappen": 740,
+  "items": [
+    {
+      "name": "Laugengipfel mit Ke",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Choco Croissant 85G",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MH Chocato-Drink",
+      "category": "Getränke"
+    },
+    {
+      "name": "Mr.Big Cappucc.",
+      "category": "Getränke"
+    }
+  ]
+}

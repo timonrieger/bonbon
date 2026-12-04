@@ -1,0 +1,205 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-10-19",
+  "total_rappen": 22695,
+  "items": [
+    {
+      "name": "Tischsets 12 Stück",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Valflora Drink UHT",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Petit Beurre Schoko.",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "MBud Pizza",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Geschenkpapier 10nx70c",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "MClass Joghurt Mokka",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Binden Normal",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "MClass Japonais 115g",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Knorr Noodles Vegeta.",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "M-Bud Puffreis Milcher",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Optimum Mottenschutz",
+      "category": "Sonstiges"
+    },
+    {
+      "name": "Potz Javel Nature",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Migros Hausmachernudel",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Migros Alplermagronen",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Paprika Wave Chips",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "MHOME Deckenschutzhü.",
+      "category": "Sonstiges"
+    },
+    {
+      "name": "Bio Rahmspinat",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Servietten 33x33cm",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Blevita Tom.&Basilikun",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Raccard Nature Scheib",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Condy CH Cornichans",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "MClass Apfelmus",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Eisbergsalat",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Migros Buns",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Emilio Grana Padano",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Knorr Bündner Gersten",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Raccard assortiert",
+      "category": "Milchprodukte & Eier"
+    },
+
+    {
+      "name": "Kart.mehligknehend",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "HH Regeneriersalz",
+      "category": "Haushalt & Reinigung"
+    },
+    {
+      "name": "Eier Freiland",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Rhabarberwähe 215g",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Ice Coffee",
+      "category": "Getränke"
+    },
+    {
+      "name": "Poulet Geschnetzeltes",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Speckwürfeli",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Migros Erdbeer-Milch",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Valflora Vollrahm UHT",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Schwägalpmutschli",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Condy Silberzwiebeln",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Cipollata",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Rind Hamburger",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Rind Hamburger",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Trauben Italia",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Heinz MayoMix 415ml",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Ketec Glyco. Gloss Sn",
+      "category": "Körperpflege & Gesundheit"
+    },
+    {
+      "name": "Extra Kart. Amandine",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Zwiebeln",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "XL Kuchenteig",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Cantadou Pfeffer",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Champignons weiss",
+      "category": "Früchte & Gemüse"
+    }
+  ]
+}

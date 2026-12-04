@@ -1,0 +1,20 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "LANDI",
+  "purchase_date": "2026-11-25",
+  "total_rappen": 3120,
+  "items": [
+    {
+      "name": "Eier Freiland Herisau per Stk",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Lagerbier Farmer Dose",
+      "category": "Getränke"
+    },
+    {
+      "name": "Äpfel Kl. 2 Herisau per kg",
+      "category": "Früchte & Gemüse"
+    }
+  ]
+}

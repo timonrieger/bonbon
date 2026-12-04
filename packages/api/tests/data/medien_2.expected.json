@@ -1,0 +1,172 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-27",
+  "total_rappen": 18805,
+  "items": [
+    {
+      "name": "Alnatura Tomatenstücke",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Migros Erbsen",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "JuraSel Tafelsalz Jod",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Condy Silberzwiebeln",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Condy Gewürzgurken",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Condy Zucchetti Curry",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Condy Cornichons",
+      "category": "Tiefkühl & Konserven"
+    },
+    {
+      "name": "Clouds Hazelnuts 150g",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Schweinsplätzli kg",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MClass Buttergipfel",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Spaghetti",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "MClass Bratbutter",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Hörnli Extra",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "Appenzeller Mild",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Champignons braun",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Bio Fairtrade Ingwer",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Bio Fairtrade Bananen",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Kartoffeln Raclette",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Knollensellerie",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Wirz",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "MBud Orangensaft",
+      "category": "Getränke"
+    },
+    {
+      "name": "Bio Zucchetti",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Passionsfrucht",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Kartoffelstock",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Bio Urchiges Brot",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Léger Paprika",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Bio Salatkräuter 58g",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Farmer Crunchy Honig",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Migros Toast Butter",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "M-Clas Curry mild 50g",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Appenzeller Raclette",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Raclette Nature",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Wellenspätzli",
+      "category": "Teigwaren"
+    },
+    {
+      "name": "H-Schinken Vivandi",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Alnatura Eiweissbrot",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Appenzeller Schmelzkäs",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Joghurt Rhabarber/Van.",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Cottage Cheese",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Valflora Vorzugsbutter",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Fleischvögel",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "MClass Butterzöpfli",
+      "category": "Brot & Backwaren"
+    }
+  ]
+}

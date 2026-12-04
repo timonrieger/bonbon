@@ -1,0 +1,76 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Coop",
+  "purchase_date": null,
+  "total_rappen": 19515,
+  "items": [
+    {
+      "name": "Silser Fleischkäse",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Ruchbrot 1 000G",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "IPS VollmilchUHT 3.",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Die Butter 250g",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "S-Hals Braten",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Schweins Cordon-ble",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Schweins Cordon-ble",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Lachsfilets ASC TK",
+      "category": "Fleisch & Fisch"
+    },
+    {
+      "name": "Zweifel Chips Aroma",
+      "category": "Süsswaren & Snacks"
+    },
+    {
+      "name": "Coca Cola 33cl",
+      "category": "Getränke"
+    },
+    {
+      "name": "1 kg Stumpenkerzen",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "4er Rusticokerzen 8",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "4er Set Adventskerz",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Baumkerzen rot",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Stumpenkerze gehämm",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Rustik Stumpenkerze",
+      "category": "Haushaltswaren"
+    },
+    {
+      "name": "Functional Top Box",
+      "category": "Sonstiges"
+    }
+  ]
+}
