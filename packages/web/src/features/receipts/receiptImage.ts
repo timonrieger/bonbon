@@ -103,18 +103,25 @@ export async function prepareReceiptImage(
       draw(scale);
       let output = await encodeJpeg(canvas, 0.9);
       signal.throwIfAborted();
-      if (output.size > TARGET_BYTES) {
-        // Encode from the same pixels to avoid accumulating JPEG artifacts.
-        const candidate = await encodeJpeg(canvas, 0.84);
+      // Encode from the same pixels to avoid accumulating JPEG artifacts.
+      for (const quality of [0.84, 0.78]) {
+        if (output.size <= TARGET_BYTES) break;
+        const candidate = await encodeJpeg(canvas, quality);
         signal.throwIfAborted();
         if (candidate.size < output.size) output = candidate;
       }
-      if (output.size > TARGET_BYTES && smallerScale <= scale * 0.95) {
+
+      if (output.size > TARGET_BYTES) {
         // Resize from the oriented original, never from a previously encoded JPEG.
-        draw(smallerScale);
-        const candidate = await encodeJpeg(canvas, 0.86);
-        signal.throwIfAborted();
-        if (candidate.size < output.size) output = candidate;
+        const canResize = smallerScale <= scale * 0.95;
+        if (canResize) draw(smallerScale);
+
+        for (const quality of canResize ? [0.86, 0.8, 0.74, 0.68] : [0.74, 0.68]) {
+          if (output.size <= TARGET_BYTES) break;
+          const candidate = await encodeJpeg(canvas, quality);
+          signal.throwIfAborted();
+          if (candidate.size < output.size) output = candidate;
+        }
       }
 
       // A small saving does not justify replacing a validated original.
