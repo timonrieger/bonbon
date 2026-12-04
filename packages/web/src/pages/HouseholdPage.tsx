@@ -1,6 +1,7 @@
 import { useAuthenticator } from '@aws-amplify/ui-react';
 import { HttpError } from '@oazapfts/runtime';
 import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Copy, LogOut, UserMinus } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
@@ -22,6 +23,7 @@ import { useSessionMutation, useSessionSignal } from '@/components/Authenticated
 import { buttonStyles } from '@/components/buttonStyles';
 import { HouseholdReceiptList, useHouseholdReceiptList } from '@/components/HouseholdReceiptList';
 import { ReceiptUploadSection } from '@/components/ReceiptUploadSection';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   denyHouseholdAccess,
   handleHouseholdAccessError,
@@ -278,8 +280,9 @@ function HouseholdContent({ householdId }: { householdId: string }) {
             leave.reset();
             setShowLeaveDialog(true);
           }}
-          className={`${buttonStyles.dangerOutline} mt-3 block`}
+          className={`${buttonStyles.dangerOutline} mt-3 inline-flex items-center gap-2`}
         >
+          <LogOut className="size-4 shrink-0" aria-hidden="true" />
           Haushalt verlassen
         </button>
         {activeUpload && (
@@ -290,67 +293,70 @@ function HouseholdContent({ householdId }: { householdId: string }) {
       </div>
 
       <section aria-labelledby="members-heading">
-        <h2
-          id="members-heading"
-          ref={membersHeadingRef}
-          tabIndex={-1}
-          className="mb-3 text-lg font-medium"
-        >
-          Mitglieder
-        </h2>
+        <Card>
+          <CardHeader>
+            <CardTitle id="members-heading" ref={membersHeadingRef} tabIndex={-1}>
+              Mitglieder
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {members.isPending && (
+              <p className="text-sm text-gray-600">Mitglieder werden geladen…</p>
+            )}
+            {(members.isError || members.data === null) && (
+              <p role="alert" className="text-sm text-red-600">
+                {members.error?.message ?? 'Die Mitglieder sind nicht verfügbar.'}
+              </p>
+            )}
+            {members.data?.members.length === 0 && (
+              <p className="text-sm text-gray-600">Keine Mitglieder gefunden.</p>
+            )}
+            {members.data && members.data.members.length > 0 && (
+              <ul className="divide-y divide-border">
+                {members.data.members.map((member) => (
+                  <li
+                    key={member.user_id}
+                    className="flex flex-col gap-2 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                  >
+                    <span className="min-w-0 break-words">{member.display_name}</span>
+                    <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+                      <span className="text-gray-600">{householdRoleLabel(member.role)}</span>
+                      {isOwner && user?.userId !== undefined && member.user_id !== user.userId && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              transfer.reset();
+                              transferButtonRef.current = event.currentTarget;
+                              setSelectedMember(member);
+                            }}
+                            className={buttonStyles.text}
+                          >
+                            Haushaltsleitung übergeben
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              remove.reset();
+                              removeMemberButtonRef.current = event.currentTarget;
+                              setMemberToRemove(member);
+                            }}
+                            className={`${buttonStyles.dangerText} inline-flex items-center gap-2`}
+                          >
+                            <UserMinus className="size-4 shrink-0" aria-hidden="true" />
+                            Mitglied entfernen
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-        {members.isPending && <p className="text-sm text-gray-600">Mitglieder werden geladen…</p>}
-        {(members.isError || members.data === null) && (
-          <p role="alert" className="text-sm text-red-600">
-            {members.error?.message ?? 'Die Mitglieder sind nicht verfügbar.'}
-          </p>
-        )}
-        {members.data?.members.length === 0 && (
-          <p className="text-sm text-gray-600">Keine Mitglieder gefunden.</p>
-        )}
-        {members.data && members.data.members.length > 0 && (
-          <ul className="divide-y divide-gray-200 rounded border border-gray-200">
-            {members.data.members.map((member) => (
-              <li
-                key={member.user_id}
-                className="flex flex-col gap-2 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-              >
-                <span className="min-w-0 break-words">{member.display_name}</span>
-                <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-                  <span className="text-gray-600">{householdRoleLabel(member.role)}</span>
-                  {isOwner && user?.userId !== undefined && member.user_id !== user.userId && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          transfer.reset();
-                          transferButtonRef.current = event.currentTarget;
-                          setSelectedMember(member);
-                        }}
-                        className={buttonStyles.text}
-                      >
-                        Haushaltsleitung übergeben
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          remove.reset();
-                          removeMemberButtonRef.current = event.currentTarget;
-                          setMemberToRemove(member);
-                        }}
-                        className={buttonStyles.dangerText}
-                      >
-                        Mitglied entfernen
-                      </button>
-                    </>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <InviteCodeSection key={householdId} householdId={householdId} />
+            <InviteCodeSection key={householdId} householdId={householdId} />
+          </CardContent>
+        </Card>
       </section>
 
       <ReceiptUploadSection
@@ -358,7 +364,11 @@ function HouseholdContent({ householdId }: { householdId: string }) {
         disabled={activeUpload || activeLeave || showLeaveDialog}
         workflow={receiptUpload}
       />
-      <HouseholdReceiptList householdId={householdId} list={receiptList} />
+      <Card>
+        <CardContent>
+          <HouseholdReceiptList householdId={householdId} list={receiptList} />
+        </CardContent>
+      </Card>
       {showLeaveDialog && mustHandOverFirst && (
         <ConfirmDialog
           title="Haushaltsleitung zuerst übergeben"
@@ -638,7 +648,12 @@ function InviteCodeSection({ householdId }: { householdId: string }) {
             <code className="select-all rounded bg-gray-100 px-2 py-1 font-mono">
               {invite.code}
             </code>
-            <button type="button" onClick={copyInviteCode} className={buttonStyles.secondary}>
+            <button
+              type="button"
+              onClick={copyInviteCode}
+              className={`${buttonStyles.secondary} inline-flex items-center gap-2`}
+            >
+              <Copy className="size-4 shrink-0" aria-hidden="true" />
               Code kopieren
             </button>
           </div>

@@ -1,4 +1,5 @@
 import { useAuthenticator } from '@aws-amplify/ui-react';
+import { ChevronDown, CircleUser, LogOut, Trash2 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { buttonStyles } from '@/components/buttonStyles';
 import { DeleteAccountDialog } from '@/components/DeleteAccountDialog';
@@ -47,9 +48,11 @@ export function AccountMenu({ onDeletionAccepted }: { onDeletionAccepted: () => 
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((current) => !current)}
-        className={buttonStyles.secondary}
+        className={`${buttonStyles.secondary} inline-flex items-center gap-2`}
       >
-        Konto <span aria-hidden="true">▾</span>
+        <CircleUser className="size-4 shrink-0" aria-hidden="true" />
+        Konto
+        <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
       </button>
 
       <div
@@ -64,7 +67,12 @@ export function AccountMenu({ onDeletionAccepted }: { onDeletionAccepted: () => 
         )}
         <ul className="mt-3 flex flex-col items-start gap-3">
           <li>
-            <button type="button" onClick={signOut} className={buttonStyles.text}>
+            <button
+              type="button"
+              onClick={signOut}
+              className={`${buttonStyles.text} inline-flex items-center gap-2`}
+            >
+              <LogOut className="size-4 shrink-0" aria-hidden="true" />
               Abmelden
             </button>
           </li>
@@ -75,8 +83,9 @@ export function AccountMenu({ onDeletionAccepted }: { onDeletionAccepted: () => 
                 setOpen(false);
                 setShowDeleteDialog(true);
               }}
-              className={buttonStyles.dangerText}
+              className={`${buttonStyles.dangerText} inline-flex items-center gap-2`}
             >
+              <Trash2 className="size-4 shrink-0" aria-hidden="true" />
               Konto löschen
             </button>
           </li>
