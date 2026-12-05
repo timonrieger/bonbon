@@ -53,6 +53,7 @@
 - `leaveHousehold` `DELETE /households/{household_id}/members/me` → 204.
   - 404: not a member. 409: the owner, while other members remain.
   - The last member leaving deletes the household. Memberships, invite codes, receipts and items go with it (`ON DELETE CASCADE`); then the Lambda deletes `households/<id>/` and `textract-results/<id>/` from S3 through the gateway endpoint. That part is best effort: if S3 fails, the request still succeeds and the error is logged. Objects that `delete_objects` refuses individually (HTTP 200 with `Errors`) are logged by key and not counted as deleted.
+  - Why the database goes first: leaving is a synchronous API call that nothing retries, and only `remove_member` decides under the household lock whether the caller really was the last member. Deleting the files afterwards means a failure leaves only unreachable files behind (no receipt points to them, the error is logged), the cheaper outcome than a household that still exists without its images. Account deletion ([05](05-account-deletion.md#backend--worker--dam-mil)) uses the opposite order, files first: its SQS job is retried, and once the household row is gone a retry could no longer find the files.
 - `removeMember` `DELETE /households/{household_id}/members/{user_id}` → 204.
   - 403: the caller isn't the owner. 404: the user isn't a member. The caller's own id works like `leaveHousehold` (incl. 409).
 - `transferOwnership` `PUT /households/{household_id}/owner` `{user_id}` → 200 the members with their new roles (like `listMembers`).
