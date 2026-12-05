@@ -1,5 +1,9 @@
 # AWS E2E load-test results
 
+> **Archived.** The load-test runners and the fake Textract (the `TextractMock` stack
+> parameter) were removed on 2026-12-05, after these measurements. The results below were
+> recorded with them; the method is described in the [E2E load-test guide](./e2e-load-test.md).
+
 Results for issue #35, collected on 27 November 2026 against `bonbon-dev` in `us-east-1`.
 The Textract mock was enabled with a 3300 ms delay. The Receipt Worker and Result Worker each
 had reserved concurrency 10.

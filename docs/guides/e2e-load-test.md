@@ -1,5 +1,10 @@
 # AWS E2E receipt load test
 
+> **Archived.** The load-test runners (`mise run load-test`, `mise run load-test:e2e`) and the
+> fake Textract (the `TextractMock` stack parameter) were removed on 2026-12-05, after these
+> measurements. The commands below no longer exist. This guide documents how the
+> [recorded results](./e2e-load-test-results.md) were produced with them.
+
 The E2E runner was added for [issue #35](https://github.com/timonrieger/bonbon/issues/35).
 It exercises the client-to-AWS path: create a receipt with an API `POST`, upload its PNG using
 the returned presigned S3 `PUT`, then poll receipt status until processing is observed or the

@@ -79,24 +79,12 @@ control mounted.
 - `GET /households/{id}/receipts` and `GET /households/{id}/receipts/{id}` read from PostgreSQL (#18)
 - S3 gateway endpoint so the database Lambda reaches S3 without NAT, created only if the default VPC has none (#27)
 
-**Local load test**:
+**Load tests** (removed on 2026-12-05):
 
-- Run `mise run load-test` to simulate 200 receipts through both worker record handlers. The
-  Textract response reuses `packages/api/src/bonbon/receipts/mock_data/textract_migros.json`; its delay defaults to
-  3.3 seconds and can be changed with `BONBON_TEXTRACT_DELAY_SECONDS=1 mise run load-test`.
-- The test uses in-memory S3/SQS substitutes and `FakeDatabase`; it does not create AWS clients
-  or call AWS. It reports throughput, total duration, p95 completion time (including local
-  executor waiting), and failure rate. The mock tracks concurrent calls, capped at 10.
-- This proves the local worker-code path and its behavior under a bounded thread pool. It does
-  **not** prove the AWS targets of accepting 200 uploads/minute, processing them within 3 minutes,
-  or achieving API p95 below 1 second. It also cannot prove deployed S3/SQS/Lambda behavior,
-  CloudWatch metrics, deployed concurrency, Textract's actual throttling behavior, or OCR accuracy.
-
-**AWS E2E load test**:
-
-- Issue #35 adds a separate runner for API-to-S3 upload and receipt-status polling. It is not the
-  local worker test above; its task, profiles, measurements and fail-closed live-safety checks are
-  documented in [the E2E load-test guide](../guides/e2e-load-test.md).
+- Issue #35 added a local worker load test (`mise run load-test`, in-memory S3/SQS and a fake
+  database) and an AWS E2E runner for API-to-S3 upload and receipt-status polling. Both runners
+  and the Textract mock they relied on were removed after the measurements below; the
+  [E2E load-test guide](../guides/e2e-load-test.md) documents how the AWS runs were done.
 - AWS E2E load tests on 2026-11-27 met the Normal and Peak performance targets with the Textract
   mock enabled: Normal E2E p95 of 6.96 s, 200 confirmed uploads in 52.07 s, 200 receipts observed
   as done in 88.24 s, and Peak API p95 of 0.519 s.
@@ -116,18 +104,17 @@ control mounted.
   rejected with the upload button disabled. Stored S3 bytes were not independently
   compared with the original, and mobile browser rendering was not separately
   tested.
-- The [PDF browser fixture](../../packages/web/tests/receipt-pdf.html) runs the
+- A manual PDF browser fixture (removed on 2026-12-05) ran the
   real pdf.js parser with simulated API and S3 responses, including a
-  byte-for-byte check of the simulated PDF PUT. It covers a cross-reference
+  byte-for-byte check of the simulated PDF PUT. It covered a cross-reference
   stream with a PNG predictor, trailing bytes after `%%EOF`, incremental
-  updates, and multi-page, encrypted, empty, oversized and malformed files. Run
-  it with `mise run //packages/web:dev` at `/tests/receipt-pdf.html`. On
+  updates, and multi-page, encrypted, empty, oversized and malformed files. On
   2026-11-30 all 13 groups passed in headless Chrome. Firefox and Safari were
   not rerun after the switch to pdf.js.
 
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified receipt upload to S3, automatic refresh of the household receipt list, asynchronous Textract processing, and automatic status polling.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.
-- The [image compression browser fixture](../../packages/web/tests/receipt-image.html) checks wide, tall, narrow and small JPG/PNG files and displays text crops at native output size. To run it locally, start `mise run //packages/web:dev` and open `/tests/receipt-image.html`. On 2026-12-02, a manual test on the AWS dev stack compressed a receipt photo from 4.0 MB to 464.2 KB and reached `done`. The store, purchase date and total were displayed. Detailed OCR accuracy and broader compression coverage were not measured.
+- A manual image compression browser fixture (removed on 2026-12-05) checked wide, tall, narrow and small JPG/PNG files and displayed text crops at native output size. On 2026-12-02, a manual test on the AWS dev stack compressed a receipt photo from 4.0 MB to 464.2 KB and reached `done`. The store, purchase date and total were displayed. Detailed OCR accuracy and broader compression coverage were not measured.
 
 - Manual verification for #86 on 2026-12-02 in Firefox: processing rows displayed «Wird verarbeitet», and three receipts from different stores produced distinguishable completion notices. The existing Amplify sign-up loading indicator was also observed. No custom registration logic was needed.
 
