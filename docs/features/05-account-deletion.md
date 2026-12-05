@@ -32,6 +32,10 @@
 - The destructive action requires a complete preview and explicit checkbox
   confirmation. The dialog supports keyboard navigation and restores focus on
   cancellation. During submission it prevents duplicate requests and dismissal.
+  The proposal asked for a re-login instead. The team chose the checkbox:
+  Amplify v6 rejects `signIn()` while a session is active
+  (`UserAlreadyAuthenticatedException`), and the request is authorized by the
+  existing ID token anyway.
 - The existing Cognito session authorizes the generated `deleteAccount` call
   through `useSessionMutation`. The request has a 20-second deadline and no
   automatic retry.
@@ -43,23 +47,16 @@
   retry. A lost response or timeout can leave the outcome unknown. Session
   cancellation does not show a request error from the old session.
 
-**Validation:** On 2026-12-02, a manual Firefox test on the AWS dev stack
-confirmed that the loaded deletion preview remained visible when switching
-browser tabs (#86). No account deletion was triggered.
-
-A manual browser regression fixture with mocked responses existed until it was
-removed on 2026-12-05.
-The AWS dev deployment succeeded, the deletion worker is enabled, and migrations
-0007 and 0008 were applied.
-
-On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) verified
-all three cases. A sole member with a receipt was fully deleted in 6 s, with the
-household and its S3 files gone and then the Cognito user. The owner of a shared
-household was deleted in under 1 s; the other member became owner, and the
-receipt stayed with uploader `null` («Unbekannt», #85). A user without a
-household was deleted in 4 s. The deletion DLQ stayed empty and the alarm `OK`.
-The preview in the dialog reloads on every tab focus and briefly disables the
-buttons (#86).
+**Validation:** On 2026-11-30, the end-to-end test on `bonbon-prod` (commit
+`3531026`) verified all three cases. A sole member with a receipt was fully
+deleted in 6 s, with the household and its S3 files gone and then the Cognito
+user. The owner of a shared household was deleted in under 1 s; the other member
+became owner, and the receipt stayed with uploader `null` («Unbekannt», #85). A
+user without a household was deleted in 4 s. The deletion DLQ stayed empty and
+the alarm `OK`. The preview in the dialog then reloaded on every tab focus and
+briefly disabled the buttons; #86 fixed that, and on 2026-12-02 a manual Firefox
+test on the AWS dev stack confirmed that the preview stays visible when switching
+tabs.
 
 ### Backend / worker — @Dam-Mil
 
