@@ -120,7 +120,7 @@ control mounted.
   - Uploading the same file again ends as «Duplikat».
   - A non-receipt image ends as «Verarbeitet» with nothing extracted, not as «Fehlgeschlagen» (#84), so the `failed` path couldn't be tested from the UI.
   - Both DLQs stayed empty, the alarm `OK`, and no Lambda logged an error.
-- On 2026-12-05, a scripted run through the API on `bonbon-dev` (commit `4bce459`, real Textract) verified that a JPG reaches «Verarbeitet» in about 8 s with store, date, total and all items, that the image link works, and that the same file again ends as «Duplikat». All three DLQs were empty and their alarms `OK`.
+- On 2026-12-05, a scripted run through the API (`mise run stack:smoke`) on `bonbon-dev` and then on `bonbon-prod` (commit `e223486`, real Textract) verified that a JPG reaches «Verarbeitet» in about 8 s with store, date, total and all items, that the image link works, and that the same file again ends as «Duplikat». All three DLQs were empty and their alarms `OK`.
 - The later completion notices (#31) were checked locally in Chromium with mocked responses for success, failure and duplicates, including month changes while processing.
 - A manual image compression browser fixture (removed on 2026-12-05) checked wide, tall, narrow and small JPG/PNG files and displayed text crops at native output size. On 2026-12-02, a manual test on the AWS dev stack compressed a receipt photo from 4.0 MB to 464.2 KB and reached `done`. The store, purchase date and total were displayed. Detailed OCR accuracy and broader compression coverage were not measured.
 

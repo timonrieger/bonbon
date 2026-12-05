@@ -58,7 +58,7 @@ briefly disabled the buttons; #86 fixed that, and on 2026-12-02 a manual Firefox
 test on the AWS dev stack confirmed that the preview stays visible when switching
 tabs.
 
-On 2026-12-05, a scripted run through the API on `bonbon-dev` (commit `4bce459`)
+On 2026-12-05, a scripted run through the API (`mise run stack:smoke`) on `bonbon-dev` and then on `bonbon-prod` (commit `e223486`)
 repeated the cases without and with a sole-member household: the account was
 locked right away, the Cognito user was gone within 4 s, and the household's
 files were gone from S3. The deletion DLQ stayed empty.

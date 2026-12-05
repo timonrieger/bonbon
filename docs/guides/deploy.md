@@ -26,7 +26,7 @@ Only the infra owner (@timonrieger) deploys prod, by hand, from `main`. GitHub A
 
    It prints the app's address at the end. Run it after every `deploy:prod` that changes `WebApp` (e.g. its `CustomRules`), too: CloudFront keeps serving the old response for cached files until the next frontend deploy.
 
-   Both tasks ask for confirmation. Without a terminal (a script or an agent), they fail with «task requires confirmation but there was nobody to ask»; pass `--yes` (`mise run --yes deploy:web`).
+   Both tasks ask for confirmation. Without a terminal (a script or an agent), they fail with «task requires confirmation but there was nobody to ask»; pass `--yes` (`mise run --yes deploy:web`). `deploy:prod` then still stops at SAM's own «Deploy this changeset?»: review the changeset it printed and run its `sam deploy` line by hand with `--no-confirm-changeset`, followed by `.mise/tasks/stack/workers.py bonbon-prod`.
 
 5. Check the deploy:
 
