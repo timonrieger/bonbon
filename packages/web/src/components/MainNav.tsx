@@ -1,7 +1,8 @@
+import { LayoutDashboard, Users } from 'lucide-react';
 import { Link, useMatch } from 'react-router';
 
 const linkStyles =
-  'rounded text-sm text-gray-700 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
+  'inline-flex items-center gap-2 rounded text-sm text-gray-700 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 const activeLinkStyles = 'font-semibold text-black underline underline-offset-4';
 
 // «Haushalt» and «Dashboard» need a household, so they only show inside one.
@@ -29,6 +30,7 @@ export function MainNav() {
             aria-current={householdPageMatch ? 'page' : undefined}
             className={`${linkStyles} ${dashboardMatch ? '' : activeLinkStyles}`}
           >
+            <Users className="size-4 shrink-0" aria-hidden="true" />
             Haushalt
           </Link>
           <Link
@@ -36,6 +38,7 @@ export function MainNav() {
             aria-current={dashboardMatch ? 'page' : undefined}
             className={`${linkStyles} ${dashboardMatch ? activeLinkStyles : ''}`}
           >
+            <LayoutDashboard className="size-4 shrink-0" aria-hidden="true" />
             Dashboard
           </Link>
         </>

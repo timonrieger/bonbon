@@ -1,5 +1,6 @@
 import { HttpError } from '@oazapfts/runtime';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ArrowLeft, Pencil } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import {
@@ -22,6 +23,7 @@ import { useSessionMutation, useSessionSignal } from '@/components/Authenticated
 import { ReceiptCorrectionForm } from '@/components/ReceiptCorrectionForm';
 import { ReceiptOriginal } from '@/components/ReceiptOriginal';
 import { ReceiptStatusBadge } from '@/components/ReceiptStatusBadge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   handleHouseholdAccessError,
   householdAccessKey
@@ -378,8 +380,12 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <Link to={`/households/${householdId}`} className="text-sm underline">
-          <span aria-hidden="true">← </span>Zurück zum Haushalt
+        <Link
+          to={`/households/${householdId}`}
+          className="inline-flex items-center gap-2 text-sm underline"
+        >
+          <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+          Zurück zum Haushalt
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">Kassenzettel</h1>
@@ -387,12 +393,13 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
             <button
               ref={editButton}
               type="button"
-              className="max-w-full rounded border px-4 py-2 text-sm"
+              className="inline-flex max-w-full items-center gap-2 rounded border px-4 py-2 text-sm"
               onClick={() => {
                 save.reset();
                 setEditSnapshot(data);
               }}
             >
+              <Pencil className="size-4 shrink-0" aria-hidden="true" />
               Kassenzettel korrigieren
             </button>
           )}
@@ -431,32 +438,36 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
       )}
       {data && !accessDenied && (
         <>
-          <dl className="grid grid-cols-2 gap-4 break-words rounded border border-gray-200 p-4 text-sm sm:grid-cols-3">
-            <div>
-              <dt className="text-gray-600">Geschäft</dt>
-              <dd>{data.store?.trim() || 'Nicht erkannt'}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-600">Kaufdatum</dt>
-              <dd>
-                {data.purchase_date ? formatDate(data.purchase_date) : 'Kein Kaufdatum erkannt'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-gray-600">Total</dt>
-              <dd>{formatRappen(data.total_rappen)}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-600">Status</dt>
-              <dd aria-live="polite">
-                <ReceiptStatusBadge status={data.status} />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-gray-600">Hochgeladen von</dt>
-              <dd>{data.uploaded_by_name?.trim() || 'Unbekannt'}</dd>
-            </div>
-          </dl>
+          <Card>
+            <CardContent>
+              <dl className="grid grid-cols-2 gap-4 break-words text-sm sm:grid-cols-3">
+                <div>
+                  <dt className="text-gray-600">Geschäft</dt>
+                  <dd>{data.store?.trim() || 'Nicht erkannt'}</dd>
+                </div>
+                <div>
+                  <dt className="text-gray-600">Kaufdatum</dt>
+                  <dd>
+                    {data.purchase_date ? formatDate(data.purchase_date) : 'Kein Kaufdatum erkannt'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-gray-600">Total</dt>
+                  <dd>{formatRappen(data.total_rappen)}</dd>
+                </div>
+                <div>
+                  <dt className="text-gray-600">Status</dt>
+                  <dd aria-live="polite">
+                    <ReceiptStatusBadge status={data.status} />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-gray-600">Hochgeladen von</dt>
+                  <dd>{data.uploaded_by_name?.trim() || 'Unbekannt'}</dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
 
           {data.possible_duplicate && (
             <p className="rounded bg-yellow-50 p-3 text-sm text-yellow-800">
@@ -465,74 +476,82 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
           )}
 
           <section aria-labelledby="receipt-image-heading">
-            <h2 id="receipt-image-heading" className="mb-3 text-lg font-medium">
-              Originalbeleg
-            </h2>
-            <ReceiptOriginal
-              householdId={householdId}
-              receiptId={receiptId}
-              revision={originalRevision}
-              url={data.image_url}
-              processing={processing}
-              renewing={renewing}
-              onRenew={() => {
-                if (renewingOriginal.current) return;
-                renewingOriginal.current = true;
-                setRenewing(true);
-                const signal = getSessionSignal();
-                void receipt.refetch({ cancelRefetch: false }).then((result) => {
-                  if (signal.aborted) return;
-                  if (result.isSuccess && result.data)
-                    setOriginalRevision((current) => current + 1);
-                  renewingOriginal.current = false;
-                  setRenewing(false);
-                });
-              }}
-            />
+            <Card>
+              <CardHeader>
+                <CardTitle id="receipt-image-heading">Originalbeleg</CardTitle>
+              </CardHeader>
+              <CardContent className="min-w-0">
+                <ReceiptOriginal
+                  householdId={householdId}
+                  receiptId={receiptId}
+                  revision={originalRevision}
+                  url={data.image_url}
+                  processing={processing}
+                  renewing={renewing}
+                  onRenew={() => {
+                    if (renewingOriginal.current) return;
+                    renewingOriginal.current = true;
+                    setRenewing(true);
+                    const signal = getSessionSignal();
+                    void receipt.refetch({ cancelRefetch: false }).then((result) => {
+                      if (signal.aborted) return;
+                      if (result.isSuccess && result.data)
+                        setOriginalRevision((current) => current + 1);
+                      renewingOriginal.current = false;
+                      setRenewing(false);
+                    });
+                  }}
+                />
+              </CardContent>
+            </Card>
           </section>
 
           <section aria-labelledby="receipt-items-heading">
-            <h2 id="receipt-items-heading" className="mb-3 text-lg font-medium">
-              Positionen
-            </h2>
-            {editSnapshot ? (
-              <>
-                {categories.isPending && editAllowed && (
-                  <p role="status" className="mb-3 text-sm text-gray-600">
-                    Kategorien werden geladen…
-                  </p>
+            <Card>
+              <CardHeader>
+                <CardTitle id="receipt-items-heading">Positionen</CardTitle>
+              </CardHeader>
+              <CardContent className="min-w-0">
+                {editSnapshot ? (
+                  <>
+                    {categories.isPending && editAllowed && (
+                      <p role="status" className="mb-3 text-sm text-gray-600">
+                        Kategorien werden geladen…
+                      </p>
+                    )}
+                    {categories.isError && editAllowed && (
+                      <div className="mb-3 text-sm">
+                        <p role="alert" className="text-red-700">
+                          Die Kategorien konnten nicht geladen werden.
+                        </p>
+                        <button
+                          type="button"
+                          className="mt-1 underline"
+                          onClick={() => void categories.refetch()}
+                        >
+                          Erneut laden
+                        </button>
+                      </div>
+                    )}
+                    {!editAllowed && (
+                      <p role="status" className="mb-3 text-sm text-gray-600">
+                        Der Kassenzettel kann in seinem aktuellen Status nicht gespeichert werden.
+                      </p>
+                    )}
+                    <ReceiptCorrectionForm
+                      receipt={editSnapshot}
+                      categories={categories.data?.categories ?? []}
+                      canSave={editAllowed && categories.isSuccess}
+                      isSaving={save.isPending}
+                      onSave={submitCorrection}
+                      onCancel={cancelCorrection}
+                    />
+                  </>
+                ) : (
+                  <ReceiptItems items={data.items} status={data.status} processing={processing} />
                 )}
-                {categories.isError && editAllowed && (
-                  <div className="mb-3 text-sm">
-                    <p role="alert" className="text-red-700">
-                      Die Kategorien konnten nicht geladen werden.
-                    </p>
-                    <button
-                      type="button"
-                      className="mt-1 underline"
-                      onClick={() => void categories.refetch()}
-                    >
-                      Erneut laden
-                    </button>
-                  </div>
-                )}
-                {!editAllowed && (
-                  <p role="status" className="mb-3 text-sm text-gray-600">
-                    Der Kassenzettel kann in seinem aktuellen Status nicht gespeichert werden.
-                  </p>
-                )}
-                <ReceiptCorrectionForm
-                  receipt={editSnapshot}
-                  categories={categories.data?.categories ?? []}
-                  canSave={editAllowed && categories.isSuccess}
-                  isSaving={save.isPending}
-                  onSave={submitCorrection}
-                  onCancel={cancelCorrection}
-                />
-              </>
-            ) : (
-              <ReceiptItems items={data.items} status={data.status} processing={processing} />
-            )}
+              </CardContent>
+            </Card>
           </section>
         </>
       )}

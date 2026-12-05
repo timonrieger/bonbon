@@ -1,5 +1,6 @@
 import { HttpError } from '@oazapfts/runtime';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import {
@@ -7,7 +8,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  ResponsiveContainer,
   Tooltip,
   type TooltipValueType,
   XAxis,
@@ -16,6 +16,8 @@ import {
 import { getMonthlyReport, getSpendingTrend, type MonthlyReport } from '@/api';
 import { buttonStyles } from '@/components/buttonStyles';
 import { ReceiptRows, useReceiptListQuery } from '@/components/HouseholdReceiptList';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
 import { readHouseholdResource } from '@/features/households/householdAccess';
 import { useHouseholdAccess } from '@/features/households/useHouseholdAccess';
 
@@ -87,6 +89,19 @@ function MonthComparison({
     </dl>
   );
 }
+
+const monthlyChartConfig = {
+  total_rappen: { label: 'Ausgaben', color: 'var(--chart-1)' }
+} satisfies ChartConfig;
+
+const categoryChartConfig = {
+  total_rappen: { label: 'Ausgaben', color: 'var(--chart-2)' },
+  unassigned: { label: 'Abweichungen', color: 'var(--chart-5)' }
+} satisfies ChartConfig;
+
+const storeChartConfig = {
+  total_rappen: { label: 'Ausgaben', color: 'var(--chart-3)' }
+} satisfies ChartConfig;
 
 const UNASSIGNED_LABEL = 'Nicht zugeordnet';
 const DEVIATION_LABEL = 'Rabatte und Abweichungen';
@@ -218,7 +233,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
             onClick={() => changeMonth(-1)}
             className={buttonStyles.icon}
           >
-            ←
+            <ChevronLeft className="mx-auto size-4" aria-hidden="true" />
           </button>
           <p aria-live="polite" className="min-w-36 text-center font-medium">
             {displayedMonth}
@@ -230,7 +245,7 @@ function DashboardContent({ householdId }: { householdId: string }) {
             disabled={selectedMonth >= currentMonth}
             className={buttonStyles.icon}
           >
-            →
+            <ChevronRight className="mx-auto size-4" aria-hidden="true" />
           </button>
         </nav>
         <p className="mt-2 text-sm text-gray-600">
@@ -240,207 +255,261 @@ function DashboardContent({ householdId }: { householdId: string }) {
       </div>
 
       <section aria-label="Kennzahlen" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <article
-          aria-labelledby="monthly-comparison"
-          className="rounded border border-gray-200 p-4"
-        >
-          <h2 id="monthly-comparison" className="font-semibold">
-            Gesamtausgaben
-          </h2>
-          {monthlyReport.isPending ? (
-            <p className="mt-2 text-sm text-gray-600">Gesamtausgaben werden geladen…</p>
-          ) : monthlyReport.isError ? (
-            <p className="mt-2 text-sm text-red-600">{reportErrorMessage(monthlyReport.error)}</p>
-          ) : monthlyReport.data ? (
-            <MonthComparison
-              report={monthlyReport.data}
-              displayedMonth={displayedMonth}
-              previousMonth={previousMonth}
-            />
-          ) : null}
+        <article aria-labelledby="monthly-comparison">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle id="monthly-comparison">Gesamtausgaben</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {monthlyReport.isPending ? (
+                <p className="mt-2 text-sm text-gray-600">Gesamtausgaben werden geladen…</p>
+              ) : monthlyReport.isError ? (
+                <p className="mt-2 text-sm text-red-600">
+                  {reportErrorMessage(monthlyReport.error)}
+                </p>
+              ) : monthlyReport.data ? (
+                <MonthComparison
+                  report={monthlyReport.data}
+                  displayedMonth={displayedMonth}
+                  previousMonth={previousMonth}
+                />
+              ) : null}
+            </CardContent>
+          </Card>
         </article>
-        <article aria-labelledby="receipt-count" className="rounded border border-gray-200 p-4">
-          <h2 id="receipt-count" className="font-semibold">
-            Kassenzettel
-          </h2>
-          {monthlyReport.isPending ? (
-            <p className="mt-2 text-sm text-gray-600">Anzahl wird geladen…</p>
-          ) : monthlyReport.isError ? (
-            <p className="mt-2 text-sm text-red-600">{reportErrorMessage(monthlyReport.error)}</p>
-          ) : monthlyReport.data ? (
-            <>
-              <p className="mt-2 text-sm font-medium">
-                {receiptCountLabel(monthlyReport.data.receipt_count)}
-              </p>
-              <p className="mt-1 text-sm text-gray-600">im {displayedMonth}</p>
-            </>
-          ) : null}
+        <article aria-labelledby="receipt-count">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle id="receipt-count">Kassenzettel</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {monthlyReport.isPending ? (
+                <p className="mt-2 text-sm text-gray-600">Anzahl wird geladen…</p>
+              ) : monthlyReport.isError ? (
+                <p className="mt-2 text-sm text-red-600">
+                  {reportErrorMessage(monthlyReport.error)}
+                </p>
+              ) : monthlyReport.data ? (
+                <>
+                  <p className="mt-2 text-sm font-medium">
+                    {receiptCountLabel(monthlyReport.data.receipt_count)}
+                  </p>
+                  <p className="mt-1 text-sm text-gray-600">im {displayedMonth}</p>
+                </>
+              ) : null}
+            </CardContent>
+          </Card>
         </article>
       </section>
 
       <div className="grid grid-cols-1 gap-4">
-        <section aria-labelledby="monthly-spending" className="rounded border border-gray-200 p-4">
-          <div className="mb-4">
-            <h2 id="monthly-spending" className="font-semibold">
-              Ausgaben pro Monat
-            </h2>
-            {spendingTrend.isSuccess && trendMonths.length > 0 ? (
+        <section aria-labelledby="monthly-spending">
+          <Card>
+            <CardContent className="space-y-3">
+              <div className="mb-4">
+                <CardTitle id="monthly-spending">Ausgaben pro Monat</CardTitle>
+                {spendingTrend.isSuccess && trendMonths.length > 0 ? (
+                  <p className="mt-1 text-sm text-gray-600">
+                    {formatMonth(trendMonths[0].month, 'long')} bis{' '}
+                    {formatMonth(trendMonths[trendMonths.length - 1].month, 'long')}
+                  </p>
+                ) : null}
+              </div>
+              {spendingTrend.isPending ? (
+                <p className="text-sm text-gray-600">Monatsverlauf wird geladen…</p>
+              ) : spendingTrend.isError ? (
+                <p className="text-sm text-red-600">{reportErrorMessage(spendingTrend.error)}</p>
+              ) : trendMonths.every(({ total_rappen }) => total_rappen === 0) ? (
+                <p className="text-sm text-gray-600">
+                  Für diesen Zeitraum liegen keine Auswertungsdaten vor.
+                </p>
+              ) : (
+                <div role="img" aria-label="Säulendiagramm mit Ausgaben pro Monat in CHF">
+                  <ChartContainer
+                    config={monthlyChartConfig}
+                    className="aspect-auto h-[280px] w-full min-w-0"
+                  >
+                    <BarChart data={trendMonths} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis
+                        dataKey="month"
+                        tickFormatter={(month: string) => formatMonth(month)}
+                      />
+                      <YAxis tickFormatter={formatRappenAsChf} width={90} />
+                      <Tooltip
+                        labelFormatter={(month) => formatMonth(String(month), 'long')}
+                        formatter={(value) => formatRappenAsChf(value)}
+                      />
+                      <Bar
+                        isAnimationActive={false}
+                        dataKey="total_rappen"
+                        fill="var(--color-total_rappen)"
+                        name="Ausgaben"
+                      />
+                    </BarChart>
+                  </ChartContainer>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+
+        <section aria-labelledby="category-spending">
+          <Card>
+            <CardContent className="space-y-3">
+              <CardTitle id="category-spending">Ausgaben nach Kategorie</CardTitle>
+              {monthlyReport.isPending ? (
+                <p className="mt-2 text-sm text-gray-600">Kategorieauswertung wird geladen…</p>
+              ) : monthlyReport.isError ? (
+                <p className="mt-2 text-sm text-red-600">
+                  {reportErrorMessage(monthlyReport.error)}
+                </p>
+              ) : categoryData.length === 0 ? (
+                <p className="mt-2 text-sm text-gray-600">
+                  Für {displayedMonth} liegen keine Auswertungsdaten vor.
+                </p>
+              ) : (
+                <div
+                  role="img"
+                  aria-label={`Ausgaben nach Kategorie für ${displayedMonth}, in CHF`}
+                  className="mt-3"
+                >
+                  <ChartContainer
+                    config={categoryChartConfig}
+                    className="aspect-auto w-full min-w-0"
+                    style={{ height: Math.max(160, categoryData.length * 44 + 40) }}
+                  >
+                    <BarChart
+                      data={categoryData}
+                      layout="vertical"
+                      margin={{ top: 4, right: 12, bottom: 4, left: 8 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis type="number" tickFormatter={formatRappenAsChf} />
+                      <YAxis
+                        type="category"
+                        dataKey="category"
+                        width={156}
+                        interval={0}
+                        tick={{ fontSize: 12 }}
+                      />
+                      <Tooltip formatter={(value) => formatRappenAsChf(value)} />
+                      <Bar
+                        isAnimationActive={false}
+                        dataKey="total_rappen"
+                        fill="var(--color-total_rappen)"
+                        name="Ausgaben"
+                      >
+                        {categoryData.map((entry) => (
+                          <Cell
+                            key={entry.category}
+                            fill={
+                              entry.unassigned
+                                ? 'var(--color-unassigned)'
+                                : 'var(--color-total_rappen)'
+                            }
+                          />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ChartContainer>
+                </div>
+              )}
+              {monthlyReport.data && unassigned !== 0 && (
+                <p className="mt-3 text-sm text-gray-600">
+                  {unassigned > 0
+                    ? `«${UNASSIGNED_LABEL}» sind Beträge, die keiner erkannten Position zugeordnet werden konnten.`
+                    : `«${DEVIATION_LABEL}» gleicht aus, dass die erkannten Positionen mehr ergeben als die Belegtotale, etwa wegen nicht erkannter Rabatte.`}{' '}
+                  Zusammen ergeben die Balken die Gesamtausgaben von{' '}
+                  {formatChf(monthlyReport.data.total_rappen)}.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+
+        <section aria-labelledby="store-spending">
+          <Card>
+            <CardContent className="space-y-3">
+              <CardTitle id="store-spending">Ausgaben nach Supermarkt</CardTitle>
+              {monthlyReport.isPending ? (
+                <p className="mt-2 text-sm text-gray-600">Supermarktauswertung wird geladen…</p>
+              ) : monthlyReport.isError ? (
+                <p className="mt-2 text-sm text-red-600">
+                  {reportErrorMessage(monthlyReport.error)}
+                </p>
+              ) : storeData.length === 0 ? (
+                <p className="mt-2 text-sm text-gray-600">
+                  Für {displayedMonth} liegen keine Auswertungsdaten vor.
+                </p>
+              ) : (
+                <div
+                  role="img"
+                  aria-label={`Ausgaben nach Supermarkt für ${displayedMonth}, in CHF`}
+                  className="mt-3"
+                >
+                  <ChartContainer
+                    config={storeChartConfig}
+                    className="aspect-auto w-full min-w-0"
+                    style={{ height: Math.max(160, storeData.length * 44 + 40) }}
+                  >
+                    <BarChart
+                      data={storeData}
+                      layout="vertical"
+                      margin={{ top: 4, right: 12, bottom: 4, left: 8 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis type="number" tickFormatter={formatRappenAsChf} />
+                      <YAxis
+                        type="category"
+                        dataKey="store"
+                        width={156}
+                        interval={0}
+                        tick={{ fontSize: 12 }}
+                      />
+                      <Tooltip formatter={(value) => formatRappenAsChf(value)} />
+                      <Bar
+                        isAnimationActive={false}
+                        dataKey="total_rappen"
+                        fill="var(--color-total_rappen)"
+                        name="Ausgaben"
+                      />
+                    </BarChart>
+                  </ChartContainer>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+
+        <section aria-labelledby="receipt-list">
+          <Card>
+            <CardContent className="space-y-3">
+              <CardTitle id="receipt-list">Kassenzettel</CardTitle>
               <p className="mt-1 text-sm text-gray-600">
-                {formatMonth(trendMonths[0].month, 'long')} bis{' '}
-                {formatMonth(trendMonths[trendMonths.length - 1].month, 'long')}
+                Alle Kassenzettel im {displayedMonth}. Nur verarbeitete zählen in die Auswertung.
               </p>
-            ) : null}
-          </div>
-          {spendingTrend.isPending ? (
-            <p className="text-sm text-gray-600">Monatsverlauf wird geladen…</p>
-          ) : spendingTrend.isError ? (
-            <p className="text-sm text-red-600">{reportErrorMessage(spendingTrend.error)}</p>
-          ) : trendMonths.every(({ total_rappen }) => total_rappen === 0) ? (
-            <p className="text-sm text-gray-600">
-              Für diesen Zeitraum liegen keine Auswertungsdaten vor.
-            </p>
-          ) : (
-            <div role="img" aria-label="Säulendiagramm mit Ausgaben pro Monat in CHF">
-              <ResponsiveContainer width="100%" height={280}>
-                <BarChart data={trendMonths} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" tickFormatter={(month: string) => formatMonth(month)} />
-                  <YAxis tickFormatter={formatRappenAsChf} width={90} />
-                  <Tooltip
-                    labelFormatter={(month) => formatMonth(String(month), 'long')}
-                    formatter={(value) => formatRappenAsChf(value)}
-                  />
-                  <Bar dataKey="total_rappen" fill="#2563eb" name="Ausgaben" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </section>
-
-        <section aria-labelledby="category-spending" className="rounded border border-gray-200 p-4">
-          <h2 id="category-spending" className="font-semibold">
-            Ausgaben nach Kategorie
-          </h2>
-          {monthlyReport.isPending ? (
-            <p className="mt-2 text-sm text-gray-600">Kategorieauswertung wird geladen…</p>
-          ) : monthlyReport.isError ? (
-            <p className="mt-2 text-sm text-red-600">{reportErrorMessage(monthlyReport.error)}</p>
-          ) : categoryData.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-600">
-              Für {displayedMonth} liegen keine Auswertungsdaten vor.
-            </p>
-          ) : (
-            <div
-              role="img"
-              aria-label={`Ausgaben nach Kategorie für ${displayedMonth}, in CHF`}
-              className="mt-3"
-            >
-              <ResponsiveContainer
-                width="100%"
-                height={Math.max(160, categoryData.length * 44 + 40)}
-              >
-                <BarChart
-                  data={categoryData}
-                  layout="vertical"
-                  margin={{ top: 4, right: 12, bottom: 4, left: 8 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" tickFormatter={formatRappenAsChf} />
-                  <YAxis
-                    type="category"
-                    dataKey="category"
-                    width={156}
-                    interval={0}
-                    tick={{ fontSize: 12 }}
-                  />
-                  <Tooltip formatter={(value) => formatRappenAsChf(value)} />
-                  <Bar dataKey="total_rappen" fill="#16a34a" name="Ausgaben">
-                    {categoryData.map((entry) => (
-                      <Cell key={entry.category} fill={entry.unassigned ? '#9ca3af' : '#16a34a'} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-          {monthlyReport.data && unassigned !== 0 && (
-            <p className="mt-3 text-sm text-gray-600">
-              {unassigned > 0
-                ? `«${UNASSIGNED_LABEL}» sind Beträge, die keiner erkannten Position zugeordnet werden konnten.`
-                : `«${DEVIATION_LABEL}» gleicht aus, dass die erkannten Positionen mehr ergeben als die Belegtotale, etwa wegen nicht erkannter Rabatte.`}{' '}
-              Zusammen ergeben die Balken die Gesamtausgaben von{' '}
-              {formatChf(monthlyReport.data.total_rappen)}.
-            </p>
-          )}
-        </section>
-
-        <section aria-labelledby="store-spending" className="rounded border border-gray-200 p-4">
-          <h2 id="store-spending" className="font-semibold">
-            Ausgaben nach Supermarkt
-          </h2>
-          {monthlyReport.isPending ? (
-            <p className="mt-2 text-sm text-gray-600">Supermarktauswertung wird geladen…</p>
-          ) : monthlyReport.isError ? (
-            <p className="mt-2 text-sm text-red-600">{reportErrorMessage(monthlyReport.error)}</p>
-          ) : storeData.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-600">
-              Für {displayedMonth} liegen keine Auswertungsdaten vor.
-            </p>
-          ) : (
-            <div
-              role="img"
-              aria-label={`Ausgaben nach Supermarkt für ${displayedMonth}, in CHF`}
-              className="mt-3"
-            >
-              <ResponsiveContainer width="100%" height={Math.max(160, storeData.length * 44 + 40)}>
-                <BarChart
-                  data={storeData}
-                  layout="vertical"
-                  margin={{ top: 4, right: 12, bottom: 4, left: 8 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" tickFormatter={formatRappenAsChf} />
-                  <YAxis
-                    type="category"
-                    dataKey="store"
-                    width={156}
-                    interval={0}
-                    tick={{ fontSize: 12 }}
-                  />
-                  <Tooltip formatter={(value) => formatRappenAsChf(value)} />
-                  <Bar dataKey="total_rappen" fill="#f97316" name="Ausgaben" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </section>
-
-        <section aria-labelledby="receipt-list" className="rounded border border-gray-200 p-4">
-          <h2 id="receipt-list" className="font-semibold">
-            Kassenzettel
-          </h2>
-          <p className="mt-1 text-sm text-gray-600">
-            Alle Kassenzettel im {displayedMonth}. Nur verarbeitete zählen in die Auswertung.
-          </p>
-          {receiptList.isPending ? (
-            <p role="status" className="mt-2 text-sm text-gray-600">
-              Kassenzettel werden geladen…
-            </p>
-          ) : receiptList.isError || receiptList.data === null ? (
-            <p role={receiptRows ? 'status' : 'alert'} className="mt-2 text-sm text-red-600">
-              {receiptRows
-                ? 'Die Kassenzettel konnten nicht aktualisiert werden.'
-                : 'Die Kassenzettel konnten nicht geladen werden.'}
-            </p>
-          ) : null}
-          {receiptRows?.length === 0 && (
-            <p className="mt-2 text-sm text-gray-600">Keine Kassenzettel in diesem Monat.</p>
-          )}
-          {receiptRows && receiptRows.length > 0 && (
-            <div className="mt-3">
-              <ReceiptRows householdId={householdId} receipts={receiptRows} />
-            </div>
-          )}
+              {receiptList.isPending ? (
+                <p role="status" className="mt-2 text-sm text-gray-600">
+                  Kassenzettel werden geladen…
+                </p>
+              ) : receiptList.isError || receiptList.data === null ? (
+                <p role={receiptRows ? 'status' : 'alert'} className="mt-2 text-sm text-red-600">
+                  {receiptRows
+                    ? 'Die Kassenzettel konnten nicht aktualisiert werden.'
+                    : 'Die Kassenzettel konnten nicht geladen werden.'}
+                </p>
+              ) : null}
+              {receiptRows?.length === 0 && (
+                <p className="mt-2 text-sm text-gray-600">Keine Kassenzettel in diesem Monat.</p>
+              )}
+              {receiptRows && receiptRows.length > 0 && (
+                <div className="mt-3">
+                  <ReceiptRows householdId={householdId} receipts={receiptRows} />
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </section>
       </div>
     </main>
