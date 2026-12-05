@@ -44,11 +44,12 @@
 
 **Implemented** (#22): `bonbon/receipts/expense.py` turns the AnalyzeExpense JSON into what the database worker stores. Tested with a real Migros receipt (`tests/data/textract_migros.json`). Nothing is guessed; what can't be read stays `NULL` until a member corrects it.
 
-- Store: `VENDOR_NAME` (or `NAME` in the vendor group). Headers containing Migros, Coop, Aldi or Lidl become exactly that name, so «MIGROS» and «Genossenschaft Migros Ostschweiz» add up in the report per store; any other store keeps its first line as printed.
+- Store: `VENDOR_NAME` (or `NAME` in the vendor group). If any vendor name or other header field contains Migros, Coop, Aldi, Lidl or LANDI, the store is exactly that name, so «MIGROS» and «Genossenschaft Migros Ostschweiz» add up in the report per store, and a Coop receipt that prints the branch first («St. Gallen Bahnhof», then «coop») counts as Coop (#84). Any other store keeps the first line of its first vendor name as printed.
 - Date: `INVOICE_RECEIPT_DATE` as `17.11.2026`, `17.11.26`, `17/11/2026` or ISO, a time after it is ignored; anything else is `NULL`.
 - Total: the first `TOTAL` in CHF, else `AMOUNT_PAID`. Totals in another currency (Migros prints «Total in EUR») are skipped by Textract's `Currency` code or the label. Never summed up from the items.
 - Amounts in Rappen, also `CHF 12.50`, `12,50`, `1'234.50` and deductions as `-1.20` or `20.00-`.
-- Items: name from `ITEM`, else the last line of `EXPENSE_ROW`; `PRICE` is the line amount, `UNIT_PRICE` stays as printed (per kg for weighed goods, before the reduction for reduced items); quantity 1 if missing. Rows without a price are left out.
+- Items: name from `ITEM`, else the last line of `EXPENSE_ROW`; `PRICE` is the line amount, `UNIT_PRICE` stays as printed (per kg for weighed goods, before the reduction for reduced items); quantity from `QUANTITY`, else from an «n x price» in the row text when n × price is the line amount (Lidl prints «2 x 0.69» below the item, #84), else 1. Rows without a price are left out, and so are rows that repeat a sum: a name that is only «Total», «Zwischensumme», «Subtotal» or «Dein Lidl Preis», or a row whose amount equals both the receipt total and the sum of all other rows (#84). «Total Gallenseife» stays an item.
+- A result with neither a total nor any item (e.g. a photo that isn't a receipt) ends as `failed`, not `done` (#84).
 - Category: `categorize()` from `bonbon/receipts/categories.py` (#42), called before the transaction because it loads its rules from the database once per container.
 
 **Implemented** (@Dam-Mil):
@@ -87,7 +88,7 @@ three rows were measured on 19 of them, before `textract_migros` and `medien` re
 | All 21 receipts (2026-12-05) | 74.0 % | **88.9 %** (240/270) |
 
 Per store on all 21: Aldi 100 %, Coop 96.2 %, LANDI 100 %, Lidl 80 %, Migros 88.2 %. Textract
-reads date and total on all 21 receipts, the store on 13 (branch instead of chain name, #84).
+reads date and total on all 21 receipts, and the store on 18 (13 before #84 took the chain name over the branch; the other three have no vendor field at all).
 
 **This is a training-set score.** The keyword rules were tuned on these same receipts, so on new
 receipts the rate will be lower. An honest figure needs receipts the rules have never seen. The

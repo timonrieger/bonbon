@@ -15,13 +15,20 @@ from typing import Any
 
 # Receipts from these chains get one store name each, however the header is printed
 # ("MIGROS", "Genossenschaft Migros Ostschweiz"), so the report per store adds them up.
-KNOWN_STORES = ("Migros", "Coop", "Aldi", "Lidl")
+KNOWN_STORES = ("Migros", "Coop", "Aldi", "Lidl", "LANDI")
 
 # "185.70", "CHF 12.50", "12,50", "1'234.50", "-1.20" and the Swiss "20.00-" for deductions.
 _AMOUNT = re.compile(r"^(-)?(\d+)(?:[.,](\d{1,2}))?(-)?$")
 # 17.11.2026, 17.11.26, 17/11/2026, possibly followed by a time.
 _DAY_FIRST = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
 _ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+# "2 x 0.69" printed below an item; Textract often leaves QUANTITY out for it.
+_TIMES = re.compile(r"\b(\d{1,3})\s*[xX]\s*(\d+[.,]\d{2})\b")
+# Rows that repeat a sum instead of naming an item: "Total", "Zwischensumme", Lidl's
+# "Dein Lidl Preis". Matched against the whole name, so "Total Gallenseife" stays an item.
+_SUBTOTAL = re.compile(
+    r"((zwischen)?summe|(sub)?total|dein lidl preis)(\s*chf)?\W*", flags=re.IGNORECASE
+)
 
 
 @dataclass
@@ -41,6 +48,11 @@ class ExtractedReceipt:
     total_rappen: int | None = None
     items: list[ExtractedItem] = field(default_factory=list)
 
+    @property
+    def is_empty(self) -> bool:
+        """Nothing that counts in a report: e.g. a photo that isn't a receipt."""
+        return self.total_rappen is None and not self.items
+
 
 def parse_expense(result: dict[str, Any]) -> ExtractedReceipt:
     """Store, date, total and items of an AnalyzeExpense response.
@@ -56,11 +68,13 @@ def parse_expense(result: dict[str, Any]) -> ExtractedReceipt:
         for group in doc.get("LineItemGroups", [])
         for row in group.get("LineItems", [])
     ]
+    total = _total(summary)
+    items = [item for row in rows if (item := _item(row)) is not None]
     return ExtractedReceipt(
         store=_store(summary),
         purchase_date=_first(_parse_date, _values(summary, "INVOICE_RECEIPT_DATE")),
-        total_rappen=_total(summary),
-        items=[item for row in rows if (item := _item(row)) is not None],
+        total_rappen=total,
+        items=_without_subtotals(items, total),
     )
 
 
@@ -79,10 +93,14 @@ def normalize_store(text: str) -> str | None:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     if not lines:
         return None
+    return _chain(text) or " ".join(lines[0].split())
+
+
+def _chain(text: str) -> str | None:
     for known in KNOWN_STORES:
         if known.lower() in text.lower():
             return known
-    return " ".join(lines[0].split())
+    return None
 
 
 def _parse_date(text: str) -> date | None:
@@ -100,8 +118,11 @@ def _parse_date(text: str) -> date | None:
 
 
 def _store(summary: list[dict]) -> str | None:
+    """The chain if any vendor name or other header field names one (Coop prints the branch
+    first), else the first vendor name."""
     vendor_names = _values(summary, "NAME", group="VENDOR") + _values(summary, "VENDOR_NAME")
-    return _first(normalize_store, vendor_names)
+    all_texts = vendor_names + [f["ValueDetection"]["Text"] for f in summary]
+    return _first(_chain, all_texts) or _first(normalize_store, vendor_names)
 
 
 def _total(summary: list[dict]) -> int | None:
@@ -134,9 +155,30 @@ def _item(row: dict) -> ExtractedItem | None:
     return ExtractedItem(
         name=_item_name(fields),
         amount_rappen=amount,
-        quantity=_quantity(fields.get("QUANTITY", "")),
+        quantity=_quantity(fields.get("QUANTITY", ""))
+        if "QUANTITY" in fields
+        else _quantity_from_row(fields.get("EXPENSE_ROW", ""), amount),
         unit_price_rappen=parse_rappen(fields.get("UNIT_PRICE", "")),
     )
+
+
+def _quantity_from_row(text: str, amount: int) -> Decimal:
+    """n from "n x price" in the row, if n times the price is the row's amount."""
+    for count, price in _TIMES.findall(text):
+        if int(count) * (parse_rappen(price) or 0) == amount:
+            return Decimal(count).quantize(Decimal("0.001"))
+    return Decimal(1)
+
+
+def _without_subtotals(items: list[ExtractedItem], total: int | None) -> list[ExtractedItem]:
+    """Drops rows named like a sum, and a row that repeats the total of all the other rows."""
+    items = [item for item in items if not _SUBTOTAL.fullmatch(item.name)]
+    amounts = sum(item.amount_rappen for item in items)
+    return [
+        item
+        for item in items
+        if not (len(items) > 1 and item.amount_rappen == total == amounts - item.amount_rappen)
+    ]
 
 
 def _item_name(fields: dict[str, str]) -> str:

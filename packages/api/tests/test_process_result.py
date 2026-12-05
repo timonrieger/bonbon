@@ -52,7 +52,9 @@ def household_id(database: pg.Database) -> UUID:
     return database.create_household("WG", "user-1")
 
 
-def upload(database: pg.Database, s3: Any, household_id: UUID, **fields: Any) -> UUID:
+def upload(
+    database: pg.Database, s3: Any, household_id: UUID, result: dict = MIGROS, **fields: Any
+) -> UUID:
     """A receipt whose file arrived (tagged pending) and whose Textract result is in S3."""
     receipt_id = database.add_receipt(household_id, "user-1", **fields)
     s3.put_object(
@@ -64,7 +66,7 @@ def upload(database: pg.Database, s3: Any, household_id: UUID, **fields: Any) ->
     s3.put_object(
         Bucket=bucket_name(),
         Key=result_key(str(household_id), str(receipt_id)),
-        Body=json.dumps(MIGROS),
+        Body=json.dumps(result),
     )
     return receipt_id
 
@@ -148,6 +150,21 @@ def test_textract_failure_sets_failed_and_keeps_the_file(
     ).model_dump_json()
 
     assert invoke(message) == {"batchItemFailures": []}
+
+    receipt = database.receipt(receipt_id)
+    assert (receipt.status, receipt.items) == ("failed", [])
+    assert tags(s3, household_id, receipt_id) == []
+
+
+def test_result_with_nothing_extracted_sets_failed_and_keeps_the_file(
+    database: pg.Database, s3: Any, household_id: UUID
+) -> None:
+    """E.g. a photo of something that isn't a receipt: Textract answers, but finds no total and
+    no items. 'done' would put an empty receipt into the list and the reports."""
+    nothing = {"ExpenseDocuments": [{"SummaryFields": [], "LineItemGroups": []}]}
+    receipt_id = upload(database, s3, household_id, result=nothing)
+
+    assert invoke(extracted(household_id, receipt_id)) == {"batchItemFailures": []}
 
     receipt = database.receipt(receipt_id)
     assert (receipt.status, receipt.items) == ("failed", [])

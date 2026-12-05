@@ -96,6 +96,7 @@ def test_parse_rappen(text: str, rappen: int | None) -> None:
         ("Coop Pronto", "Coop"),
         ("ALDI SUISSE", "Aldi"),
         ("Lidl Schweiz", "Lidl"),
+        ("Landi Herisau", "LANDI"),
         ("Volg\nDorfladen", "Volg"),
         ("  Bäckerei   Beck ", "Bäckerei Beck"),
         ("", None),
@@ -110,6 +111,24 @@ def test_vendor_from_name_field_in_vendor_group() -> None:
         expense([summary_field("NAME", "coop", GroupProperties=[{"Types": ["VENDOR"]}])])
     )
     assert receipt.store == "Coop"
+
+
+def test_chain_name_wins_over_the_branch() -> None:
+    """Coop prints the branch first; Textract returns both as vendor names (tests/data/77054)."""
+    vendor = [{"Types": ["VENDOR"]}]
+    summary = [
+        summary_field("NAME", "St. Gallen Bahnhof", GroupProperties=vendor),
+        summary_field("NAME", "coop", GroupProperties=vendor),
+    ]
+    assert parse_expense(expense(summary)).store == "Coop"
+
+
+def test_chain_name_from_other_summary_fields_when_no_vendor_names_it() -> None:
+    summary = [
+        summary_field("NAME", "St. Margrethen", GroupProperties=[{"Types": ["VENDOR"]}]),
+        summary_field("OTHER", "COOP GENOSSENSCHAFT"),
+    ]
+    assert parse_expense(expense(summary)).store == "Coop"
 
 
 @pytest.mark.parametrize(
@@ -157,3 +176,52 @@ def test_items_without_price_are_left_out_and_quantity_defaults_to_one() -> None
         ("Bananen", Decimal(1), None),
         ("Äpfel", Decimal("0.452"), None),
     ]
+
+
+def test_quantity_from_the_row_text_when_textract_left_it_out() -> None:
+    """Lidl prints «2 x 0.69» below the item (tests/data/k21): Haferflocken was stored as 1."""
+    rows = [
+        row(
+            ITEM="Haferflocken",
+            PRICE="1.38",
+            UNIT_PRICE="0.69",
+            EXPENSE_ROW="1.38 A\nHaferflocken\n2 x 0.69",
+        ),
+        # A «n x price» that doesn't add up to the amount belongs to another row.
+        row(PRICE="1.99", EXPENSE_ROW="3 x 0.69\n1.99 A\nBalance Brot"),
+    ]
+    items = parse_expense(expense(rows=rows)).items
+    assert [(i.name, i.quantity) for i in items] == [
+        ("Haferflocken", Decimal(2)),
+        ("Balance Brot", Decimal(1)),
+    ]
+
+
+def test_subtotal_line_is_not_an_item() -> None:
+    """Lidl's «Dein Lidl Preis» repeats the total as a row and doubled the item sum."""
+    summary = [summary_field("TOTAL", "12.77", "CHF")]
+    rows = [
+        row(ITEM="Haferdrink", PRICE="3.50"),
+        row(ITEM="Apfel rot 2,5kg", PRICE="3.95"),
+        row(ITEM="Haferflocken", PRICE="1.38"),
+        row(ITEM="Balance Brot", PRICE="1.99"),
+        row(ITEM="Mandarinen", PRICE="1.95"),
+        row(ITEM="Dein Lidl Preis", PRICE="12.77"),
+    ]
+    receipt = parse_expense(expense(summary, rows))
+    assert [i.name for i in receipt.items][-1] == "Mandarinen"
+    assert sum(i.amount_rappen for i in receipt.items) == 1277
+
+
+@pytest.mark.parametrize("name", ["Zwischensumme", "TOTAL", "Subtotal", "Total CHF"])
+def test_lines_named_like_a_total_are_not_items(name: str) -> None:
+    rows = [row(ITEM="Bananen", PRICE="2.30"), row(ITEM=name, PRICE="5.00")]
+    assert [i.name for i in parse_expense(expense(rows=rows)).items] == ["Bananen"]
+
+
+def test_real_items_that_look_like_a_total_stay() -> None:
+    summary = [summary_field("TOTAL", "3.95", "CHF")]
+    single = [row(ITEM="Red Bull 35.5CL", PRICE="3.95")]  # the only item equals the total
+    assert len(parse_expense(expense(summary, single)).items) == 1
+    named = [row(ITEM="Total Gallenseife mit", PRICE="3.95"), row(ITEM="Bananen", PRICE="2.30")]
+    assert len(parse_expense(expense(rows=named)).items) == 2

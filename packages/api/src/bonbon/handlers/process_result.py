@@ -64,13 +64,18 @@ def _finish(message: ExtractedResult | FailedResult) -> None:
     household_id, receipt_id = str(message.household_id), str(message.receipt_id)
     if isinstance(message, ExtractedResult):
         receipt = parse_expense(storage.read_json(message.result_key))
-        outcome = repo.finish_extracted(
-            message.household_id, message.receipt_id, message.file_hash, receipt
-        )
+        if receipt.is_empty:
+            # Textract read the file but found no receipt in it.
+            outcome = repo.finish_failed(message.household_id, message.receipt_id)
+        else:
+            outcome = repo.finish_extracted(
+                message.household_id, message.receipt_id, message.file_hash, receipt
+            )
         logger.info(
             "Receipt processed",
             extra={
                 "outcome": outcome,
+                "empty": receipt.is_empty,
                 "items": len(receipt.items),
                 "household_id": household_id,
                 "receipt_id": receipt_id,
