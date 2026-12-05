@@ -62,6 +62,19 @@ def query(sql: str, **params: object) -> list[list]:
         return connection().run(sql, **params)
 
 
+def execute(sql: str, **params: object) -> list[list]:
+    """Run one writing statement on its own (it commits by itself) and return its rows.
+
+    Unlike query(), a broken connection is not retried: the statement may already have been
+    applied. The connection is dropped so the next call reconnects, and the error is raised.
+    """
+    try:
+        return connection().run(sql, **params)
+    except InterfaceError:
+        reset()
+        raise
+
+
 @contextmanager
 def transaction() -> Generator[Connection]:
     """Run the block in one transaction: commit at the end, roll back on any error."""

@@ -37,7 +37,7 @@ Workers that are not HTTP (SQS, S3 events) go in `handlers/` too, with their log
 ## Rules
 
 - SQL only in `repo.py` files (and the membership lookup in `auth.py`), always with `:named` parameters. Never build SQL with f-strings or `+` from input.
-- Reads use `db.query()`. Writes that must happen together go in one `with db.transaction() as conn:` block (see `households/repo.py`).
+- Reads use `db.query()` (retried once after a dropped connection). A single write uses `db.execute()` (never retried). Writes that must happen together go in one `with db.transaction() as conn:` block (see `households/repo.py`).
 - Workers must be idempotent: SQS and S3 can deliver the same event twice. Use conditional updates (`UPDATE … WHERE status = 'uploaded'`).
 - Lambdas inside the VPC can't reach Textract, SNS or Secrets Manager (no NAT). Code that calls those runs in a Lambda outside the VPC (see docs/decisions/0007).
 - Raise Powertools exceptions (`NotFoundError`, `BadRequestError`, …) for errors; don't build error responses by hand.

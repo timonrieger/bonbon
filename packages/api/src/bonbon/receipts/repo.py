@@ -40,7 +40,7 @@ SUMMARY = (
 
 def create(household_id: str, uploaded_by: str) -> str:
     """Add a receipt in status 'uploaded' and return its id; the file follows via S3."""
-    [[receipt_id]] = db.query(
+    [[receipt_id]] = db.execute(
         "INSERT INTO receipts (household_id, uploaded_by) VALUES (:household_id, :uploaded_by)"
         " RETURNING id",
         household_id=UUID(household_id),
