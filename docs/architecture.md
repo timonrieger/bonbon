@@ -95,7 +95,7 @@ PostgreSQL on RDS, database `bonbon`, schema in [`packages/api/src/bonbon/migrat
 
 Deleting a household cascades to memberships, invite codes and receipts; deleting a receipt cascades to its items. Deleting a user sets `receipts.uploaded_by` to NULL and removes their join attempts; their memberships have to be gone first. Monthly totals are computed with `GROUP BY` at query time, nothing is pre-aggregated.
 
-Every Lambda in the VPC holds one database connection per container, so the sum of their reserved concurrency must stay below the instance's 79 connections: 66 on a dev stack, 56 on prod (`template.yaml`, comment above `HouseholdsFunction`).
+Every Lambda in the VPC holds one database connection per container, so the sum of their reserved concurrency must stay below the instance's 79 connections: 66 on dev and prod (`template.yaml`, comment above `HouseholdsFunction`).
 
 ## Security
 
@@ -127,7 +127,6 @@ What we know is weaker than it should be, and why it stays that way for this pro
 | Limitation | Effect | Production path |
 |---|---|---|
 | One `db.t4g.micro`, Single-AZ, at most 79 connections | A database outage or maintenance window takes the API and the result worker down; VPC Lambda concurrency is capped by the connection budget | Multi-AZ, RDS Proxy ([0006](decisions/0006-postgresql-on-rds.md)) |
-| Prod `ReceiptsFunction` reserved concurrency is 10 | In the load test it throttled at 10 during a 200-upload spike (four `500`s); the spike target passed only on dev after raising it to 20 ([results](guides/e2e-load-test-results.md)) | Raise it within the connection budget (prod uses 56 of 79) |
 | Quality goals measured with the Textract mock | Normal load met the 10 s target and a spike of 200 uploads was processed in time, but real Textract quotas and throttling were never exercised | Repeat the spike with real Textract |
 | Lambda logs are kept forever | No retention is set: Lambda creates `/aws/lambda/<function>` on first use, and declaring those log groups in the template now would clash with the ones that already exist | Declare the log groups with a retention from the first deploy |
 | Categorization reaches 88.9 % on the receipts its rules were tuned on | The rate on new receipts is unknown and likely lower; members correct by hand ([features/02](features/02-extraction-categorization.md)) | Measure on unseen receipts; AI fallback for unmatched items |
