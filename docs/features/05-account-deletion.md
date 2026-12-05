@@ -27,6 +27,8 @@
   consequences for sole members, shared members and shared owners. For an owner,
   it explains that the longest-standing remaining member takes over. Memberships
   can change between the preview and the worker run.
+- Automatic preview refetching on window focus is disabled (#86).
+  Opening the dialog again still requests a fresh preview.
 - The destructive action requires a complete preview and explicit checkbox
   confirmation. The dialog supports keyboard navigation and restores focus on
   cancellation. During submission it prevents duplicate requests and dismissal.
@@ -41,7 +43,11 @@
   retry. A lost response or timeout can leave the outcome unknown. Session
   cancellation does not show a request error from the old session.
 
-**Validation:** The browser regression fixture runs against mocked responses.
+**Validation:** On 2026-12-02, a manual Firefox test on the AWS dev stack
+confirmed that the loaded deletion preview remained visible when switching
+browser tabs (#86). No account deletion was triggered.
+
+The browser regression fixture runs against mocked responses.
 Start `mise run //packages/web:dev` and open `/tests/account-deletion.html`.
 The AWS dev deployment succeeded, the deletion worker is enabled, and migrations
 0007 and 0008 were applied. Actual end-to-end account deletion and its duration

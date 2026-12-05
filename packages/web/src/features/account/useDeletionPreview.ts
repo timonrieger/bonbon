@@ -10,6 +10,7 @@ export function useDeletionPreview(userId: string) {
   const query = useQuery({
     queryKey: ['accountDeletionPreview', userId],
     gcTime: 0,
+    refetchOnWindowFocus: false,
     queryFn: async ({ signal }) => {
       async function loadPreview() {
         const { households } = await requestPrivateResource(listHouseholds, signal);
