@@ -17,7 +17,7 @@ The core of the architecture: the upload ends in S3, everything after runs async
 - [x] In-app notification when a newly uploaded receipt finishes processing or fails (#31)
 - [x] Failed receipts land in the dead-letter queue after 3 attempts (both queues, partial batch failures)
 - [x] Worker is idempotent (one transaction from `uploaded` to the final status; a duplicate delivery changes nothing)
-- [x] A receipt that fails for good is set to `failed`, not only dead-lettered
+- [x] A receipt that fails for good is set to `failed`, not only dead-lettered (in both workers: the database worker marks it on its last attempt)
 - [x] Same file uploaded twice in a household is detected via file hash → `duplicate`
 - [x] Worker reserved concurrency 10; visibility timeout ≥ 6 × Lambda timeout
 
@@ -73,7 +73,7 @@ control mounted.
 
 - S3 bucket with lifecycle rules, CORS, and object-created → SQS notification (`template.yaml`)
 - Receipts queue + DLQ → `handlers/process_receipt.py`: calls Textract `AnalyzeExpense`, stores the raw JSON under `textract-results/`, sends an `ExtractedResult`/`FailedResult` on the results queue (#41)
-- Results queue + DLQ → `handlers/process_result.py` in the VPC (#17, #22): reads the Textract result from S3, writes receipt and items in one transaction (`done`, `duplicate` via file hash, or `failed`), removes the `status=pending` tag. Message format in `bonbon/receipts/results.py`
+- Results queue + DLQ → `handlers/process_result.py` in the VPC (#17, #22): reads the Textract result from S3, writes receipt and items in one transaction (`done`, `duplicate` via file hash, or `failed`), removes the `status=pending` tag. On its last attempt any error marks the receipt `failed` before the message goes to the DLQ. Both DLQs have a CloudWatch alarm. Message format in `bonbon/receipts/results.py`
 - `POST /households/{id}/receipts`: inserts the receipt row and returns a presigned PUT URL (see Notes)
 - `ReceiptsFunction` API reserved concurrency is 20 on dev and 10 on prod; the receipt-processing workers remain at 10.
 - `GET /households/{id}/receipts` and `GET /households/{id}/receipts/{id}` read from PostgreSQL (#18)

@@ -16,7 +16,7 @@ MIGROS = json.loads((Path(__file__).parent / "data" / "textract_migros.json").re
 HASH = hashlib.sha256(b"photo").hexdigest()
 
 
-def invoke(*bodies: str) -> Any:
+def invoke(*bodies: str, receive_count: int = 1) -> Any:
     """Call the worker like the SQS event source would, one message per body."""
     event = {
         "Records": [
@@ -24,7 +24,7 @@ def invoke(*bodies: str) -> Any:
                 "messageId": f"msg-{i}",
                 "body": body,
                 "eventSource": "aws:sqs",
-                "attributes": {},
+                "attributes": {"ApproximateReceiveCount": str(receive_count)},
                 "messageAttributes": {},
             }
             for i, body in enumerate(bodies)
@@ -32,6 +32,11 @@ def invoke(*bodies: str) -> Any:
     }
     context: Any = LambdaContext()
     return handler(event, context)
+
+
+@pytest.fixture(autouse=True)
+def env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MAX_RECEIVE_COUNT", "3")
 
 
 @pytest.fixture
@@ -205,6 +210,21 @@ def test_missing_textract_result_is_retried(
 
     assert result == {"batchItemFailures": [{"itemIdentifier": "msg-0"}]}
     assert database.receipt(receipt_id).status == "uploaded"
+
+
+def test_last_attempt_marks_the_receipt_failed_and_keeps_its_file(
+    database: pg.Database, s3: Any, household_id: UUID
+) -> None:
+    receipt_id = upload(database, s3, household_id)
+    s3.delete_object(Bucket=bucket_name(), Key=result_key(str(household_id), str(receipt_id)))
+
+    result = invoke(extracted(household_id, receipt_id), receive_count=3)
+
+    # Still a batch item failure, so the message goes to the DLQ (and its alarm fires) ...
+    assert result == {"batchItemFailures": [{"itemIdentifier": "msg-0"}]}
+    # ... but the member sees a failed receipt instead of one that vanishes after 30 minutes.
+    assert database.receipt(receipt_id).status == "failed"
+    assert tags(s3, household_id, receipt_id) == []
 
 
 def test_one_failed_message_does_not_fail_the_others(

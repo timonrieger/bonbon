@@ -6,7 +6,13 @@ gave up (bonbon/receipts/results.py). This Lambda runs inside the VPC: it reads 
 through the S3 gateway endpoint, writes the receipt to PostgreSQL in one transaction and
 removes the `status=pending` tag from the original file
 (docs/features/01-upload-processing.md, 02-extraction-categorization.md).
+
+Any error is re-raised so SQS retries, up to MAX_RECEIVE_COUNT. On the last attempt the receipt
+is first marked 'failed' (best effort), so it doesn't stay at 'uploaded' and vanish from the
+list; the message still lands in the results DLQ, which raises an alarm.
 """
+
+import os
 
 from aws_lambda_powertools import Logger
 from aws_lambda_powertools.utilities.batch import (
@@ -20,7 +26,7 @@ from aws_lambda_powertools.utilities.typing import LambdaContext
 
 from bonbon.receipts import repo, storage
 from bonbon.receipts.expense import parse_expense
-from bonbon.receipts.results import ExtractedResult, parse_result_message
+from bonbon.receipts.results import ExtractedResult, FailedResult, parse_result_message
 
 logger = Logger()
 # With BatchSize 1 a single failed record is the whole batch; report it as a batch item failure
@@ -30,7 +36,31 @@ processor = BatchProcessor(event_type=EventType.SQS, raise_on_entire_batch_failu
 
 def process_record(record: SQSRecord) -> None:
     # An invalid message raises: SQS retries it and moves it to the results DLQ after 3 attempts.
+    # It names no receipt, so there is nothing to mark failed.
     message = parse_result_message(record.body)
+    try:
+        _finish(message)
+    except Exception:
+        if int(record.attributes.approximate_receive_count) >= int(os.environ["MAX_RECEIVE_COUNT"]):
+            _give_up(message)
+        raise
+
+
+def _give_up(message: ExtractedResult | FailedResult) -> None:
+    household_id, receipt_id = str(message.household_id), str(message.receipt_id)
+    logger.exception(
+        "Storing the receipt failed on the last attempt; marking it failed",
+        extra={"household_id": household_id, "receipt_id": receipt_id},
+    )
+    try:
+        if repo.finish_failed(message.household_id, message.receipt_id) != "missing":
+            storage.remove_pending_tag(storage.receipt_key(household_id, receipt_id))
+    except Exception:
+        # The database itself may be the problem; the DLQ alarm still reports the receipt.
+        logger.exception("Could not mark the receipt failed", extra={"receipt_id": receipt_id})
+
+
+def _finish(message: ExtractedResult | FailedResult) -> None:
     household_id, receipt_id = str(message.household_id), str(message.receipt_id)
     if isinstance(message, ExtractedResult):
         receipt = parse_expense(storage.read_json(message.result_key))

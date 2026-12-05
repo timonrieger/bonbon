@@ -45,6 +45,8 @@ Mappings:
   Worker:
     Receipts:
       MaxReceiveCount: 3
+    Results:
+      MaxReceiveCount: 3
 
 Globals:
   Function:
@@ -471,7 +473,7 @@ Resources:
       VisibilityTimeout: 180
       RedrivePolicy:
         deadLetterTargetArn: !GetAtt ResultsDeadLetterQueue.Arn
-        maxReceiveCount: 3
+        maxReceiveCount: !FindInMap [Worker, Results, MaxReceiveCount]
 
   ResultsDeadLetterQueue:
     Type: AWS::SQS::Queue
@@ -678,6 +680,9 @@ Resources:
           DB_NAME: bonbon
           DB_USER: !Sub "{{resolve:secretsmanager:${DbAppSecret}:SecretString:username}}"
           DB_PASSWORD: !Sub "{{resolve:secretsmanager:${DbAppSecret}:SecretString:password}}"
+          # Same value as the queue's maxReceiveCount: on that delivery the receipt is marked
+          # 'failed' before the message goes to the DLQ.
+          MAX_RECEIVE_COUNT: !FindInMap [Worker, Results, MaxReceiveCount]
       Events:
         TextractResult:
           Type: SQS
