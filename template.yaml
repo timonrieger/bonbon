@@ -519,6 +519,41 @@ Resources:
       Threshold: 0
       TreatMissingData: notBreaching
 
+  # The same for both processing stages: a receipt whose message failed every retry.
+  ReceiptsDeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bonbon-receipts-dlq-${Stage}
+      AlarmDescription: A receipt failed Textract processing on every retry and sits in the receipts DLQ.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt ReceiptsDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0
+      TreatMissingData: notBreaching
+
+  ResultsDeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub bonbon-results-dlq-${Stage}
+      AlarmDescription: A Textract result could not be stored on every retry and sits in the results DLQ.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt ResultsDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0
+      TreatMissingData: notBreaching
+
   # A resource policy on the queue, not an IAM policy, so it is allowed in the Learner Lab.
   ReceiptsQueuePolicy:
     Type: AWS::SQS::QueuePolicy
