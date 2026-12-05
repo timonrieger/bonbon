@@ -11,7 +11,7 @@ Code and docs use the English term. UI text uses the German one.
 | Haushalt | household | Group of users sharing receipts and the dashboard |
 | Mitglied | member | A user in a household; role `owner` or `member` |
 | Einladungscode | invite code | One-time code to join a household, valid 48 h |
-| Monatswerte | monthly totals | Pre-computed sums per month, category and store |
+| Monatswerte | monthly totals | Sums per month, category and store, computed at query time |
 | Status: in Bearbeitung / fertig / fehlgeschlagen / Duplikat | `uploaded` / `done` / `failed` / `duplicate` | Receipt processing status; `uploaded` lasts until the worker is done |
 | Kontolöschung | account deletion | Deleting a user and their data |
-| Texterkennung | extraction | Textract AnalyzeExpense (or AI API fallback) |
+| Texterkennung | extraction | Textract AnalyzeExpense |

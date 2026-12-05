@@ -1,6 +1,6 @@
 # 0010 Session-scoped frontend QueryClient
 
-**Status:** proposed · Implemented in PR #55
+**Status:** accepted · Implemented in PR #55
 
 ## Context
 

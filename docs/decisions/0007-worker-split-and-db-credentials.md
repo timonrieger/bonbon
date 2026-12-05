@@ -21,7 +21,6 @@ The database is private in the default VPC (0006). Inside the VPC, without a NAT
 - `ResultsQueue` → database Lambda **inside** the VPC: reads the JSON through an S3 gateway endpoint (free) and writes to PostgreSQL. It takes the receipt from `uploaded` straight to `done`, `failed` or `duplicate` in **one transaction**, guarded by `WHERE id = $1 AND status = 'uploaded'`: a duplicate delivery changes nothing, and a crash rolls everything back, so the retry starts clean and no receipt gets stuck half-processed. There is no `processing` status; nothing can write to the database while Textract runs, so the app shows `uploaded` as «in Bearbeitung».
 - Failures are reported, not only dead-lettered: on its last attempt (`ApproximateReceiveCount` = 3) the Textract Lambda sends the error to the `ResultsQueue` instead of a result key before it fails, so the database Lambda sets `failed` and the message still lands in the DLQ for analysis.
 - The gateway endpoint is created by the stack only if the default VPC doesn't have one for S3 yet (a condition fed by the deploy task); an existing endpoint is never touched. `stack-params.py` sets `CreateS3Endpoint` and recognizes the stack's own endpoint by its `bonbon:stack` tag, so a redeploy keeps it instead of counting it as existing.
-- SNS notifications are sent from outside the VPC as well.
 
 ## Consequences
 
