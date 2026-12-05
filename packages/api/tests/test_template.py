@@ -94,11 +94,10 @@ def test_prod_database_survives_deletion(template: dict[str, Any]) -> None:
     assert template["Transform"][0] == "AWS::LanguageExtensions"
 
 
-def test_receipt_api_concurrency_is_higher_only_on_dev(template: dict[str, Any]) -> None:
+def test_receipt_api_concurrency_passes_the_spike_test(template: dict[str, Any]) -> None:
+    """10 throttled during the 200-upload spike of the load test, 20 passed (load-test results)."""
     resources = template["Resources"]
-    assert resources["ReceiptsFunction"]["Properties"]["ReservedConcurrentExecutions"] == {
-        "!If": ["IsProd", 10, 20]
-    }
+    assert resources["ReceiptsFunction"]["Properties"]["ReservedConcurrentExecutions"] == 20
     assert resources["ProcessReceiptFunction"]["Properties"]["ReservedConcurrentExecutions"] == 10
     assert resources["ProcessResultFunction"]["Properties"]["ReservedConcurrentExecutions"] == 10
 
