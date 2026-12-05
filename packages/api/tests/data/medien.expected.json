@@ -1,0 +1,40 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Migros",
+  "purchase_date": "2026-11-21",
+  "total_rappen": 3050,
+  "items": [
+    {
+      "name": "Migros Toast Butter",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Migros Birchermüesli",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Migros Birchermüesli",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Eier Freiland",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Äpfel Gala",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Bio Fairtrade Ingwer",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Joghurt Rhabarber/Van.",
+      "category": "Milchprodukte & Eier"
+    },
+    {
+      "name": "Fleischkäse",
+      "category": "Fleisch & Fisch"
+    }
+  ]
+}

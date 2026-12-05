@@ -1,0 +1,12 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Aldi",
+  "purchase_date": "2026-11-28",
+  "total_rappen": 1795,
+  "items": [
+    {
+      "name": "Super Bock 24x",
+      "category": "Getränke"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Coop",
+  "purchase_date": "2026-11-26",
+  "total_rappen": 150,
+  "items": [
+    {
+      "name": "PG French Croissant",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Caffè Macchiato 330",
+      "category": "Getränke"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Lidl",
+  "purchase_date": "2026-11-30",
+  "total_rappen": 1277,
+  "items": [
+    {
+      "name": "Bio Haferdrink",
+      "category": "Getränke"
+    },
+    {
+      "name": "Apfel rot 2,5kg",
+      "category": "Früchte & Gemüse"
+    },
+    {
+      "name": "Haferflocken",
+      "category": "Grundzutaten"
+    },
+    {
+      "name": "Balance Brot",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Mandarinen",
+      "category": "Früchte & Gemüse"
+    }
+  ]
+}

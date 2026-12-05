@@ -1,0 +1,16 @@
+{
+  "_comment": "CHECK every field against the receipt image. Categories: Grundnahrungsmittel, Getränke, Milchprodukte & Eier, Brot & Backwaren, Früchte & Gemüse, Fleisch & Fisch, Süsswaren & Snacks, Tiefkühl & Konserven, Haushalt & Reinigung, Körperpflege & Gesundheit, Sonstiges",
+  "store": "Coop",
+  "purchase_date": "2026-11-19",
+  "total_rappen": 200,
+  "items": [
+    {
+      "name": "Bio Buttergipfel ru",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Caffè Macchiato 330",
+      "category": "Getränke"
+    }
+  ]
+}
