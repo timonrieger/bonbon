@@ -39,6 +39,6 @@ Feasibility tests in the Learner Lab (2026-11-02, 2026-11-03 and 2026-11-06):
 - Deleting `bonbon-prod` leaves a final snapshot (storage cost until someone deletes it); restoring means a new instance from that snapshot. Point-in-time restore covers the last 7 days.
 - The database is a single instance that doesn't scale automatically. Multi-AZ, read replicas and RDS Proxy are the production upgrade path and are documented as a known limitation.
 
-## Open
+## Tests
 
-- **Tests:** moto can't fake PostgreSQL and Docker is ruled out (0004). For now, route tests replace the repo layer with in-memory fakes (`tests/fakes.py`), so the SQL itself is only exercised on a dev stack. Candidate for later: a pip-installable PostgreSQL such as `pgserver` as a dev dependency.
+moto can't fake PostgreSQL and Docker is ruled out (0004). The tests start a throwaway PostgreSQL server instead (`tests/pg.py`): mise installs the same version as RDS as a tool of `packages/api` (prebuilt, no Docker), the real migrations run as the superuser, and the code under test connects as `bonbon_app`. So the SQL, the constraints and the grants are tested, not a stand-in. Until 2026-12-05 the route tests replaced the repo layer with in-memory fakes; `pgserver`, the candidate named here before, has no build for Python 3.14.

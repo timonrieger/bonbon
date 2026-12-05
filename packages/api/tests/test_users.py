@@ -1,11 +1,11 @@
 import boto3
+import pg
 import pytest
 from bonbon.handlers.households import handler as households_handler
 from bonbon.handlers.users import handler as users_handler
 from bonbon.users import routes
 from botocore.exceptions import ClientError
 from conftest import api_request
-from fakes import FakeDatabase
 
 
 class FakeCognito:
@@ -53,7 +53,7 @@ def test_delete_account_disables_cognito_and_queues_the_job(
     assert [m["Body"] for m in messages] == [user_id]
 
 
-def test_tombstoned_user_is_rejected(database: FakeDatabase) -> None:
+def test_tombstoned_user_is_rejected(database: pg.Database) -> None:
     """Once the account is tombstoned, any authenticated request is 401 — even with a still-valid
     token — so the deletion can't be undone by the user mid-way."""
     database.tombstone("user-1")
@@ -61,7 +61,7 @@ def test_tombstoned_user_is_rejected(database: FakeDatabase) -> None:
     assert status == 401
 
 
-def test_other_users_are_unaffected_by_a_tombstone(database: FakeDatabase) -> None:
+def test_other_users_are_unaffected_by_a_tombstone(database: pg.Database) -> None:
     database.tombstone("user-1")
     status, _ = api_request(households_handler, "GET", "/households", user="user-2")
     assert status == 200

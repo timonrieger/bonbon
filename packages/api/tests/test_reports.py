@@ -2,13 +2,13 @@ from datetime import date
 from typing import Any
 from uuid import UUID
 
+import pg
 import pytest
 from bonbon.handlers.households import handler as households
 from bonbon.handlers.reports import handler
 from bonbon.receipts.models import ReceiptItem
 from bonbon.reports.models import MonthTotal
 from conftest import api_request
-from fakes import FakeDatabase
 from pydantic import ValidationError
 
 
@@ -19,9 +19,14 @@ def household_id() -> str:
 
 
 def add_receipt(
-    database: FakeDatabase, household_id: str, day: date, total: int | None, **fields: Any
+    database: pg.Database, household_id: str, day: date, total: int | None, **fields: Any
 ):
     fields = {"status": "done", "store": "Migros", **fields}
+    # Positions are unique per receipt (primary key).
+    if "items" in fields:
+        fields["items"] = [
+            i.model_copy(update={"position": n}) for n, i in enumerate(fields["items"], 1)
+        ]
     database.add_receipt(
         UUID(household_id), "user-1", purchase_date=day, total_rappen=total, **fields
     )
@@ -58,7 +63,7 @@ def test_monthly_report_of_an_empty_month(household_id: str) -> None:
     }
 
 
-def test_monthly_report_sums_done_receipts(database: FakeDatabase, household_id: str) -> None:
+def test_monthly_report_sums_done_receipts(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, date(2026, 10, 15), 700)
     add_receipt(
         database, household_id, date(2026, 11, 2), 1000, items=[item("Milchprodukte", 1000)]
@@ -94,7 +99,7 @@ def category_sum(report: dict) -> int:
     return sum(c["total_rappen"] for c in report["by_category"])
 
 
-def test_unassigned_covers_items_below_the_total(database: FakeDatabase, household_id: str) -> None:
+def test_unassigned_covers_items_below_the_total(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, date(2026, 11, 2), 1000, items=[item("Getränke", 600)])
     add_receipt(database, household_id, date(2026, 11, 3), 500)  # no items recognized
 
@@ -105,7 +110,7 @@ def test_unassigned_covers_items_below_the_total(database: FakeDatabase, househo
 
 
 def test_unassigned_is_negative_when_items_exceed_the_total(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     # E.g. a discount line that wasn't recognized.
     add_receipt(database, household_id, date(2026, 11, 2), 5437, items=[item("Getränke", 6194)])
@@ -116,7 +121,7 @@ def test_unassigned_is_negative_when_items_exceed_the_total(
 
 
 def test_receipt_without_total_counts_with_its_items(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     add_receipt(
         database,
@@ -133,7 +138,7 @@ def test_receipt_without_total_counts_with_its_items(
     assert report["by_store"] == [{"store": None, "total_rappen": 500}]
 
 
-def test_receipt_with_nothing_recognized(database: FakeDatabase, household_id: str) -> None:
+def test_receipt_with_nothing_recognized(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, date(2026, 11, 2), None, store=None)
 
     report = monthly(household_id, "2026-11")
@@ -143,7 +148,7 @@ def test_receipt_with_nothing_recognized(database: FakeDatabase, household_id: s
     assert report["by_store"] == []
 
 
-def test_trend_ends_with_the_current_month(database: FakeDatabase, household_id: str) -> None:
+def test_trend_ends_with_the_current_month(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, date.today(), 1250)
     status, body = api_request(
         handler, "GET", f"/households/{household_id}/reports/trend", query={"months": "3"}

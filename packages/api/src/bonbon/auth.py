@@ -104,7 +104,7 @@ def require_membership(household_id: str, user_id: str) -> Role:
 
 
 def role_in_household(household_id: UUID, user_id: str) -> Role | None:
-    """The membership lookup itself. Tests replace it with an in-memory fake."""
+    """The membership lookup itself."""
     rows = db.query(
         "SELECT role FROM memberships WHERE household_id = :household_id AND user_id = :user_id",
         household_id=household_id,

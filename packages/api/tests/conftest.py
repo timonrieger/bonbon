@@ -3,9 +3,10 @@ import os
 from collections.abc import Iterator
 from typing import Any
 
+import pg
 import pytest
-from fakes import FakeDatabase
 from moto import mock_aws
+from pg8000.native import Connection
 
 os.environ.update(
     AWS_DEFAULT_REGION="us-east-1",
@@ -13,6 +14,9 @@ os.environ.update(
     AWS_SECRET_ACCESS_KEY="testing",
     POWERTOOLS_SERVICE_NAME="bonbon-test",
     RECEIPTS_BUCKET="bonbon-receipts-test",
+    # The test server trusts local connections; see tests/pg.py.
+    DB_USER="bonbon_app",
+    DB_PASSWORD="test",
 )
 
 
@@ -23,48 +27,36 @@ def aws() -> Iterator[None]:
         yield
 
 
+@pytest.fixture(scope="session")
+def postgres() -> Iterator[pg.Server]:
+    """One PostgreSQL server per test session, see tests/pg.py."""
+    with pg.server() as server:
+        yield server
+
+
+@pytest.fixture(scope="session")
+def admin(postgres: pg.Server) -> Iterator[Connection]:
+    conn = postgres.connect()
+    yield conn
+    conn.close()
+
+
 @pytest.fixture(autouse=True)
-def database(monkeypatch: pytest.MonkeyPatch) -> FakeDatabase:
-    """Replace every SQL function with an in-memory fake (see tests/fakes.py)."""
+def database(
+    postgres: pg.Server, admin: Connection, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[pg.Database]:
+    """Empty data tables, and the code under test connected as bonbon_app (like the Lambdas)."""
     from bonbon import auth, db
-    from bonbon.households import repo as households
     from bonbon.receipts import categories
-    from bonbon.receipts import repo as receipts
-    from bonbon.reports import repo as reports
-    from bonbon.users import repo as users
 
-    def no_real_database(*args: Any, **kwargs: Any) -> None:
-        raise AssertionError("A test reached the real database; add a fake in tests/fakes.py")
-
-    fake = FakeDatabase()
-    monkeypatch.setattr(db, "connect", no_real_database)
-    monkeypatch.setattr(auth, "role_in_household", fake.role_in_household)
-    monkeypatch.setattr(households, "create", fake.create_household)
-    monkeypatch.setattr(households, "get", fake.get_household)
-    monkeypatch.setattr(households, "list_for_user", fake.list_households)
-    monkeypatch.setattr(households, "list_members", fake.list_members)
-    monkeypatch.setattr(households, "create_invite", fake.create_invite)
-    monkeypatch.setattr(households, "join", fake.join)
-    monkeypatch.setattr(households, "remove_member", fake.remove_member)
-    monkeypatch.setattr(households, "prepare_deletion", fake.prepare_deletion)
-    monkeypatch.setattr(users, "delete", fake.delete_user)
-    monkeypatch.setattr(households, "transfer_owner", fake.transfer_owner)
-    monkeypatch.setattr(receipts, "create", fake.create_receipt)
-    monkeypatch.setattr(receipts, "list_for_household", fake.list_receipts)
-    monkeypatch.setattr(receipts, "get", fake.get_receipt)
-    monkeypatch.setattr(receipts, "correct", fake.correct_receipt)
-    monkeypatch.setattr(receipts, "category_names", fake.category_names)
-    monkeypatch.setattr(receipts, "finish_extracted", fake.finish_extracted)
-    monkeypatch.setattr(receipts, "finish_failed", fake.finish_failed)
-    monkeypatch.setattr(categories, "_rules", fake.rules)
-    monkeypatch.setattr(reports, "monthly", fake.monthly_report)
-    monkeypatch.setattr(reports, "trend", fake.spending_trend)
-    monkeypatch.setattr(users, "sync", fake.sync_user)
-    monkeypatch.setattr(users, "is_tombstoned", fake.is_tombstoned)
-    monkeypatch.setattr(users, "tombstone", fake.tombstone)
-    # Every test starts with an empty per-container cache, like a cold start.
+    pg.reset(admin)
+    monkeypatch.setattr(db, "connect", lambda user, password: postgres.connect(pg.APP_USER))
+    # Every test starts like a cold start: a new connection and empty per-container caches.
+    db.reset()
+    categories.reset()
     monkeypatch.setattr(auth, "_synced", {})
-    return fake
+    yield pg.Database(admin)
+    db.reset()
 
 
 class LambdaContext:

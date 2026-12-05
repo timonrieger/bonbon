@@ -3,12 +3,12 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID
 
+import pg
 import pytest
 from bonbon.handlers.households import handler as households
 from bonbon.handlers.receipts import handler
 from bonbon.receipts.models import ReceiptItem
 from conftest import api_request
-from fakes import FakeDatabase
 
 RECEIPT_ID = "00000000-0000-0000-0000-000000000001"
 
@@ -59,7 +59,7 @@ def test_rejects_wrong_type_or_size(household_id: str, body: dict) -> None:
     assert status == 422
 
 
-def add_receipt(database: FakeDatabase, household_id: str, **fields: Any) -> str:
+def add_receipt(database: pg.Database, household_id: str, **fields: Any) -> str:
     """A receipt as the worker leaves it: done, uploaded by user-1."""
     fields = {"status": "done", "store": "Migros", "total_rappen": 1000, **fields}
     return str(database.add_receipt(UUID(household_id), "user-1", **fields))
@@ -73,7 +73,7 @@ def test_list_is_empty_for_a_new_household(household_id: str) -> None:
     assert list_receipts(household_id) == (200, {"receipts": []})
 
 
-def test_list_shows_receipts_newest_first(database: FakeDatabase, household_id: str) -> None:
+def test_list_shows_receipts_newest_first(database: pg.Database, household_id: str) -> None:
     older = add_receipt(database, household_id, purchase_date=date(2026, 10, 30))
     # No recognized date: counts as the day it was uploaded.
     undated = add_receipt(database, household_id, purchase_date=None)
@@ -86,7 +86,7 @@ def test_list_shows_receipts_newest_first(database: FakeDatabase, household_id: 
     assert first["possible_duplicate"] is False
 
 
-def test_list_filters_by_month(database: FakeDatabase, household_id: str) -> None:
+def test_list_filters_by_month(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, purchase_date=date(2026, 10, 31))
     november = add_receipt(database, household_id, purchase_date=date(2026, 11, 1))
     _, body = list_receipts(household_id, month="2026-11")
@@ -94,7 +94,7 @@ def test_list_filters_by_month(database: FakeDatabase, household_id: str) -> Non
 
 
 def test_list_leaves_out_uploads_whose_file_never_arrived(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     # Still within the 18 minutes the pipeline may take with all retries.
     in_pipeline = add_receipt(
@@ -113,7 +113,7 @@ def test_list_leaves_out_uploads_whose_file_never_arrived(
     assert [r["id"] for r in body["receipts"]] == [in_pipeline]
 
 
-def test_list_flags_same_store_date_and_total(database: FakeDatabase, household_id: str) -> None:
+def test_list_flags_same_store_date_and_total(database: pg.Database, household_id: str) -> None:
     same = {"purchase_date": date(2026, 11, 3), "store": "Coop", "total_rappen": 2450}
     add_receipt(database, household_id, **same)
     add_receipt(database, household_id, **same)
@@ -123,13 +123,13 @@ def test_list_flags_same_store_date_and_total(database: FakeDatabase, household_
     assert [r["possible_duplicate"] for r in body["receipts"]] == [False, True, True]
 
 
-def test_list_shows_only_the_households_receipts(database: FakeDatabase, household_id: str) -> None:
+def test_list_shows_only_the_households_receipts(database: pg.Database, household_id: str) -> None:
     _, other = api_request(households, "POST", "/households", body={"name": "Andere WG"})
     add_receipt(database, other["id"])
     assert list_receipts(household_id) == (200, {"receipts": []})
 
 
-def test_detail_has_items_and_image_url(database: FakeDatabase, household_id: str) -> None:
+def test_detail_has_items_and_image_url(database: pg.Database, household_id: str) -> None:
     item = ReceiptItem(
         position=1,
         name="Milch",
@@ -154,7 +154,7 @@ def test_detail_of_unknown_receipt_is_404(household_id: str, receipt_id: str) ->
 
 
 def test_detail_of_another_households_receipt_is_404(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     # A member of both households can't read one household's receipt through the other.
     _, other = api_request(households, "POST", "/households", body={"name": "Andere WG"})
@@ -197,10 +197,10 @@ def correct(household_id: str, receipt_id: str, user: str = "user-1", **body: An
     )
 
 
-def test_any_member_corrects_header_and_items(database: FakeDatabase, household_id: str) -> None:
+def test_any_member_corrects_header_and_items(database: pg.Database, household_id: str) -> None:
     database.sync_user("user-2", "User 2", None)
     database.add_member(UUID(household_id), "user-2")
-    database.categories.add("Milchprodukte")
+    database.add_category("Milchprodukte")
     receipt_id = add_receipt(database, household_id, store="MIGROS", total_rappen=None)
     cumulus = {**MILK, "position": 2, "name": "Cumulus-Bon", "amount_rappen": -1000}
 
@@ -227,7 +227,7 @@ def test_any_member_corrects_header_and_items(database: FakeDatabase, household_
     assert "X-Amz-Signature" in body["image_url"]
 
 
-def test_fields_left_out_stay_and_null_clears(database: FakeDatabase, household_id: str) -> None:
+def test_fields_left_out_stay_and_null_clears(database: pg.Database, household_id: str) -> None:
     item = ReceiptItem(**MILK)
     receipt_id = add_receipt(database, household_id, purchase_date=date(2026, 11, 6), items=[item])
 
@@ -238,7 +238,7 @@ def test_fields_left_out_stay_and_null_clears(database: FakeDatabase, household_
     assert body["items"] == [item.model_dump()]
 
 
-def test_empty_item_list_removes_all_items(database: FakeDatabase, household_id: str) -> None:
+def test_empty_item_list_removes_all_items(database: pg.Database, household_id: str) -> None:
     receipt_id = add_receipt(database, household_id, items=[ReceiptItem(**MILK)])
     status, body = correct(household_id, receipt_id, items=[])
     assert (status, body["items"]) == (200, [])
@@ -246,16 +246,16 @@ def test_empty_item_list_removes_all_items(database: FakeDatabase, household_id:
 
 @pytest.mark.parametrize("receipt_status", ["uploaded", "failed", "duplicate"])
 def test_only_done_receipts_can_be_corrected(
-    database: FakeDatabase, household_id: str, receipt_status: str
+    database: pg.Database, household_id: str, receipt_status: str
 ) -> None:
     receipt_id = add_receipt(database, household_id, status=receipt_status)
     status, _ = correct(household_id, receipt_id, store="Coop")
     assert status == 409
-    assert database.receipts[UUID(receipt_id)].store == "Migros"
+    assert database.receipt(receipt_id).store == "Migros"
 
 
 def test_unknown_category_is_rejected_and_nothing_changes(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     receipt_id = add_receipt(database, household_id)
     status, body = correct(
@@ -263,7 +263,7 @@ def test_unknown_category_is_rejected_and_nothing_changes(
     )
     assert status == 422
     assert "Erfunden" in body["message"]
-    assert database.receipts[UUID(receipt_id)].store == "Migros"
+    assert database.receipt(receipt_id).store == "Migros"
 
 
 @pytest.mark.parametrize(
@@ -279,7 +279,7 @@ def test_unknown_category_is_rejected_and_nothing_changes(
         {"items": [MILK, MILK]},
     ],
 )
-def test_rejects_invalid_correction(database: FakeDatabase, household_id: str, body: dict) -> None:
+def test_rejects_invalid_correction(database: pg.Database, household_id: str, body: dict) -> None:
     receipt_id = add_receipt(database, household_id)
     status, _ = correct(household_id, receipt_id, **body)
     assert status == 422
@@ -292,24 +292,27 @@ def test_correcting_unknown_receipt_is_404(household_id: str, receipt_id: str) -
 
 
 def test_correcting_another_households_receipt_is_404(
-    database: FakeDatabase, household_id: str
+    database: pg.Database, household_id: str
 ) -> None:
     _, other = api_request(households, "POST", "/households", body={"name": "Andere WG"})
     receipt_id = add_receipt(database, other["id"])
     status, _ = correct(household_id, receipt_id, store="Coop")
     assert status == 404
-    assert database.receipts[UUID(receipt_id)].store == "Migros"
+    assert database.receipt(receipt_id).store == "Migros"
 
 
-def test_non_member_cannot_correct(database: FakeDatabase, household_id: str) -> None:
+def test_non_member_cannot_correct(database: pg.Database, household_id: str) -> None:
     receipt_id = add_receipt(database, household_id)
     status, _ = correct(household_id, receipt_id, user="stranger", store="Coop")
     assert status == 404
-    assert database.receipts[UUID(receipt_id)].store == "Migros"
+    assert database.receipt(receipt_id).store == "Migros"
 
 
-def test_categories_are_listed_by_name_with_sonstiges_last(database: FakeDatabase) -> None:
-    database.categories |= {"Tiefkühl & Konserven", "Getränke"}
+def test_categories_are_listed_by_name_with_sonstiges_last(database: pg.Database) -> None:
+    database.set_rules([])
+    database.sql("DELETE FROM categories WHERE name <> 'Sonstiges'")
+    for name in ("Tiefkühl & Konserven", "Getränke", "Früchte & Gemüse"):
+        database.add_category(name)
     status, body = api_request(handler, "GET", "/categories")
-    expected = ["Getränke", "Tiefkühl & Konserven", "Sonstiges"]
+    expected = ["Früchte & Gemüse", "Getränke", "Tiefkühl & Konserven", "Sonstiges"]
     assert (status, body) == (200, {"categories": expected})

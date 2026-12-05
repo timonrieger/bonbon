@@ -20,7 +20,7 @@ src/bonbon/
   migrations/          numbered SQL files, 0001_init.sql, …
   certs/               RDS CA bundle for TLS verification
 tests/                 one test file per domain, api_request() helper in conftest.py,
-                       in-memory fakes for the repo functions in fakes.py
+                       a throwaway PostgreSQL with the real migrations in pg.py
 ```
 
 Workers that are not HTTP (SQS, S3 events) go in `handlers/` too, with their logic in the domain folder.
@@ -31,7 +31,7 @@ Workers that are not HTTP (SQS, S3 events) go in `handlers/` too, with their log
 2. Route in `<domain>/routes.py`. Always set `operation_id="camelCaseName"` (it becomes the frontend function name; a test enforces it). Call `require_membership` before touching household data.
 3. New domain: add a handler in `handlers/`, add the router to `ROUTERS` in `openapi.py`, add an `AWS::Serverless::Function` in `template.yaml` with the same `VpcConfig`, `DB_*` variables and a `ReservedConcurrentExecutions` as `HouseholdsFunction` (keep the total below 79 connections).
 4. Add an `Events:` entry in `template.yaml` with the same method and path. Path params use `{name}` there and `<name>` in Python.
-5. Test in `tests/test_<domain>.py` using `api_request()`. Cover the non-member case. Add the new repo functions to `tests/fakes.py` and patch them in `conftest.py`.
+5. Test in `tests/test_<domain>.py` using `api_request()`. Cover the non-member case. Tests run against a real PostgreSQL (`tests/pg.py`): seed and inspect it through the `database` fixture, not through the repo function under test.
 6. `mise run generate`, then `mise run check`.
 
 ## Rules

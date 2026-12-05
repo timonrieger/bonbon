@@ -4,10 +4,10 @@ from typing import Any
 from uuid import UUID
 
 import boto3
+import pg
 import pytest
 from bonbon.handlers import delete_account, delete_cleanup
 from conftest import LambdaContext
-from fakes import FakeDatabase
 
 # --- Cleanup Lambda (inside the VPC): the database + S3 steps -----------------------------------
 
@@ -32,36 +32,35 @@ def cleanup(user_id: str) -> dict:
     return delete_cleanup.handler({"user_id": user_id}, context)
 
 
-def test_sole_member_household_is_fully_removed(database: FakeDatabase) -> None:
+def test_sole_member_household_is_fully_removed(database: pg.Database) -> None:
     database.sync_user("user-1", "Ada", None)
-    household_id = database.create_household("H", "user-1").id
+    household_id = str(database.create_household("H", "user-1"))
     s3 = seed_bucket(household_id)
 
     cleanup("user-1")
 
     assert database.is_tombstoned("user-1")
-    assert "user-1" not in database.users
-    assert database.list_households("user-1") == []
+    assert database.user("user-1") is None
+    assert database.sql("SELECT 1 FROM memberships WHERE user_id = 'user-1'") == []
     assert bucket_keys(s3) == []  # S3 files gone
 
 
-def test_shared_household_keeps_data_and_hands_over(database: FakeDatabase) -> None:
+def test_shared_household_keeps_data_and_hands_over(database: pg.Database) -> None:
     database.sync_user("user-1", "Ada", None)
     database.sync_user("user-2", "Bo", None)
-    household_id = database.create_household("H", "user-1").id
+    household_id = str(database.create_household("H", "user-1"))
     database.add_member(UUID(household_id), "user-2", "member")
     s3 = seed_bucket(household_id)
 
     cleanup("user-1")
 
-    assert "user-1" not in database.users  # account gone
-    assert database.role_in_household(UUID(household_id), "user-1") is None  # left
-    assert database.role_in_household(UUID(household_id), "user-2") == "owner"  # handed over
+    assert database.user("user-1") is None  # account gone
+    assert database.members(household_id) == [("user-2", "owner")]  # left and handed over
     assert len(bucket_keys(s3)) == 2  # shared household's files stay
 
 
 def test_last_other_member_leaves_during_cleanup_deletes_files(
-    database: FakeDatabase, monkeypatch: pytest.MonkeyPatch
+    database: pg.Database, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Race (Noel's review): the other member leaves between prepare_deletion and remove_member.
     prepare_deletion sees them and returns False (so files aren't deleted up front), but then
@@ -69,30 +68,30 @@ def test_last_other_member_leaves_during_cleanup_deletes_files(
     be cleaned up afterwards instead of being left orphaned."""
     database.sync_user("user-1", "Ada", None)
     database.sync_user("user-2", "Bo", None)
-    household_id = database.create_household("H", "user-1").id
+    household_id = str(database.create_household("H", "user-1"))
     database.add_member(UUID(household_id), "user-2", "member")
     s3 = seed_bucket(household_id)
 
-    real_prepare = database.prepare_deletion
+    real_prepare = delete_cleanup.households.prepare_deletion
 
     def prepare_then_other_leaves(hid: str, uid: str) -> bool:
         result = real_prepare(hid, uid)  # False: user-2 is still a member
         # user-2 leaves right after the check, before remove_member runs.
-        database.memberships = {
-            k: r for k, r in database.memberships.items() if k != (UUID(hid), "user-2")
-        }
+        database.sql(
+            "DELETE FROM memberships WHERE household_id = :h AND user_id = 'user-2'", h=UUID(hid)
+        )
         return result
 
     monkeypatch.setattr(delete_cleanup.households, "prepare_deletion", prepare_then_other_leaves)
 
     cleanup("user-1")
 
-    assert "user-1" not in database.users  # account gone
-    assert UUID(household_id) not in database.households  # household deleted by the race
+    assert database.user("user-1") is None  # account gone
+    assert not database.household_exists(household_id)  # household deleted by the race
     assert bucket_keys(s3) == []  # files cleaned up despite prepare_deletion returning False
 
 
-def test_s3_failure_raises(database: FakeDatabase, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_s3_failure_raises(database: pg.Database, monkeypatch: pytest.MonkeyPatch) -> None:
     database.sync_user("user-1", "Ada", None)
     database.create_household("H", "user-1")
 
@@ -102,18 +101,18 @@ def test_s3_failure_raises(database: FakeDatabase, monkeypatch: pytest.MonkeyPat
     with pytest.raises(RuntimeError):
         cleanup("user-1")
     # The household (and the users row) must still be there, so a retry can finish the job.
-    assert "user-1" in database.users
+    assert database.user("user-1") is not None
 
 
-def test_cleanup_is_idempotent(database: FakeDatabase) -> None:
+def test_cleanup_is_idempotent(database: pg.Database) -> None:
     database.sync_user("user-1", "Ada", None)
-    household_id = database.create_household("H", "user-1").id
+    household_id = str(database.create_household("H", "user-1"))
     seed_bucket(household_id)
 
     cleanup("user-1")
     cleanup("user-1")  # second run must not raise
 
-    assert "user-1" not in database.users
+    assert database.user("user-1") is None
 
 
 # --- Orchestrator Lambda (outside the VPC): invoke cleanup, then delete the Cognito account ------
