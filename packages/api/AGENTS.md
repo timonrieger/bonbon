@@ -1,6 +1,6 @@
 # Backend (packages/api)
 
-Python 3.14 Lambda functions using [Powertools for AWS Lambda](https://docs.powertools.aws.dev/lambda/python/latest/). Data lives in PostgreSQL on RDS (driver: pg8000). Dependencies are managed with uv; tests use pytest, moto for AWS and in-memory fakes for the database (`tests/fakes.py`).
+Python 3.14 Lambda functions using [Powertools for AWS Lambda](https://docs.powertools.aws.dev/lambda/python/latest/). Data lives in PostgreSQL on RDS (driver: pg8000). Dependencies are managed with uv; tests use pytest, a throwaway PostgreSQL started by mise (`tests/pg.py`) and moto for AWS.
 
 ## Layout
 

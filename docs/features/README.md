@@ -20,4 +20,4 @@ One file per MVP feature from the [proposal](../project/kassenzettel.md), chapte
 4. Correction view limited to categories
 5. Households without invite code (join via shared household id)
 
-**Quality goals** (proven with a load test, owner @schmid277): p95 ≤ 10 s from upload to done; a spike of 200 uploads in one minute is fully processed within 3 minutes with nothing lost; API p95 < 1 s during the spike; no receipt in the DLQ because of Textract throttling.
+**Quality goals** (proven with a load test, owner @schmid277): p95 ≤ 10 s from upload to done; a spike of 200 uploads in one minute is fully processed within 3 minutes with nothing lost; API p95 < 1 s during the spike; no receipt in the DLQ because of Textract throttling. Measured on 2026-11-27 with the Textract mock: the first three goals were met (the spike only after raising the API Lambda's concurrency on dev), the throttling goal was not evaluated ([results](../guides/e2e-load-test-results.md), [known limitations](../architecture.md#known-limitations)).

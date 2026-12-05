@@ -58,6 +58,11 @@ briefly disabled the buttons; #86 fixed that, and on 2026-12-02 a manual Firefox
 test on the AWS dev stack confirmed that the preview stays visible when switching
 tabs.
 
+On 2026-12-05, a scripted run through the API on `bonbon-dev` (commit `4bce459`)
+repeated the cases without and with a sole-member household: the account was
+locked right away, the Cognito user was gone within 4 s, and the household's
+files were gone from S3. The deletion DLQ stayed empty.
+
 ### Backend / worker — @Dam-Mil
 
 **Implemented**: the `DELETE /users/me` endpoint, the deletion queue + DLQ + alarm, and
@@ -95,7 +100,8 @@ or SQS ([0007](../decisions/0007-worker-split-and-db-credentials.md)). So:
   alarm on DLQ depth.
 - LabRole permissions checked with `iam simulate-principal-policy` (2026-11-19):
   `AdminDisableUser`, `AdminDeleteUser`, `lambda:InvokeFunction`, `sqs:SendMessage` and
-  `cloudwatch:PutMetricAlarm` are allowed. Confirm on the dev stack.
+  `cloudwatch:PutMetricAlarm` are allowed. Confirmed by the end-to-end runs on prod
+  (2026-11-30) and dev (2026-12-05).
 
 **Cleanup Lambda, in this order.** SQS retries the whole job when a step raises.
 The cleanup is designed to tolerate repeats, with the limitations below.

@@ -11,7 +11,7 @@ Everything runs through mise. Never call `pip`, `npm`, `sam deploy` etc. directl
 | Command | What it does |
 |---|---|
 | `mise run check` | Lint, type-check and test everything. **Run before every commit.** |
-| `mise run test` | Backend tests only (AWS is faked with moto) |
+| `mise run test` | Backend tests only (a throwaway PostgreSQL started by mise; AWS is faked with moto) |
 | `mise run generate` | Regenerate `openapi.json` and the frontend client after changing Python routes |
 | `mise run dev` | Frontend locally + live sync of the backend to the developer's own AWS stack |
 | `mise run stack:plan` | Show the changeset for the developer's own dev stack without deploying |

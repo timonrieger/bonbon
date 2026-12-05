@@ -9,7 +9,7 @@
 - [x] Every item gets a category from the keyword rule table; no match → "Sonstiges" (rules + `categorize()` in #42; called by the database worker #38)
 - [x] Manual correction of store, purchase date, total, items, prices and categories
 - [x] Corrections only update the database; nothing is trained
-- [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reached **89.9 %**; the 90 % target is missed by 0.1 points, see Recognition quality
+- [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reaches **88.9 %**, short of the 90 % target and measured on the receipts the rules were tuned on, see Recognition quality
 
 
 ## Implementation status
@@ -76,18 +76,23 @@ match) and the **categorisation quality** (of the matched items, the share `cate
 correctly). Scoring categorisation only over matched items keeps OCR misreads from being counted
 as category errors.
 
-On the ~20-receipt test set (19 receipts with ground truth across Migros, Coop, Aldi, Lidl, LANDI):
+On the test set (21 receipts with ground truth across Migros, Coop, Aldi, Lidl, LANDI; the first
+three rows were measured on 19 of them, before `textract_migros` and `medien` rejoined the set):
 
 | | Read-rate | Categorisation |
 |---|---|---|
 | Old scheme (before #83) | — | ~42 % (rest fell through to «Grundnahrungsmittel»/Sonstiges) |
 | New categories (0009) | 70.5 % | 74.0 % |
-| After tuning (0010) | 70.5 % | **89.9 %** |
+| After tuning (0010) | 70.5 % | 89.9 % |
+| All 21 receipts (2026-12-05) | 74.0 % | **88.9 %** (240/270) |
 
-Per store after tuning: Aldi 100 %, Coop 96.2 %, LANDI 100 %, Lidl 80 %, Migros 89.2 %. The 90 %
-target is missed by 0.1 points, deliberately: the remaining category errors are either OCR
-misreads (a read-rate problem, not categorisation) or cases that can only be fixed with a
-brand-specific exception, which we avoid (see below).
+Per store on all 21: Aldi 100 %, Coop 96.2 %, LANDI 100 %, Lidl 80 %, Migros 88.2 %. Textract
+reads date and total on all 21 receipts, the store on 13 (branch instead of chain name, #84).
+
+**This is a training-set score.** The keyword rules were tuned on these same receipts, so on new
+receipts the rate will be lower. An honest figure needs receipts the rules have never seen. The
+remaining errors are either OCR misreads (a read-rate problem, not categorisation) or cases that
+can only be fixed with a brand-specific exception, which we avoid (see below).
 
 **Keyword limitation.** Keyword rules are deterministic and explainable, but a few items cannot be
 fixed without an Extrawurst that would break another item. `categorize()` picks the keyword whose

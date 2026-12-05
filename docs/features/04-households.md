@@ -34,6 +34,7 @@
   - Isolation: the outsider gets `404` for another household's routes; a tampered token gets `403`, and an unsigned S3 URL to a receipt image gets `403`.
   - Invites, joining, the failed-attempt limit, member removal and the handover work as on dev. The owner can't leave while members remain; the dialog only says so after confirming (#81).
   - When the last member left, the household's rows were gone from the database and its files from S3.
+- On 2026-12-05, a scripted run through the API on `bonbon-dev` (commit `4bce459`) repeated isolation (outsider gets `404`, tampered token rejected), invite, join and leave.
 - Mocked session isolation and membership denial tests previously passed locally. The earlier local checks also passed 180 backend tests and frontend type checking.
 
 ## Rules

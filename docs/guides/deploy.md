@@ -1,6 +1,6 @@
 # Deploying to prod
 
-Only the infra owner deploys prod, by hand, from `main`. GitHub Actions doesn't deploy ([decisions/0009](../decisions/0009-manual-deploys.md)).
+Only the infra owner (@timonrieger) deploys prod, by hand, from `main`. GitHub Actions doesn't deploy ([decisions/0009](../decisions/0009-manual-deploys.md)).
 
 ## Every deploy
 
