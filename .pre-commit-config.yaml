@@ -102,5 +102,5 @@ repos:
         name: strip personal data from Textract responses
         language: system
         entry: .mise/tasks/scrub-receipts.py
-        files: ^packages/api/(tests/data|src/bonbon/receipts/mock_data)/.*\.json$
+        files: ^packages/api/tests/data/.*\.json$
         exclude: \.expected\.json$

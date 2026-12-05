@@ -73,7 +73,6 @@ control mounted.
 
 - S3 bucket with lifecycle rules, CORS, and object-created → SQS notification (`template.yaml`)
 - Receipts queue + DLQ → `handlers/process_receipt.py`: calls Textract `AnalyzeExpense`, stores the raw JSON under `textract-results/`, sends an `ExtractedResult`/`FailedResult` on the results queue (#41)
-- Dev-only Textract mock (#35): with the stack parameter `TextractMock=1`, `process_receipt.py` returns a stored real `AnalyzeExpense` response (`src/bonbon/receipts/mock_data/textract_migros.json`) instead of calling Textract, after a configurable delay (`TextractMockDelayMs`, default 3300 ms) that imitates the real latency. No Textract cost, a realistic payload for the result worker. Default off (`"0"`), never enabled on prod. Enable it on your dev stack with `sam deploy --config-env dev --parameter-overrides "Stage=dev TextractMock=1 $(.mise/tasks/stack-params.py bonbon-dev)"`.
 - Results queue + DLQ → `handlers/process_result.py` in the VPC (#17, #22): reads the Textract result from S3, writes receipt and items in one transaction (`done`, `duplicate` via file hash, or `failed`), removes the `status=pending` tag. Message format in `bonbon/receipts/results.py`
 - `POST /households/{id}/receipts`: inserts the receipt row and returns a presigned PUT URL (see Notes)
 - `ReceiptsFunction` API reserved concurrency is 20 on dev and 10 on prod; the receipt-processing workers remain at 10.
@@ -112,7 +111,7 @@ control mounted.
   PDF through `AnalyzeExpense(Document={"Bytes": pdf})` and returned one expense
   document.
 - For #59, the developer verified the full Bonbon upload on the AWS dev stack
-  with `TextractMock=0`. A real single-page PDF uploaded successfully, reached
+  with real Textract. A real single-page PDF uploaded successfully, reached
   `done`, and displayed in the native receipt preview. A multi-page PDF was
   rejected with the upload button disabled. Stored S3 bytes were not independently
   compared with the original, and mobile browser rendering was not separately
