@@ -47,8 +47,8 @@
 confirmed that the loaded deletion preview remained visible when switching
 browser tabs (#86). No account deletion was triggered.
 
-The browser regression fixture runs against mocked responses.
-Start `mise run //packages/web:dev` and open `/tests/account-deletion.html`.
+A manual browser regression fixture with mocked responses existed until it was
+removed on 2026-12-05.
 The AWS dev deployment succeeded, the deletion worker is enabled, and migrations
 0007 and 0008 were applied. Actual end-to-end account deletion and its duration
 remain unverified on AWS.

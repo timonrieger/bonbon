@@ -28,8 +28,8 @@
 
 ## Verification
 
-- For #62, the developer confirmed `PASS (7 groups)` in the receipt pagination browser fixture on desktop and mobile. It covers page sizes and boundaries, row order and amounts, keyboard focus, correction and navigation resets, shorter refresh responses, and household access revocation with a late response. The existing `receipt-image.html` and `dashboard-access.html` fixtures also passed.
-- To run the local [dashboard access browser fixture](../../packages/web/tests/dashboard-access.html), start `mise run //packages/web:dev` and open `/tests/dashboard-access.html`. It uses mocked responses and covers previous-month totals, positive and negative changes, and the zero baseline.
+- For #62, the developer confirmed `PASS (7 groups)` in the receipt pagination browser fixture on desktop and mobile. It covers page sizes and boundaries, row order and amounts, keyboard focus, correction and navigation resets, shorter refresh responses, and household access revocation with a late response. The existing image compression and dashboard access fixtures also passed. These manual browser fixtures were removed on 2026-12-05.
+- The local dashboard access browser fixture used mocked responses and covered previous-month totals, positive and negative changes, and the zero baseline.
 - Month selection, duplicate and missing-date hints, and list refresh after uploads and corrections (#30) were checked locally in Chromium with mocked responses.
 - On 2026-11-20, a manual test on the live `bonbon-dev` stack verified that the dashboard reflected the [receipt category correction](02-extraction-categorization.md#verification).
 - On 2026-11-29, a manual MVP walkthrough on the live `bonbon-dev` stack (commit `eee099b`) verified:

@@ -118,7 +118,7 @@ doesn't know. If `parse_expense()` starts reading a new field, add it to the hoo
 - For #62, the desktop and mobile pagination fixture passed the correction scenario starting on page 3. The form showed all 41 items, the PATCH preserved the complete ordered list with the last item corrected, and saving or cancelling returned to page 1. See [dashboard verification](03-dashboard.md#verification).
 - On 2026-11-20, a separate manual test on the live `bonbon-dev` stack verified that a processed Migros receipt showed a purchase date of 09.05.2018 and a total of CHF 26.00. The detail view displayed the original image and extracted items.
 - An item category was corrected through the live PATCH API. The correction persisted after a full browser reload and appeared in the [dashboard](03-dashboard.md#verification).
-- For #61, the developer confirmed successful desktop and mobile browser tests, including keyboard activation of the header action. The `packages/web/tests/receipt-correction.html` fixture covers header layout and access for non-uploaders, keyboard activation and focus after cancellation, focus after a successful save, processing and failed states, and denied or revoked household access.
+- For #61, the developer confirmed successful desktop and mobile browser tests, including keyboard activation of the header action. A manual browser fixture (removed on 2026-12-05) covered header layout and access for non-uploaders, keyboard activation and focus after cancellation, focus after a successful save, processing and failed states, and denied or revoked household access.
 
 ## Rules
 
