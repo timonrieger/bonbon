@@ -38,7 +38,13 @@ Only the infra owner (@timonrieger) deploys prod, by hand, from `main`. GitHub A
 
    It must print `application/javascript`. `text/html` means the rewrite rule answers the pdf.js worker with `index.html`, and every PDF upload fails (#80). Every file extension the build emits must be in the rule's exclusion list in `template.yaml`.
 
-6. Before a demo or a load test, upload one receipt and wait for «Verarbeitet». After `stack:workers` turns the queue triggers back on, the first upload took 56 s while the SQS pollers warmed up; the next ones take about 6 s.
+6. Run the end-to-end test against prod:
+
+   ```sh
+   mise run stack:smoke bonbon-prod
+   ```
+
+   It signs up three throwaway users, uploads a receipt through real Textract, corrects it, checks the report, household isolation, invites and leaving, deletes all three accounts (which removes everything it created) and checks that no DLQ holds a message. Run it before a demo or a load test, too: after `stack:workers` turns the queue triggers back on, the first upload took 56 s while the SQS pollers warmed up; the next ones take about 6 s.
 
 ## If something fails
 
