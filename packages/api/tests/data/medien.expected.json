@@ -6,15 +6,15 @@
   "items": [
     {
       "name": "Migros Toast Butter",
+      "category": "Brot & Backwaren"
+    },
+    {
+      "name": "Migros Birchermüesli",
       "category": "Milchprodukte & Eier"
     },
     {
       "name": "Migros Birchermüesli",
-      "category": "Grundzutaten"
-    },
-    {
-      "name": "Migros Birchermüesli",
-      "category": "Grundzutaten"
+      "category": "Milchprodukte & Eier"
     },
     {
       "name": "Eier Freiland",

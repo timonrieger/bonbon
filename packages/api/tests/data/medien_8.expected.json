@@ -14,11 +14,11 @@
     },
     {
       "name": "Petit Beurre Schoko.",
-      "category": "Brot & Backwaren"
+      "category": "Süsswaren & Snacks"
     },
     {
       "name": "MBud Pizza",
-      "category": "Brot & Backwaren"
+      "category": "Tiefkühl & Konserven"
     },
     {
       "name": "Geschenkpapier 10nx70c",
@@ -46,7 +46,7 @@
     },
     {
       "name": "Optimum Mottenschutz",
-      "category": "Sonstiges"
+      "category": "Haushaltswaren"
     },
     {
       "name": "Potz Javel Nature",
@@ -66,7 +66,7 @@
     },
     {
       "name": "MHOME Deckenschutzhü.",
-      "category": "Sonstiges"
+      "category": "Haushaltswaren"
     },
     {
       "name": "Bio Rahmspinat",
@@ -106,13 +106,12 @@
     },
     {
       "name": "Knorr Bündner Gersten",
-      "category": "Grundzutaten"
+      "category": "Tiefkühl & Konserven"
     },
     {
       "name": "Raccard assortiert",
       "category": "Milchprodukte & Eier"
     },
-
     {
       "name": "Kart.mehligknehend",
       "category": "Früchte & Gemüse"
@@ -195,7 +194,7 @@
     },
     {
       "name": "Cantadou Pfeffer",
-      "category": "Grundzutaten"
+      "category": "Milchprodukte & Eier"
     },
     {
       "name": "Champignons weiss",
