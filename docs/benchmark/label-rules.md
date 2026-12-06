@@ -1,6 +1,6 @@
 # Label rules for item categories
 
-How a person decides the correct category of a receipt item, for the [categorization benchmark](protocol.md). The decision model gets the same definitions (see `CATEGORIES` in the benchmark script), so humans and model are judged against the same rules.
+How a person decides the correct category of a receipt item, for the [categorization benchmark](protocol.md). The decision model gets the same definitions (see `categories()` in `.mise/tasks/benchmark.py`), so humans and model are judged against the same rules. The labellers got a German translation with the same content.
 
 ## How to label
 
@@ -8,6 +8,7 @@ How a person decides the correct category of a receipt item, for the [categoriza
 - If the name is unreadable or misread, look at the receipt photo. If it's still unclear, choose **unklar**.
 - Rows that aren't a product get **kein Artikel**: discounts («Rabatt», «Aktion»), deposits («Depot»), vouchers and Cumulus or Supercard bonuses («Bon»), fees, subtotals and totals. A fee bag («Gebührensack») is a product.
 - One category per row. If a product fits two, take the first rule below that matches.
+- If Textract paired a name with the amount of a neighbouring row, label the product the **name** names and ignore fragments of other rows. The categorization only ever sees the name; the shift is an extraction error. A name that names no product is **kein Artikel**. (Added in protocol version 3, after labelling, to settle receipt 21.)
 
 ## Categories
 

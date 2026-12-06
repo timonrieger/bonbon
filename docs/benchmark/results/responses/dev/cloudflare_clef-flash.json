@@ -1,0 +1,6362 @@
+[
+ {
+  "names": [
+   "FM Salmone al Limon"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.1071,
+      "milchprodukte_eier": 0.0224,
+      "brot_backwaren": 0.0145,
+      "fleisch_fisch": 0.6662,
+      "teigwaren": 0.0208,
+      "getranke": 0.0157,
+      "susswaren_snacks": 0.0157,
+      "tiefkuhl_konserven": 0.0601,
+      "grundzutaten": 0.0258,
+      "haushalt_reinigung": 0.0098,
+      "haushaltswaren": 0.0098,
+      "korperpflege_gesundheit": 0.0115,
+      "sonstiges": 0.0208
+     },
+     "confidence": 0.4171
+    }
+   },
+   "usage": {
+    "input_tokens": 1068,
+    "output_tokens": 0,
+    "cost": 2.0292e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.0584e-05,
+     "upstream_inference_prompt_cost": 4.0584e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555863-aWdnOyr6qUPAtfAIzJnr",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.8136072158813477
+ },
+ {
+  "names": [
+   "PG French Croissant",
+   "Caffè Macchiato 330"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0206,
+      "milchprodukte_eier": 0.0345,
+      "brot_backwaren": 0.7311,
+      "fleisch_fisch": 0.0199,
+      "teigwaren": 0.0176,
+      "getranke": 0.0248,
+      "susswaren_snacks": 0.0281,
+      "tiefkuhl_konserven": 0.0268,
+      "grundzutaten": 0.0193,
+      "haushalt_reinigung": 0.0155,
+      "haushaltswaren": 0.0171,
+      "korperpflege_gesundheit": 0.0155,
+      "sonstiges": 0.029
+     },
+     "confidence": 0.7087
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0098,
+      "milchprodukte_eier": 0.0134,
+      "brot_backwaren": 0.0098,
+      "fleisch_fisch": 0.0095,
+      "teigwaren": 0.0089,
+      "getranke": 0.8914,
+      "susswaren_snacks": 0.0084,
+      "tiefkuhl_konserven": 0.0068,
+      "grundzutaten": 0.0092,
+      "haushalt_reinigung": 0.0081,
+      "haushaltswaren": 0.0077,
+      "korperpflege_gesundheit": 0.0077,
+      "sonstiges": 0.0092
+     },
+     "confidence": 0.8824
+    }
+   },
+   "usage": {
+    "input_tokens": 2063,
+    "output_tokens": 0,
+    "cost": 7.8394e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 7.8394e-05,
+     "upstream_inference_prompt_cost": 7.8394e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555864-vcWPOgA4HaDUiAH0lLRZ",
+   "provider": "PrimeIntellect"
+  },
+  "seconds": 0.4259819984436035
+ },
+ {
+  "names": [
+   "Schoggiweggli Fairt",
+   "PG French Croissant",
+   "Emmi Caffe Latte"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0668,
+      "milchprodukte_eier": 0.1191,
+      "brot_backwaren": 0.0734,
+      "fleisch_fisch": 0.0618,
+      "teigwaren": 0.0489,
+      "getranke": 0.0913,
+      "susswaren_snacks": 0.2726,
+      "tiefkuhl_konserven": 0.0581,
+      "grundzutaten": 0.0572,
+      "haushalt_reinigung": 0.0331,
+      "haushaltswaren": 0.0316,
+      "korperpflege_gesundheit": 0.0358,
+      "sonstiges": 0.0504
+     },
+     "confidence": 0.0526
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0089,
+      "milchprodukte_eier": 0.0104,
+      "brot_backwaren": 0.8774,
+      "fleisch_fisch": 0.0086,
+      "teigwaren": 0.0095,
+      "getranke": 0.0114,
+      "susswaren_snacks": 0.0164,
+      "tiefkuhl_konserven": 0.0107,
+      "grundzutaten": 0.0098,
+      "haushalt_reinigung": 0.0084,
+      "haushaltswaren": 0.0092,
+      "korperpflege_gesundheit": 0.0074,
+      "sonstiges": 0.0118
+     },
+     "confidence": 0.7521
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0154,
+      "milchprodukte_eier": 0.156,
+      "brot_backwaren": 0.017,
+      "fleisch_fisch": 0.0136,
+      "teigwaren": 0.0159,
+      "getranke": 0.6365,
+      "susswaren_snacks": 0.0232,
+      "tiefkuhl_konserven": 0.0186,
+      "grundzutaten": 0.0239,
+      "haushalt_reinigung": 0.0154,
+      "haushaltswaren": 0.0192,
+      "korperpflege_gesundheit": 0.0154,
+      "sonstiges": 0.0298
+     },
+     "confidence": 0.3864
+    }
+   },
+   "usage": {
+    "input_tokens": 3053,
+    "output_tokens": 0,
+    "cost": 5.8007e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000116014,
+     "upstream_inference_prompt_cost": 0.000116014,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555864-HXdfvSEzQj9adzcb5113",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.8030550479888916
+ },
+ {
+  "names": [
+   "Silser Fleischkäse",
+   "IPS VollmilchUHT 3.",
+   "Die Butter 250g",
+   "S-Hals Braten",
+   "Schweins Cordon-ble",
+   "Schweins Cordon-ble",
+   "Lachsfilets ASC TK",
+   "Zweifel Chips Aroma",
+   "Coca Cola 33cl",
+   "1 kg Stumpenkerzen",
+   "4er Rusticokerzen 8",
+   "4er Set Adventskerz",
+   "Rustik Stumpenkerze",
+   "Functional Top Box"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0277,
+      "milchprodukte_eier": 0.5826,
+      "brot_backwaren": 0.026,
+      "fleisch_fisch": 0.1663,
+      "teigwaren": 0.019,
+      "getranke": 0.0173,
+      "susswaren_snacks": 0.0295,
+      "tiefkuhl_konserven": 0.0486,
+      "grundzutaten": 0.0222,
+      "haushalt_reinigung": 0.0099,
+      "haushaltswaren": 0.0127,
+      "korperpflege_gesundheit": 0.0102,
+      "sonstiges": 0.0281
+     },
+     "confidence": 0.3219
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0044,
+      "milchprodukte_eier": 0.9131,
+      "brot_backwaren": 0.0044,
+      "fleisch_fisch": 0.0047,
+      "teigwaren": 0.0053,
+      "getranke": 0.0283,
+      "susswaren_snacks": 0.0055,
+      "tiefkuhl_konserven": 0.0068,
+      "grundzutaten": 0.0068,
+      "haushalt_reinigung": 0.0037,
+      "haushaltswaren": 0.0041,
+      "korperpflege_gesundheit": 0.0034,
+      "sonstiges": 0.0093
+     },
+     "confidence": 0.8211
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0048,
+      "milchprodukte_eier": 0.918,
+      "brot_backwaren": 0.0098,
+      "fleisch_fisch": 0.0068,
+      "teigwaren": 0.0048,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.0058,
+      "tiefkuhl_konserven": 0.0056,
+      "grundzutaten": 0.0175,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0058,
+      "korperpflege_gesundheit": 0.0034,
+      "sonstiges": 0.0094
+     },
+     "confidence": 0.8304
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0294,
+      "milchprodukte_eier": 0.0134,
+      "brot_backwaren": 0.011,
+      "fleisch_fisch": 0.8159,
+      "teigwaren": 0.0106,
+      "getranke": 0.0055,
+      "susswaren_snacks": 0.0059,
+      "tiefkuhl_konserven": 0.0421,
+      "grundzutaten": 0.0202,
+      "haushalt_reinigung": 0.0049,
+      "haushaltswaren": 0.0067,
+      "korperpflege_gesundheit": 0.0065,
+      "sonstiges": 0.028
+     },
+     "confidence": 0.6426
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.012,
+      "milchprodukte_eier": 0.0069,
+      "brot_backwaren": 0.0067,
+      "fleisch_fisch": 0.906,
+      "teigwaren": 0.0069,
+      "getranke": 0.0049,
+      "susswaren_snacks": 0.0049,
+      "tiefkuhl_konserven": 0.0166,
+      "grundzutaten": 0.0093,
+      "haushalt_reinigung": 0.0045,
+      "haushaltswaren": 0.0057,
+      "korperpflege_gesundheit": 0.0038,
+      "sonstiges": 0.0118
+     },
+     "confidence": 0.8069
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0095,
+      "milchprodukte_eier": 0.0052,
+      "brot_backwaren": 0.0054,
+      "fleisch_fisch": 0.9185,
+      "teigwaren": 0.0052,
+      "getranke": 0.0045,
+      "susswaren_snacks": 0.0045,
+      "tiefkuhl_konserven": 0.0134,
+      "grundzutaten": 0.0081,
+      "haushalt_reinigung": 0.0043,
+      "haushaltswaren": 0.0059,
+      "korperpflege_gesundheit": 0.0038,
+      "sonstiges": 0.0116
+     },
+     "confidence": 0.8314
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0118,
+      "milchprodukte_eier": 0.0049,
+      "brot_backwaren": 0.0074,
+      "fleisch_fisch": 0.8977,
+      "teigwaren": 0.0054,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.0041,
+      "tiefkuhl_konserven": 0.0373,
+      "grundzutaten": 0.0059,
+      "haushalt_reinigung": 0.0037,
+      "haushaltswaren": 0.0046,
+      "korperpflege_gesundheit": 0.0031,
+      "sonstiges": 0.0102
+     },
+     "confidence": 0.7916
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0086,
+      "milchprodukte_eier": 0.0055,
+      "brot_backwaren": 0.0281,
+      "fleisch_fisch": 0.0067,
+      "teigwaren": 0.0103,
+      "getranke": 0.0067,
+      "susswaren_snacks": 0.8609,
+      "tiefkuhl_konserven": 0.017,
+      "grundzutaten": 0.011,
+      "haushalt_reinigung": 0.0059,
+      "haushaltswaren": 0.0091,
+      "korperpflege_gesundheit": 0.0047,
+      "sonstiges": 0.0255
+     },
+     "confidence": 0.7221
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0062,
+      "milchprodukte_eier": 0.0077,
+      "brot_backwaren": 0.0087,
+      "fleisch_fisch": 0.006,
+      "teigwaren": 0.0058,
+      "getranke": 0.9022,
+      "susswaren_snacks": 0.0163,
+      "tiefkuhl_konserven": 0.0079,
+      "grundzutaten": 0.0075,
+      "haushalt_reinigung": 0.0058,
+      "haushaltswaren": 0.0064,
+      "korperpflege_gesundheit": 0.0051,
+      "sonstiges": 0.0144
+     },
+     "confidence": 0.7994
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0207,
+      "milchprodukte_eier": 0.0197,
+      "brot_backwaren": 0.0224,
+      "fleisch_fisch": 0.012,
+      "teigwaren": 0.0113,
+      "getranke": 0.0116,
+      "susswaren_snacks": 0.022,
+      "tiefkuhl_konserven": 0.0161,
+      "grundzutaten": 0.0159,
+      "haushalt_reinigung": 0.0942,
+      "haushaltswaren": 0.6002,
+      "korperpflege_gesundheit": 0.0358,
+      "sonstiges": 0.1182
+     },
+     "confidence": 0.3359
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0057,
+      "milchprodukte_eier": 0.0066,
+      "brot_backwaren": 0.009,
+      "fleisch_fisch": 0.0057,
+      "teigwaren": 0.0064,
+      "getranke": 0.006,
+      "susswaren_snacks": 0.0092,
+      "tiefkuhl_konserven": 0.0068,
+      "grundzutaten": 0.0053,
+      "haushalt_reinigung": 0.0194,
+      "haushaltswaren": 0.8563,
+      "korperpflege_gesundheit": 0.0169,
+      "sonstiges": 0.0466
+     },
+     "confidence": 0.7145
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0055,
+      "milchprodukte_eier": 0.0064,
+      "brot_backwaren": 0.0091,
+      "fleisch_fisch": 0.0057,
+      "teigwaren": 0.0062,
+      "getranke": 0.006,
+      "susswaren_snacks": 0.0104,
+      "tiefkuhl_konserven": 0.0073,
+      "grundzutaten": 0.0057,
+      "haushalt_reinigung": 0.0106,
+      "haushaltswaren": 0.8775,
+      "korperpflege_gesundheit": 0.0122,
+      "sonstiges": 0.0375
+     },
+     "confidence": 0.7531
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0047,
+      "milchprodukte_eier": 0.0058,
+      "brot_backwaren": 0.0064,
+      "fleisch_fisch": 0.0047,
+      "teigwaren": 0.0047,
+      "getranke": 0.0047,
+      "susswaren_snacks": 0.0062,
+      "tiefkuhl_konserven": 0.0053,
+      "grundzutaten": 0.005,
+      "haushalt_reinigung": 0.008,
+      "haushaltswaren": 0.9149,
+      "korperpflege_gesundheit": 0.0073,
+      "sonstiges": 0.0224
+     },
+     "confidence": 0.8243
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "sonstiges",
+     "probabilities": {
+      "fruchte_gemuse": 0.0416,
+      "milchprodukte_eier": 0.0435,
+      "brot_backwaren": 0.0449,
+      "fleisch_fisch": 0.0384,
+      "teigwaren": 0.0416,
+      "getranke": 0.0807,
+      "susswaren_snacks": 0.0718,
+      "tiefkuhl_konserven": 0.0664,
+      "grundzutaten": 0.0501,
+      "haushalt_reinigung": 0.0826,
+      "haushaltswaren": 0.1556,
+      "korperpflege_gesundheit": 0.0741,
+      "sonstiges": 0.2086
+     },
+     "confidence": 0.0331
+    }
+   },
+   "usage": {
+    "input_tokens": 13999,
+    "output_tokens": 0,
+    "cost": 0.000265981,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000531962,
+     "upstream_inference_prompt_cost": 0.000531962,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555865-gQaXel7lArKTAAskRi6H",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.0558762550354004
+ },
+ {
+  "names": [
+   "Red Bull 35.5CL"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0138,
+      "milchprodukte_eier": 0.017,
+      "brot_backwaren": 0.0126,
+      "fleisch_fisch": 0.0125,
+      "teigwaren": 0.0114,
+      "getranke": 0.8371,
+      "susswaren_snacks": 0.0165,
+      "tiefkuhl_konserven": 0.0183,
+      "grundzutaten": 0.0116,
+      "haushalt_reinigung": 0.0082,
+      "haushaltswaren": 0.0098,
+      "korperpflege_gesundheit": 0.0118,
+      "sonstiges": 0.0194
+     },
+     "confidence": 0.6783
+    }
+   },
+   "usage": {
+    "input_tokens": 1069,
+    "output_tokens": 0,
+    "cost": 4.0622e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.0622e-05,
+     "upstream_inference_prompt_cost": 4.0622e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555866-6t9Otf6cV9RpGl2T0khI",
+   "provider": "Cloudflare"
+  },
+  "seconds": 0.3745760917663574
+ },
+ {
+  "names": [
+   "Chips Paprika"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0266,
+      "milchprodukte_eier": 0.0161,
+      "brot_backwaren": 0.0411,
+      "fleisch_fisch": 0.0161,
+      "teigwaren": 0.0227,
+      "getranke": 0.0122,
+      "susswaren_snacks": 0.7179,
+      "tiefkuhl_konserven": 0.0363,
+      "grundzutaten": 0.0399,
+      "haushalt_reinigung": 0.0177,
+      "haushaltswaren": 0.0156,
+      "korperpflege_gesundheit": 0.0104,
+      "sonstiges": 0.0274
+     },
+     "confidence": 0.4836
+    }
+   },
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 0,
+    "cost": 2.0235e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.047e-05,
+     "upstream_inference_prompt_cost": 4.047e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555866-5Umay6PzJZyA4iBEOmVG",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.9197423458099365
+ },
+ {
+  "names": [
+   "HM Supreme Tab Lem 35",
+   "Gebührensack 35L"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0411,
+      "milchprodukte_eier": 0.0618,
+      "brot_backwaren": 0.0336,
+      "fleisch_fisch": 0.0336,
+      "teigwaren": 0.0341,
+      "getranke": 0.257,
+      "susswaren_snacks": 0.0657,
+      "tiefkuhl_konserven": 0.0589,
+      "grundzutaten": 0.0972,
+      "haushalt_reinigung": 0.047,
+      "haushaltswaren": 0.0369,
+      "korperpflege_gesundheit": 0.1627,
+      "sonstiges": 0.0705
+     },
+     "confidence": 0.0545
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0035,
+      "milchprodukte_eier": 0.0041,
+      "brot_backwaren": 0.0028,
+      "fleisch_fisch": 0.0024,
+      "teigwaren": 0.0041,
+      "getranke": 0.0044,
+      "susswaren_snacks": 0.0038,
+      "tiefkuhl_konserven": 0.0052,
+      "grundzutaten": 0.0034,
+      "haushalt_reinigung": 0.8954,
+      "haushaltswaren": 0.0347,
+      "korperpflege_gesundheit": 0.0081,
+      "sonstiges": 0.0279
+     },
+     "confidence": 0.7876
+    }
+   },
+   "usage": {
+    "input_tokens": 2065,
+    "output_tokens": 0,
+    "cost": 3.9235e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 7.847e-05,
+     "upstream_inference_prompt_cost": 7.847e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555867-2Lj5zkX3zg9p6Up1NXmx",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.9907341003417969
+ },
+ {
+  "names": [
+   "MBud getr. Tomaten",
+   "Alnatura Bulgur",
+   "Alnatura Quinoa bunt",
+   "Broccoli",
+   "Knoblauch",
+   "MBud Tofu nature",
+   "Migros Mandeln gemahle",
+   "Migros Haselnusse gema",
+   "Alnatura Zitronat",
+   "lnatura Orangeat",
+   "Eier Freiland",
+   "Frey Kochschokolade"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.645,
+      "milchprodukte_eier": 0.0203,
+      "brot_backwaren": 0.0212,
+      "fleisch_fisch": 0.0241,
+      "teigwaren": 0.0248,
+      "getranke": 0.0182,
+      "susswaren_snacks": 0.0226,
+      "tiefkuhl_konserven": 0.1099,
+      "grundzutaten": 0.0381,
+      "haushalt_reinigung": 0.0148,
+      "haushaltswaren": 0.0151,
+      "korperpflege_gesundheit": 0.0151,
+      "sonstiges": 0.0309
+     },
+     "confidence": 0.6154
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.036,
+      "milchprodukte_eier": 0.003,
+      "brot_backwaren": 0.0085,
+      "fleisch_fisch": 0.0032,
+      "teigwaren": 0.0327,
+      "getranke": 0.0024,
+      "susswaren_snacks": 0.0032,
+      "tiefkuhl_konserven": 0.0211,
+      "grundzutaten": 0.8714,
+      "haushalt_reinigung": 0.0022,
+      "haushaltswaren": 0.003,
+      "korperpflege_gesundheit": 0.002,
+      "sonstiges": 0.0111
+     },
+     "confidence": 0.8607
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0162,
+      "milchprodukte_eier": 0.003,
+      "brot_backwaren": 0.0036,
+      "fleisch_fisch": 0.0027,
+      "teigwaren": 0.0162,
+      "getranke": 0.0023,
+      "susswaren_snacks": 0.0034,
+      "tiefkuhl_konserven": 0.0106,
+      "grundzutaten": 0.9269,
+      "haushalt_reinigung": 0.0019,
+      "haushaltswaren": 0.0029,
+      "korperpflege_gesundheit": 0.0019,
+      "sonstiges": 0.0084
+     },
+     "confidence": 0.9208
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9405,
+      "milchprodukte_eier": 0.0019,
+      "brot_backwaren": 0.0027,
+      "fleisch_fisch": 0.0029,
+      "teigwaren": 0.0028,
+      "getranke": 0.0023,
+      "susswaren_snacks": 0.0019,
+      "tiefkuhl_konserven": 0.023,
+      "grundzutaten": 0.0102,
+      "haushalt_reinigung": 0.0019,
+      "haushaltswaren": 0.0021,
+      "korperpflege_gesundheit": 0.0018,
+      "sonstiges": 0.0058
+     },
+     "confidence": 0.9355
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8654,
+      "milchprodukte_eier": 0.0022,
+      "brot_backwaren": 0.0043,
+      "fleisch_fisch": 0.0058,
+      "teigwaren": 0.0034,
+      "getranke": 0.0028,
+      "susswaren_snacks": 0.0025,
+      "tiefkuhl_konserven": 0.0106,
+      "grundzutaten": 0.0844,
+      "haushalt_reinigung": 0.0038,
+      "haushaltswaren": 0.0028,
+      "korperpflege_gesundheit": 0.0025,
+      "sonstiges": 0.0096
+     },
+     "confidence": 0.8542
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0721,
+      "milchprodukte_eier": 0.0637,
+      "brot_backwaren": 0.0185,
+      "fleisch_fisch": 0.2649,
+      "teigwaren": 0.0227,
+      "getranke": 0.0086,
+      "susswaren_snacks": 0.0171,
+      "tiefkuhl_konserven": 0.1348,
+      "grundzutaten": 0.2967,
+      "haushalt_reinigung": 0.0063,
+      "haushaltswaren": 0.0116,
+      "korperpflege_gesundheit": 0.0086,
+      "sonstiges": 0.0744
+     },
+     "confidence": 0.2381
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.032,
+      "milchprodukte_eier": 0.0062,
+      "brot_backwaren": 0.0154,
+      "fleisch_fisch": 0.0065,
+      "teigwaren": 0.0056,
+      "getranke": 0.0057,
+      "susswaren_snacks": 0.0341,
+      "tiefkuhl_konserven": 0.0082,
+      "grundzutaten": 0.8584,
+      "haushalt_reinigung": 0.004,
+      "haushaltswaren": 0.006,
+      "korperpflege_gesundheit": 0.0036,
+      "sonstiges": 0.0142
+     },
+     "confidence": 0.8466
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0281,
+      "milchprodukte_eier": 0.0046,
+      "brot_backwaren": 0.0135,
+      "fleisch_fisch": 0.0063,
+      "teigwaren": 0.0055,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.0534,
+      "tiefkuhl_konserven": 0.0071,
+      "grundzutaten": 0.8483,
+      "haushalt_reinigung": 0.0031,
+      "haushaltswaren": 0.0058,
+      "korperpflege_gesundheit": 0.0033,
+      "sonstiges": 0.0171
+     },
+     "confidence": 0.8357
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.2939,
+      "milchprodukte_eier": 0.0143,
+      "brot_backwaren": 0.0343,
+      "fleisch_fisch": 0.0143,
+      "teigwaren": 0.0108,
+      "getranke": 0.1206,
+      "susswaren_snacks": 0.0383,
+      "tiefkuhl_konserven": 0.0823,
+      "grundzutaten": 0.2036,
+      "haushalt_reinigung": 0.0407,
+      "haushaltswaren": 0.0198,
+      "korperpflege_gesundheit": 0.0499,
+      "sonstiges": 0.0773
+     },
+     "confidence": 0.2351
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.2267,
+      "milchprodukte_eier": 0.01,
+      "brot_backwaren": 0.0293,
+      "fleisch_fisch": 0.0085,
+      "teigwaren": 0.0106,
+      "getranke": 0.1939,
+      "susswaren_snacks": 0.04,
+      "tiefkuhl_konserven": 0.0691,
+      "grundzutaten": 0.2682,
+      "haushalt_reinigung": 0.0235,
+      "haushaltswaren": 0.0167,
+      "korperpflege_gesundheit": 0.0353,
+      "sonstiges": 0.0681
+     },
+     "confidence": 0.2072
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0093,
+      "milchprodukte_eier": 0.9216,
+      "brot_backwaren": 0.0051,
+      "fleisch_fisch": 0.0164,
+      "teigwaren": 0.0039,
+      "getranke": 0.0039,
+      "susswaren_snacks": 0.0031,
+      "tiefkuhl_konserven": 0.0039,
+      "grundzutaten": 0.014,
+      "haushalt_reinigung": 0.0025,
+      "haushaltswaren": 0.0038,
+      "korperpflege_gesundheit": 0.0032,
+      "sonstiges": 0.0093
+     },
+     "confidence": 0.9151
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0043,
+      "milchprodukte_eier": 0.004,
+      "brot_backwaren": 0.0205,
+      "fleisch_fisch": 0.0034,
+      "teigwaren": 0.0077,
+      "getranke": 0.0086,
+      "susswaren_snacks": 0.8864,
+      "tiefkuhl_konserven": 0.0106,
+      "grundzutaten": 0.0222,
+      "haushalt_reinigung": 0.0025,
+      "haushaltswaren": 0.0052,
+      "korperpflege_gesundheit": 0.0035,
+      "sonstiges": 0.0212
+     },
+     "confidence": 0.8769
+    }
+   },
+   "usage": {
+    "input_tokens": 11997,
+    "output_tokens": 0,
+    "cost": 0.000455886,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000455886,
+     "upstream_inference_prompt_cost": 0.000455886,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555868-rvOTlWW26UPeIXx1XVKp",
+   "provider": "PrimeIntellect"
+  },
+  "seconds": 0.8942859172821045
+ },
+ {
+  "names": [
+   "Apfel rot 2,5kg",
+   "Haferflocken",
+   "Balance Brot",
+   "Mandarinen"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.821,
+      "milchprodukte_eier": 0.016,
+      "brot_backwaren": 0.0181,
+      "fleisch_fisch": 0.0155,
+      "teigwaren": 0.015,
+      "getranke": 0.0141,
+      "susswaren_snacks": 0.015,
+      "tiefkuhl_konserven": 0.016,
+      "grundzutaten": 0.0212,
+      "haushalt_reinigung": 0.0103,
+      "haushaltswaren": 0.0121,
+      "korperpflege_gesundheit": 0.01,
+      "sonstiges": 0.0155
+     },
+     "confidence": 0.6499
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0138,
+      "milchprodukte_eier": 0.0122,
+      "brot_backwaren": 0.0142,
+      "fleisch_fisch": 0.0098,
+      "teigwaren": 0.0147,
+      "getranke": 0.0118,
+      "susswaren_snacks": 0.0104,
+      "tiefkuhl_konserven": 0.0101,
+      "grundzutaten": 0.8642,
+      "haushalt_reinigung": 0.0086,
+      "haushaltswaren": 0.0098,
+      "korperpflege_gesundheit": 0.0092,
+      "sonstiges": 0.0111
+     },
+     "confidence": 0.7275
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0184,
+      "milchprodukte_eier": 0.0173,
+      "brot_backwaren": 0.7913,
+      "fleisch_fisch": 0.0173,
+      "teigwaren": 0.0178,
+      "getranke": 0.0157,
+      "susswaren_snacks": 0.0167,
+      "tiefkuhl_konserven": 0.0143,
+      "grundzutaten": 0.0303,
+      "haushalt_reinigung": 0.0135,
+      "haushaltswaren": 0.0152,
+      "korperpflege_gesundheit": 0.0143,
+      "sonstiges": 0.0178
+     },
+     "confidence": 0.5991
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8401,
+      "milchprodukte_eier": 0.0112,
+      "brot_backwaren": 0.0131,
+      "fleisch_fisch": 0.0123,
+      "teigwaren": 0.0115,
+      "getranke": 0.0202,
+      "susswaren_snacks": 0.0148,
+      "tiefkuhl_konserven": 0.0153,
+      "grundzutaten": 0.0163,
+      "haushalt_reinigung": 0.0102,
+      "haushaltswaren": 0.0108,
+      "korperpflege_gesundheit": 0.0108,
+      "sonstiges": 0.0135
+     },
+     "confidence": 0.6837
+    }
+   },
+   "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 0,
+    "cost": 7.6817e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000153634,
+     "upstream_inference_prompt_cost": 0.000153634,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555869-aMIYncb1GOtFKAJ5HBhg",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.9800047874450684
+ },
+ {
+  "names": [
+   "Migros Toast Butter",
+   "Migros Birchermüesli",
+   "Migros Birchermüesli",
+   "Eier Freiland",
+   "Apfel Gala",
+   "Bio Fairtrade Ingwer",
+   "Joghurt Rhabarber/Van.",
+   "Fleischkäse"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0188,
+      "milchprodukte_eier": 0.6957,
+      "brot_backwaren": 0.0532,
+      "fleisch_fisch": 0.022,
+      "teigwaren": 0.0155,
+      "getranke": 0.0168,
+      "susswaren_snacks": 0.0243,
+      "tiefkuhl_konserven": 0.0194,
+      "grundzutaten": 0.0597,
+      "haushalt_reinigung": 0.0169,
+      "haushaltswaren": 0.0177,
+      "korperpflege_gesundheit": 0.0137,
+      "sonstiges": 0.0263
+     },
+     "confidence": 0.4521
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0426,
+      "milchprodukte_eier": 0.0269,
+      "brot_backwaren": 0.0369,
+      "fleisch_fisch": 0.0171,
+      "teigwaren": 0.0167,
+      "getranke": 0.017,
+      "susswaren_snacks": 0.0293,
+      "tiefkuhl_konserven": 0.0204,
+      "grundzutaten": 0.7308,
+      "haushalt_reinigung": 0.0114,
+      "haushaltswaren": 0.0124,
+      "korperpflege_gesundheit": 0.0128,
+      "sonstiges": 0.0257
+     },
+     "confidence": 0.5029
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0223,
+      "milchprodukte_eier": 0.0161,
+      "brot_backwaren": 0.015,
+      "fleisch_fisch": 0.014,
+      "teigwaren": 0.0118,
+      "getranke": 0.0117,
+      "susswaren_snacks": 0.0188,
+      "tiefkuhl_konserven": 0.0119,
+      "grundzutaten": 0.8331,
+      "haushalt_reinigung": 0.0092,
+      "haushaltswaren": 0.0095,
+      "korperpflege_gesundheit": 0.0103,
+      "sonstiges": 0.0163
+     },
+     "confidence": 0.6712
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0206,
+      "milchprodukte_eier": 0.8095,
+      "brot_backwaren": 0.0152,
+      "fleisch_fisch": 0.027,
+      "teigwaren": 0.0144,
+      "getranke": 0.0142,
+      "susswaren_snacks": 0.0127,
+      "tiefkuhl_konserven": 0.0126,
+      "grundzutaten": 0.0202,
+      "haushalt_reinigung": 0.0117,
+      "haushaltswaren": 0.0115,
+      "korperpflege_gesundheit": 0.0125,
+      "sonstiges": 0.0179
+     },
+     "confidence": 0.63
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8682,
+      "milchprodukte_eier": 0.0116,
+      "brot_backwaren": 0.0119,
+      "fleisch_fisch": 0.0121,
+      "teigwaren": 0.0097,
+      "getranke": 0.0116,
+      "susswaren_snacks": 0.0108,
+      "tiefkuhl_konserven": 0.0106,
+      "grundzutaten": 0.0164,
+      "haushalt_reinigung": 0.0082,
+      "haushaltswaren": 0.008,
+      "korperpflege_gesundheit": 0.0093,
+      "sonstiges": 0.0116
+     },
+     "confidence": 0.7348
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5241,
+      "milchprodukte_eier": 0.0236,
+      "brot_backwaren": 0.0249,
+      "fleisch_fisch": 0.0201,
+      "teigwaren": 0.0147,
+      "getranke": 0.07,
+      "susswaren_snacks": 0.0325,
+      "tiefkuhl_konserven": 0.0298,
+      "grundzutaten": 0.1634,
+      "haushalt_reinigung": 0.0191,
+      "haushaltswaren": 0.0174,
+      "korperpflege_gesundheit": 0.0172,
+      "sonstiges": 0.0432
+     },
+     "confidence": 0.2555
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0183,
+      "milchprodukte_eier": 0.8578,
+      "brot_backwaren": 0.0115,
+      "fleisch_fisch": 0.0123,
+      "teigwaren": 0.0105,
+      "getranke": 0.0138,
+      "susswaren_snacks": 0.0136,
+      "tiefkuhl_konserven": 0.0107,
+      "grundzutaten": 0.013,
+      "haushalt_reinigung": 0.0087,
+      "haushaltswaren": 0.0079,
+      "korperpflege_gesundheit": 0.0095,
+      "sonstiges": 0.0124
+     },
+     "confidence": 0.7157
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0267,
+      "milchprodukte_eier": 0.5659,
+      "brot_backwaren": 0.0413,
+      "fleisch_fisch": 0.1111,
+      "teigwaren": 0.0266,
+      "getranke": 0.0203,
+      "susswaren_snacks": 0.04,
+      "tiefkuhl_konserven": 0.0353,
+      "grundzutaten": 0.0379,
+      "haushalt_reinigung": 0.0156,
+      "haushaltswaren": 0.0194,
+      "korperpflege_gesundheit": 0.0177,
+      "sonstiges": 0.0422
+     },
+     "confidence": 0.2884
+    }
+   },
+   "usage": {
+    "input_tokens": 8025,
+    "output_tokens": 0,
+    "cost": 0.00030495,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00030495,
+     "upstream_inference_prompt_cost": 0.00030495,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555870-xIZC8neXmvKV9vhcXoUZ",
+   "provider": "Cloudflare"
+  },
+  "seconds": 0.5191521644592285
+ },
+ {
+  "names": [
+   "Antirutschmatte",
+   "MBud Orangensaft",
+   "Alnatura Tomatenstücke",
+   "Bio Sonnenblumenkerne",
+   "Bio Kürbiskerne",
+   "Alnatura Buchweizenfl.",
+   "Clouds Hazelnuts 150g",
+   "Clementinen",
+   "Candida Sensit. Floss",
+   "Migros Kirschen entst.",
+   "Olma Bratwurst",
+   "M-Clas Ice Coffee",
+   "Blévita mit Sesam",
+   "MPower CR2032 4Stk.",
+   "MClass Jog. Haselnuss",
+   "Appenzeller Schmelzkas",
+   "MClass Butterzopf",
+   "Bio Twister rustico",
+   "Bio Urchiges Brot",
+   "H-Schinken Vivandi"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0116,
+      "milchprodukte_eier": 0.0156,
+      "brot_backwaren": 0.0149,
+      "fleisch_fisch": 0.0092,
+      "teigwaren": 0.0164,
+      "getranke": 0.0099,
+      "susswaren_snacks": 0.0195,
+      "tiefkuhl_konserven": 0.0192,
+      "grundzutaten": 0.0195,
+      "haushalt_reinigung": 0.1125,
+      "haushaltswaren": 0.673,
+      "korperpflege_gesundheit": 0.0297,
+      "sonstiges": 0.0489
+     },
+     "confidence": 0.427
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0377,
+      "milchprodukte_eier": 0.0072,
+      "brot_backwaren": 0.0049,
+      "fleisch_fisch": 0.0033,
+      "teigwaren": 0.0036,
+      "getranke": 0.8861,
+      "susswaren_snacks": 0.009,
+      "tiefkuhl_konserven": 0.0102,
+      "grundzutaten": 0.0123,
+      "haushalt_reinigung": 0.0046,
+      "haushaltswaren": 0.0064,
+      "korperpflege_gesundheit": 0.0042,
+      "sonstiges": 0.0105
+     },
+     "confidence": 0.7695
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.2627,
+      "milchprodukte_eier": 0.0055,
+      "brot_backwaren": 0.0144,
+      "fleisch_fisch": 0.0146,
+      "teigwaren": 0.0206,
+      "getranke": 0.0065,
+      "susswaren_snacks": 0.0076,
+      "tiefkuhl_konserven": 0.5369,
+      "grundzutaten": 0.0789,
+      "haushalt_reinigung": 0.0067,
+      "haushaltswaren": 0.0081,
+      "korperpflege_gesundheit": 0.0047,
+      "sonstiges": 0.0329
+     },
+     "confidence": 0.3129
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.071,
+      "milchprodukte_eier": 0.007,
+      "brot_backwaren": 0.0341,
+      "fleisch_fisch": 0.0071,
+      "teigwaren": 0.0112,
+      "getranke": 0.0065,
+      "susswaren_snacks": 0.0612,
+      "tiefkuhl_konserven": 0.0177,
+      "grundzutaten": 0.7312,
+      "haushalt_reinigung": 0.0051,
+      "haushaltswaren": 0.0102,
+      "korperpflege_gesundheit": 0.0046,
+      "sonstiges": 0.033
+     },
+     "confidence": 0.5087
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0235,
+      "milchprodukte_eier": 0.0043,
+      "brot_backwaren": 0.0118,
+      "fleisch_fisch": 0.005,
+      "teigwaren": 0.0067,
+      "getranke": 0.0035,
+      "susswaren_snacks": 0.0573,
+      "tiefkuhl_konserven": 0.0088,
+      "grundzutaten": 0.8416,
+      "haushalt_reinigung": 0.0037,
+      "haushaltswaren": 0.0084,
+      "korperpflege_gesundheit": 0.0037,
+      "sonstiges": 0.0217
+     },
+     "confidence": 0.6891
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0196,
+      "milchprodukte_eier": 0.0146,
+      "brot_backwaren": 0.0372,
+      "fleisch_fisch": 0.0093,
+      "teigwaren": 0.0344,
+      "getranke": 0.0304,
+      "susswaren_snacks": 0.0119,
+      "tiefkuhl_konserven": 0.0103,
+      "grundzutaten": 0.7951,
+      "haushalt_reinigung": 0.0054,
+      "haushaltswaren": 0.0069,
+      "korperpflege_gesundheit": 0.0052,
+      "sonstiges": 0.0199
+     },
+     "confidence": 0.6069
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0497,
+      "milchprodukte_eier": 0.0142,
+      "brot_backwaren": 0.0353,
+      "fleisch_fisch": 0.0142,
+      "teigwaren": 0.0134,
+      "getranke": 0.0169,
+      "susswaren_snacks": 0.2646,
+      "tiefkuhl_konserven": 0.018,
+      "grundzutaten": 0.4736,
+      "haushalt_reinigung": 0.0079,
+      "haushaltswaren": 0.0231,
+      "korperpflege_gesundheit": 0.0081,
+      "sonstiges": 0.0609
+     },
+     "confidence": 0.2456
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9306,
+      "milchprodukte_eier": 0.003,
+      "brot_backwaren": 0.0047,
+      "fleisch_fisch": 0.0028,
+      "teigwaren": 0.0035,
+      "getranke": 0.0114,
+      "susswaren_snacks": 0.0076,
+      "tiefkuhl_konserven": 0.0079,
+      "grundzutaten": 0.0111,
+      "haushalt_reinigung": 0.0023,
+      "haushaltswaren": 0.0029,
+      "korperpflege_gesundheit": 0.0026,
+      "sonstiges": 0.0095
+     },
+     "confidence": 0.8555
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0039,
+      "milchprodukte_eier": 0.0043,
+      "brot_backwaren": 0.0038,
+      "fleisch_fisch": 0.0036,
+      "teigwaren": 0.0045,
+      "getranke": 0.0039,
+      "susswaren_snacks": 0.0064,
+      "tiefkuhl_konserven": 0.0037,
+      "grundzutaten": 0.0036,
+      "haushalt_reinigung": 0.0099,
+      "haushaltswaren": 0.0101,
+      "korperpflege_gesundheit": 0.9221,
+      "sonstiges": 0.0201
+     },
+     "confidence": 0.8386
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.7475,
+      "milchprodukte_eier": 0.0061,
+      "brot_backwaren": 0.0165,
+      "fleisch_fisch": 0.0087,
+      "teigwaren": 0.0097,
+      "getranke": 0.0384,
+      "susswaren_snacks": 0.0155,
+      "tiefkuhl_konserven": 0.0525,
+      "grundzutaten": 0.0384,
+      "haushalt_reinigung": 0.0082,
+      "haushaltswaren": 0.0113,
+      "korperpflege_gesundheit": 0.0094,
+      "sonstiges": 0.0378
+     },
+     "confidence": 0.5308
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0048,
+      "milchprodukte_eier": 0.0041,
+      "brot_backwaren": 0.0068,
+      "fleisch_fisch": 0.9299,
+      "teigwaren": 0.0045,
+      "getranke": 0.0029,
+      "susswaren_snacks": 0.0046,
+      "tiefkuhl_konserven": 0.0173,
+      "grundzutaten": 0.0077,
+      "haushalt_reinigung": 0.0027,
+      "haushaltswaren": 0.0042,
+      "korperpflege_gesundheit": 0.0031,
+      "sonstiges": 0.0074
+     },
+     "confidence": 0.8541
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0099,
+      "milchprodukte_eier": 0.0166,
+      "brot_backwaren": 0.0125,
+      "fleisch_fisch": 0.0059,
+      "teigwaren": 0.0069,
+      "getranke": 0.8419,
+      "susswaren_snacks": 0.0166,
+      "tiefkuhl_konserven": 0.0265,
+      "grundzutaten": 0.0171,
+      "haushalt_reinigung": 0.0057,
+      "haushaltswaren": 0.0102,
+      "korperpflege_gesundheit": 0.0069,
+      "sonstiges": 0.0231
+     },
+     "confidence": 0.6873
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.037,
+      "milchprodukte_eier": 0.0475,
+      "brot_backwaren": 0.3391,
+      "fleisch_fisch": 0.0267,
+      "teigwaren": 0.061,
+      "getranke": 0.063,
+      "susswaren_snacks": 0.049,
+      "tiefkuhl_konserven": 0.0332,
+      "grundzutaten": 0.2386,
+      "haushalt_reinigung": 0.0113,
+      "haushaltswaren": 0.0232,
+      "korperpflege_gesundheit": 0.0113,
+      "sonstiges": 0.0592
+     },
+     "confidence": 0.1244
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0052,
+      "milchprodukte_eier": 0.0051,
+      "brot_backwaren": 0.0063,
+      "fleisch_fisch": 0.0052,
+      "teigwaren": 0.0059,
+      "getranke": 0.0054,
+      "susswaren_snacks": 0.0059,
+      "tiefkuhl_konserven": 0.0057,
+      "grundzutaten": 0.0051,
+      "haushalt_reinigung": 0.0158,
+      "haushaltswaren": 0.8214,
+      "korperpflege_gesundheit": 0.0197,
+      "sonstiges": 0.0932
+     },
+     "confidence": 0.658
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0384,
+      "milchprodukte_eier": 0.0222,
+      "brot_backwaren": 0.0533,
+      "fleisch_fisch": 0.0205,
+      "teigwaren": 0.0184,
+      "getranke": 0.0558,
+      "susswaren_snacks": 0.3341,
+      "tiefkuhl_konserven": 0.029,
+      "grundzutaten": 0.309,
+      "haushalt_reinigung": 0.0091,
+      "haushaltswaren": 0.0256,
+      "korperpflege_gesundheit": 0.0141,
+      "sonstiges": 0.0706
+     },
+     "confidence": 0.1577
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0059,
+      "milchprodukte_eier": 0.9029,
+      "brot_backwaren": 0.0099,
+      "fleisch_fisch": 0.009,
+      "teigwaren": 0.0058,
+      "getranke": 0.0057,
+      "susswaren_snacks": 0.0081,
+      "tiefkuhl_konserven": 0.0105,
+      "grundzutaten": 0.0139,
+      "haushalt_reinigung": 0.0034,
+      "haushaltswaren": 0.0083,
+      "korperpflege_gesundheit": 0.0045,
+      "sonstiges": 0.0121
+     },
+     "confidence": 0.8008
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.007,
+      "milchprodukte_eier": 0.0271,
+      "brot_backwaren": 0.8233,
+      "fleisch_fisch": 0.01,
+      "teigwaren": 0.0167,
+      "getranke": 0.0075,
+      "susswaren_snacks": 0.0275,
+      "tiefkuhl_konserven": 0.0128,
+      "grundzutaten": 0.0312,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.0084,
+      "korperpflege_gesundheit": 0.0046,
+      "sonstiges": 0.0198
+     },
+     "confidence": 0.6549
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0704,
+      "milchprodukte_eier": 0.0325,
+      "brot_backwaren": 0.0823,
+      "fleisch_fisch": 0.1384,
+      "teigwaren": 0.1049,
+      "getranke": 0.1189,
+      "susswaren_snacks": 0.0667,
+      "tiefkuhl_konserven": 0.1311,
+      "grundzutaten": 0.083,
+      "haushalt_reinigung": 0.0194,
+      "haushaltswaren": 0.0278,
+      "korperpflege_gesundheit": 0.0335,
+      "sonstiges": 0.0911
+     },
+     "confidence": 0.0209
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0092,
+      "milchprodukte_eier": 0.0046,
+      "brot_backwaren": 0.914,
+      "fleisch_fisch": 0.0074,
+      "teigwaren": 0.0067,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.0054,
+      "tiefkuhl_konserven": 0.0045,
+      "grundzutaten": 0.0204,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0055,
+      "korperpflege_gesundheit": 0.0035,
+      "sonstiges": 0.0116
+     },
+     "confidence": 0.8227
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0063,
+      "milchprodukte_eier": 0.0095,
+      "brot_backwaren": 0.0069,
+      "fleisch_fisch": 0.9226,
+      "teigwaren": 0.0037,
+      "getranke": 0.0035,
+      "susswaren_snacks": 0.0053,
+      "tiefkuhl_konserven": 0.0147,
+      "grundzutaten": 0.0068,
+      "haushalt_reinigung": 0.0031,
+      "haushaltswaren": 0.0051,
+      "korperpflege_gesundheit": 0.0037,
+      "sonstiges": 0.0088
+     },
+     "confidence": 0.8395
+    }
+   },
+   "usage": {
+    "input_tokens": 19970,
+    "output_tokens": 0,
+    "cost": 0.00037943,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00075886,
+     "upstream_inference_prompt_cost": 0.00075886,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555870-a0CMFRE18nibpHRUjD46",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.3213999271392822
+ },
+ {
+  "names": [
+   "Migros Léger Paprika"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.439,
+      "milchprodukte_eier": 0.0238,
+      "brot_backwaren": 0.0258,
+      "fleisch_fisch": 0.046,
+      "teigwaren": 0.0206,
+      "getranke": 0.0188,
+      "susswaren_snacks": 0.04,
+      "tiefkuhl_konserven": 0.0402,
+      "grundzutaten": 0.2618,
+      "haushalt_reinigung": 0.0177,
+      "haushaltswaren": 0.0149,
+      "korperpflege_gesundheit": 0.0215,
+      "sonstiges": 0.0299
+     },
+     "confidence": 0.2097
+    }
+   },
+   "usage": {
+    "input_tokens": 1069,
+    "output_tokens": 0,
+    "cost": 4.0622e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.0622e-05,
+     "upstream_inference_prompt_cost": 4.0622e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555872-s4rQIqXXbrZez7i59krB",
+   "provider": "Cloudflare"
+  },
+  "seconds": 0.38588428497314453
+ },
+ {
+  "names": [
+   "Bio Buttergipfel ru",
+   "Caffè Macchiato 330"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0431,
+      "milchprodukte_eier": 0.6255,
+      "brot_backwaren": 0.0817,
+      "fleisch_fisch": 0.0315,
+      "teigwaren": 0.022,
+      "getranke": 0.0242,
+      "susswaren_snacks": 0.032,
+      "tiefkuhl_konserven": 0.0325,
+      "grundzutaten": 0.0335,
+      "haushalt_reinigung": 0.0144,
+      "haushaltswaren": 0.0144,
+      "korperpflege_gesundheit": 0.0174,
+      "sonstiges": 0.0278
+     },
+     "confidence": 0.357
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0098,
+      "milchprodukte_eier": 0.0171,
+      "brot_backwaren": 0.0092,
+      "fleisch_fisch": 0.0098,
+      "teigwaren": 0.0104,
+      "getranke": 0.8792,
+      "susswaren_snacks": 0.0095,
+      "tiefkuhl_konserven": 0.0086,
+      "grundzutaten": 0.0104,
+      "haushalt_reinigung": 0.0086,
+      "haushaltswaren": 0.0076,
+      "korperpflege_gesundheit": 0.0095,
+      "sonstiges": 0.0104
+     },
+     "confidence": 0.7554
+    }
+   },
+   "usage": {
+    "input_tokens": 2065,
+    "output_tokens": 0,
+    "cost": 3.9235e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 7.847e-05,
+     "upstream_inference_prompt_cost": 7.847e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555872-Nuf2t8nNg6btAO83frxN",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.943047046661377
+ },
+ {
+  "names": [
+   "Choco Croissant 85G",
+   "MH Chocato-Drink",
+   "Mr.Big Cappucc."
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0068,
+      "milchprodukte_eier": 0.0562,
+      "brot_backwaren": 0.6856,
+      "fleisch_fisch": 0.0089,
+      "teigwaren": 0.0104,
+      "getranke": 0.0182,
+      "susswaren_snacks": 0.087,
+      "tiefkuhl_konserven": 0.0346,
+      "grundzutaten": 0.021,
+      "haushalt_reinigung": 0.0089,
+      "haushaltswaren": 0.0136,
+      "korperpflege_gesundheit": 0.0102,
+      "sonstiges": 0.0386
+     },
+     "confidence": 0.442
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0105,
+      "milchprodukte_eier": 0.217,
+      "brot_backwaren": 0.0289,
+      "fleisch_fisch": 0.0092,
+      "teigwaren": 0.0082,
+      "getranke": 0.4871,
+      "susswaren_snacks": 0.1001,
+      "tiefkuhl_konserven": 0.0303,
+      "grundzutaten": 0.0469,
+      "haushalt_reinigung": 0.0066,
+      "haushaltswaren": 0.009,
+      "korperpflege_gesundheit": 0.0079,
+      "sonstiges": 0.0383
+     },
+     "confidence": 0.242
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.003,
+      "milchprodukte_eier": 0.0243,
+      "brot_backwaren": 0.0087,
+      "fleisch_fisch": 0.0028,
+      "teigwaren": 0.0031,
+      "getranke": 0.9133,
+      "susswaren_snacks": 0.0088,
+      "tiefkuhl_konserven": 0.0042,
+      "grundzutaten": 0.0073,
+      "haushalt_reinigung": 0.0038,
+      "haushaltswaren": 0.0064,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0103
+     },
+     "confidence": 0.8213
+    }
+   },
+   "usage": {
+    "input_tokens": 3055,
+    "output_tokens": 0,
+    "cost": 5.8045e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00011609,
+     "upstream_inference_prompt_cost": 0.00011609,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555873-cMi4noTONtQ2eukA6kvA",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.47432494163513184
+ },
+ {
+  "names": [
+   "Super Bock 24x"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0208,
+      "milchprodukte_eier": 0.0402,
+      "brot_backwaren": 0.019,
+      "fleisch_fisch": 0.0222,
+      "teigwaren": 0.0215,
+      "getranke": 0.7292,
+      "susswaren_snacks": 0.0236,
+      "tiefkuhl_konserven": 0.0318,
+      "grundzutaten": 0.0173,
+      "haushalt_reinigung": 0.0143,
+      "haushaltswaren": 0.0153,
+      "korperpflege_gesundheit": 0.0168,
+      "sonstiges": 0.0281
+     },
+     "confidence": 0.5
+    }
+   },
+   "usage": {
+    "input_tokens": 1069,
+    "output_tokens": 0,
+    "cost": 2.0311e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.0622e-05,
+     "upstream_inference_prompt_cost": 4.0622e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555874-kU6InExVT7X8cjTOZqAo",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.7528319358825684
+ },
+ {
+  "names": [
+   "Alnatura Tomatenstücke",
+   "Migros Erbsen",
+   "JuraSel Tafelsalz Jod",
+   "Condy Silberzwiebeln",
+   "Condy Zucchetti Curry",
+   "Condy Cornichons",
+   "Clouds Hazelnuts 150g",
+   "MClass Buttergipfel",
+   "Migros Spaghetti",
+   "MClass Bratbutter",
+   "Migros Hörnli Extra",
+   "Appenzeller Mild",
+   "Champignons braun",
+   "Bio Fairtrade Ingwer",
+   "Bio Fairtrade Bananen",
+   "Kartoffeln Raclette",
+   "Knollensellerie",
+   "Wirz",
+   "MBud Orangensaft",
+   "Bio Zucchetti"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5028,
+      "milchprodukte_eier": 0.0137,
+      "brot_backwaren": 0.02,
+      "fleisch_fisch": 0.0348,
+      "teigwaren": 0.0185,
+      "getranke": 0.0117,
+      "susswaren_snacks": 0.0212,
+      "tiefkuhl_konserven": 0.2899,
+      "grundzutaten": 0.0422,
+      "haushalt_reinigung": 0.0072,
+      "haushaltswaren": 0.0081,
+      "korperpflege_gesundheit": 0.0073,
+      "sonstiges": 0.0226
+     },
+     "confidence": 0.2872
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.7294,
+      "milchprodukte_eier": 0.0044,
+      "brot_backwaren": 0.0046,
+      "fleisch_fisch": 0.0082,
+      "teigwaren": 0.0177,
+      "getranke": 0.0057,
+      "susswaren_snacks": 0.0048,
+      "tiefkuhl_konserven": 0.1482,
+      "grundzutaten": 0.0549,
+      "haushalt_reinigung": 0.003,
+      "haushaltswaren": 0.0032,
+      "korperpflege_gesundheit": 0.0025,
+      "sonstiges": 0.0132
+     },
+     "confidence": 0.5208
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0097,
+      "milchprodukte_eier": 0.0049,
+      "brot_backwaren": 0.0069,
+      "fleisch_fisch": 0.0047,
+      "teigwaren": 0.0034,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0036,
+      "tiefkuhl_konserven": 0.0071,
+      "grundzutaten": 0.8831,
+      "haushalt_reinigung": 0.0319,
+      "haushaltswaren": 0.0114,
+      "korperpflege_gesundheit": 0.0097,
+      "sonstiges": 0.0203
+     },
+     "confidence": 0.7636
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.4562,
+      "milchprodukte_eier": 0.0044,
+      "brot_backwaren": 0.0213,
+      "fleisch_fisch": 0.0283,
+      "teigwaren": 0.0102,
+      "getranke": 0.007,
+      "susswaren_snacks": 0.012,
+      "tiefkuhl_konserven": 0.1359,
+      "grundzutaten": 0.204,
+      "haushalt_reinigung": 0.0466,
+      "haushaltswaren": 0.018,
+      "korperpflege_gesundheit": 0.0142,
+      "sonstiges": 0.0418
+     },
+     "confidence": 0.2138
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.058,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0149,
+      "fleisch_fisch": 0.022,
+      "teigwaren": 0.0191,
+      "getranke": 0.0082,
+      "susswaren_snacks": 0.0118,
+      "tiefkuhl_konserven": 0.1594,
+      "grundzutaten": 0.6279,
+      "haushalt_reinigung": 0.0138,
+      "haushaltswaren": 0.0107,
+      "korperpflege_gesundheit": 0.006,
+      "sonstiges": 0.0437
+     },
+     "confidence": 0.3788
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.1442,
+      "milchprodukte_eier": 0.0035,
+      "brot_backwaren": 0.0085,
+      "fleisch_fisch": 0.0048,
+      "teigwaren": 0.0051,
+      "getranke": 0.004,
+      "susswaren_snacks": 0.0079,
+      "tiefkuhl_konserven": 0.7293,
+      "grundzutaten": 0.0552,
+      "haushalt_reinigung": 0.0064,
+      "haushaltswaren": 0.005,
+      "korperpflege_gesundheit": 0.0031,
+      "sonstiges": 0.023
+     },
+     "confidence": 0.5196
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0517,
+      "milchprodukte_eier": 0.0107,
+      "brot_backwaren": 0.0277,
+      "fleisch_fisch": 0.0089,
+      "teigwaren": 0.0091,
+      "getranke": 0.0097,
+      "susswaren_snacks": 0.1515,
+      "tiefkuhl_konserven": 0.0212,
+      "grundzutaten": 0.6553,
+      "haushalt_reinigung": 0.0043,
+      "haushaltswaren": 0.0114,
+      "korperpflege_gesundheit": 0.0038,
+      "sonstiges": 0.0347
+     },
+     "confidence": 0.4128
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0215,
+      "milchprodukte_eier": 0.5903,
+      "brot_backwaren": 0.1277,
+      "fleisch_fisch": 0.0199,
+      "teigwaren": 0.0187,
+      "getranke": 0.0181,
+      "susswaren_snacks": 0.0642,
+      "tiefkuhl_konserven": 0.0244,
+      "grundzutaten": 0.058,
+      "haushalt_reinigung": 0.0064,
+      "haushaltswaren": 0.0113,
+      "korperpflege_gesundheit": 0.0068,
+      "sonstiges": 0.0328
+     },
+     "confidence": 0.3237
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.004,
+      "milchprodukte_eier": 0.0014,
+      "brot_backwaren": 0.0041,
+      "fleisch_fisch": 0.002,
+      "teigwaren": 0.9518,
+      "getranke": 0.0015,
+      "susswaren_snacks": 0.0018,
+      "tiefkuhl_konserven": 0.0089,
+      "grundzutaten": 0.0156,
+      "haushalt_reinigung": 0.0012,
+      "haushaltswaren": 0.0015,
+      "korperpflege_gesundheit": 0.0012,
+      "sonstiges": 0.0052
+     },
+     "confidence": 0.8985
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0037,
+      "milchprodukte_eier": 0.9208,
+      "brot_backwaren": 0.0069,
+      "fleisch_fisch": 0.0104,
+      "teigwaren": 0.0033,
+      "getranke": 0.0034,
+      "susswaren_snacks": 0.0051,
+      "tiefkuhl_konserven": 0.0075,
+      "grundzutaten": 0.0217,
+      "haushalt_reinigung": 0.0027,
+      "haushaltswaren": 0.0039,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0082
+     },
+     "confidence": 0.8361
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0263,
+      "milchprodukte_eier": 0.0134,
+      "brot_backwaren": 0.0522,
+      "fleisch_fisch": 0.0195,
+      "teigwaren": 0.6253,
+      "getranke": 0.0095,
+      "susswaren_snacks": 0.0772,
+      "tiefkuhl_konserven": 0.0574,
+      "grundzutaten": 0.0671,
+      "haushalt_reinigung": 0.0051,
+      "haushaltswaren": 0.0094,
+      "korperpflege_gesundheit": 0.0045,
+      "sonstiges": 0.0332
+     },
+     "confidence": 0.3608
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0171,
+      "milchprodukte_eier": 0.5103,
+      "brot_backwaren": 0.0196,
+      "fleisch_fisch": 0.2668,
+      "teigwaren": 0.0114,
+      "getranke": 0.0422,
+      "susswaren_snacks": 0.0199,
+      "tiefkuhl_konserven": 0.0241,
+      "grundzutaten": 0.0212,
+      "haushalt_reinigung": 0.0069,
+      "haushaltswaren": 0.0107,
+      "korperpflege_gesundheit": 0.0131,
+      "sonstiges": 0.0367
+     },
+     "confidence": 0.2821
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8771,
+      "milchprodukte_eier": 0.0028,
+      "brot_backwaren": 0.0067,
+      "fleisch_fisch": 0.0111,
+      "teigwaren": 0.0065,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0031,
+      "tiefkuhl_konserven": 0.0523,
+      "grundzutaten": 0.0195,
+      "haushalt_reinigung": 0.0028,
+      "haushaltswaren": 0.003,
+      "korperpflege_gesundheit": 0.0023,
+      "sonstiges": 0.0094
+     },
+     "confidence": 0.7538
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5948,
+      "milchprodukte_eier": 0.007,
+      "brot_backwaren": 0.0169,
+      "fleisch_fisch": 0.0092,
+      "teigwaren": 0.0059,
+      "getranke": 0.0538,
+      "susswaren_snacks": 0.0159,
+      "tiefkuhl_konserven": 0.0403,
+      "grundzutaten": 0.1908,
+      "haushalt_reinigung": 0.0052,
+      "haushaltswaren": 0.0071,
+      "korperpflege_gesundheit": 0.0091,
+      "sonstiges": 0.0439
+     },
+     "confidence": 0.3473
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9618,
+      "milchprodukte_eier": 0.0021,
+      "brot_backwaren": 0.0036,
+      "fleisch_fisch": 0.0019,
+      "teigwaren": 0.0022,
+      "getranke": 0.0057,
+      "susswaren_snacks": 0.004,
+      "tiefkuhl_konserven": 0.0032,
+      "grundzutaten": 0.006,
+      "haushalt_reinigung": 0.0013,
+      "haushaltswaren": 0.0015,
+      "korperpflege_gesundheit": 0.0015,
+      "sonstiges": 0.0053
+     },
+     "confidence": 0.919
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8908,
+      "milchprodukte_eier": 0.0081,
+      "brot_backwaren": 0.0101,
+      "fleisch_fisch": 0.008,
+      "teigwaren": 0.0057,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0042,
+      "tiefkuhl_konserven": 0.0398,
+      "grundzutaten": 0.014,
+      "haushalt_reinigung": 0.0025,
+      "haushaltswaren": 0.0036,
+      "korperpflege_gesundheit": 0.002,
+      "sonstiges": 0.0081
+     },
+     "confidence": 0.7787
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9268,
+      "milchprodukte_eier": 0.0025,
+      "brot_backwaren": 0.0039,
+      "fleisch_fisch": 0.0033,
+      "teigwaren": 0.0036,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0024,
+      "tiefkuhl_konserven": 0.0161,
+      "grundzutaten": 0.0241,
+      "haushalt_reinigung": 0.003,
+      "haushaltswaren": 0.0027,
+      "korperpflege_gesundheit": 0.0019,
+      "sonstiges": 0.0065
+     },
+     "confidence": 0.8482
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0724,
+      "milchprodukte_eier": 0.0446,
+      "brot_backwaren": 0.0814,
+      "fleisch_fisch": 0.244,
+      "teigwaren": 0.0419,
+      "getranke": 0.0919,
+      "susswaren_snacks": 0.0747,
+      "tiefkuhl_konserven": 0.0724,
+      "grundzutaten": 0.0783,
+      "haushalt_reinigung": 0.0353,
+      "haushaltswaren": 0.0347,
+      "korperpflege_gesundheit": 0.037,
+      "sonstiges": 0.0915
+     },
+     "confidence": 0.0388
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.017,
+      "milchprodukte_eier": 0.0044,
+      "brot_backwaren": 0.0033,
+      "fleisch_fisch": 0.0022,
+      "teigwaren": 0.0024,
+      "getranke": 0.9401,
+      "susswaren_snacks": 0.0044,
+      "tiefkuhl_konserven": 0.0053,
+      "grundzutaten": 0.0089,
+      "haushalt_reinigung": 0.002,
+      "haushaltswaren": 0.0022,
+      "korperpflege_gesundheit": 0.0021,
+      "sonstiges": 0.0059
+     },
+     "confidence": 0.8746
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.2773,
+      "milchprodukte_eier": 0.0108,
+      "brot_backwaren": 0.0211,
+      "fleisch_fisch": 0.0275,
+      "teigwaren": 0.0538,
+      "getranke": 0.0336,
+      "susswaren_snacks": 0.0239,
+      "tiefkuhl_konserven": 0.2615,
+      "grundzutaten": 0.2053,
+      "haushalt_reinigung": 0.0099,
+      "haushaltswaren": 0.0089,
+      "korperpflege_gesundheit": 0.0075,
+      "sonstiges": 0.059
+     },
+     "confidence": 0.1301
+    }
+   },
+   "usage": {
+    "input_tokens": 19956,
+    "output_tokens": 0,
+    "cost": 0.000379164,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000758328,
+     "upstream_inference_prompt_cost": 0.000758328,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555874-KW75NLaQ3sjvAniArptf",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.4166951179504395
+ },
+ {
+  "names": [
+   "Passionsfrucht",
+   "Kartoffelstock",
+   "Bio Urchiges Brot",
+   "Migros Léger Paprika",
+   "Bio Salatkräuter 58g",
+   "Farmer Crunchy Honig",
+   "Migros Toast Butter",
+   "Appenzeller Raclette",
+   "Migros Raclette Nature",
+   "H-Schinken Vivandi",
+   "Migros Cottage Cheese",
+   "Valflora Vorzugsbutter",
+   "Fleischvögel",
+   "MClass Butterzöpfli"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.7747,
+      "milchprodukte_eier": 0.013,
+      "brot_backwaren": 0.0189,
+      "fleisch_fisch": 0.0247,
+      "teigwaren": 0.0088,
+      "getranke": 0.0315,
+      "susswaren_snacks": 0.0255,
+      "tiefkuhl_konserven": 0.0291,
+      "grundzutaten": 0.0276,
+      "haushalt_reinigung": 0.0063,
+      "haushaltswaren": 0.0085,
+      "korperpflege_gesundheit": 0.0084,
+      "sonstiges": 0.0229
+     },
+     "confidence": 0.5725
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.4073,
+      "milchprodukte_eier": 0.018,
+      "brot_backwaren": 0.0249,
+      "fleisch_fisch": 0.0253,
+      "teigwaren": 0.0603,
+      "getranke": 0.0689,
+      "susswaren_snacks": 0.0238,
+      "tiefkuhl_konserven": 0.1917,
+      "grundzutaten": 0.1181,
+      "haushalt_reinigung": 0.0131,
+      "haushaltswaren": 0.0102,
+      "korperpflege_gesundheit": 0.0057,
+      "sonstiges": 0.0325
+     },
+     "confidence": 0.1642
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0077,
+      "milchprodukte_eier": 0.003,
+      "brot_backwaren": 0.9477,
+      "fleisch_fisch": 0.0031,
+      "teigwaren": 0.0038,
+      "getranke": 0.003,
+      "susswaren_snacks": 0.0041,
+      "tiefkuhl_konserven": 0.0035,
+      "grundzutaten": 0.0085,
+      "haushalt_reinigung": 0.0024,
+      "haushaltswaren": 0.0034,
+      "korperpflege_gesundheit": 0.0023,
+      "sonstiges": 0.0075
+     },
+     "confidence": 0.89
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5097,
+      "milchprodukte_eier": 0.0044,
+      "brot_backwaren": 0.0085,
+      "fleisch_fisch": 0.0126,
+      "teigwaren": 0.007,
+      "getranke": 0.0116,
+      "susswaren_snacks": 0.0113,
+      "tiefkuhl_konserven": 0.0474,
+      "grundzutaten": 0.3422,
+      "haushalt_reinigung": 0.013,
+      "haushaltswaren": 0.0084,
+      "korperpflege_gesundheit": 0.0048,
+      "sonstiges": 0.0192
+     },
+     "confidence": 0.3287
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9186,
+      "milchprodukte_eier": 0.0027,
+      "brot_backwaren": 0.0051,
+      "fleisch_fisch": 0.0032,
+      "teigwaren": 0.0026,
+      "getranke": 0.0048,
+      "susswaren_snacks": 0.003,
+      "tiefkuhl_konserven": 0.012,
+      "grundzutaten": 0.0288,
+      "haushalt_reinigung": 0.0032,
+      "haushaltswaren": 0.0035,
+      "korperpflege_gesundheit": 0.0027,
+      "sonstiges": 0.0098
+     },
+     "confidence": 0.832
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0445,
+      "milchprodukte_eier": 0.0369,
+      "brot_backwaren": 0.0752,
+      "fleisch_fisch": 0.0096,
+      "teigwaren": 0.0116,
+      "getranke": 0.0513,
+      "susswaren_snacks": 0.122,
+      "tiefkuhl_konserven": 0.0297,
+      "grundzutaten": 0.4863,
+      "haushalt_reinigung": 0.014,
+      "haushaltswaren": 0.0217,
+      "korperpflege_gesundheit": 0.0166,
+      "sonstiges": 0.0806
+     },
+     "confidence": 0.2108
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0089,
+      "milchprodukte_eier": 0.833,
+      "brot_backwaren": 0.0399,
+      "fleisch_fisch": 0.0096,
+      "teigwaren": 0.0048,
+      "getranke": 0.0068,
+      "susswaren_snacks": 0.0147,
+      "tiefkuhl_konserven": 0.006,
+      "grundzutaten": 0.0452,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0082,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0144
+     },
+     "confidence": 0.6731
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0163,
+      "milchprodukte_eier": 0.8562,
+      "brot_backwaren": 0.011,
+      "fleisch_fisch": 0.0362,
+      "teigwaren": 0.006,
+      "getranke": 0.0062,
+      "susswaren_snacks": 0.0121,
+      "tiefkuhl_konserven": 0.0163,
+      "grundzutaten": 0.011,
+      "haushalt_reinigung": 0.0032,
+      "haushaltswaren": 0.0064,
+      "korperpflege_gesundheit": 0.0036,
+      "sonstiges": 0.0156
+     },
+     "confidence": 0.7136
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0362,
+      "milchprodukte_eier": 0.7449,
+      "brot_backwaren": 0.0171,
+      "fleisch_fisch": 0.0527,
+      "teigwaren": 0.0096,
+      "getranke": 0.0127,
+      "susswaren_snacks": 0.0194,
+      "tiefkuhl_konserven": 0.0424,
+      "grundzutaten": 0.0156,
+      "haushalt_reinigung": 0.0049,
+      "haushaltswaren": 0.0116,
+      "korperpflege_gesundheit": 0.0056,
+      "sonstiges": 0.0273
+     },
+     "confidence": 0.5265
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0078,
+      "milchprodukte_eier": 0.0086,
+      "brot_backwaren": 0.0071,
+      "fleisch_fisch": 0.9273,
+      "teigwaren": 0.0041,
+      "getranke": 0.0034,
+      "susswaren_snacks": 0.006,
+      "tiefkuhl_konserven": 0.012,
+      "grundzutaten": 0.008,
+      "haushalt_reinigung": 0.0027,
+      "haushaltswaren": 0.0033,
+      "korperpflege_gesundheit": 0.0026,
+      "sonstiges": 0.0071
+     },
+     "confidence": 0.8488
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0079,
+      "milchprodukte_eier": 0.8882,
+      "brot_backwaren": 0.0088,
+      "fleisch_fisch": 0.0127,
+      "teigwaren": 0.0063,
+      "getranke": 0.0063,
+      "susswaren_snacks": 0.0091,
+      "tiefkuhl_konserven": 0.0196,
+      "grundzutaten": 0.0135,
+      "haushalt_reinigung": 0.0037,
+      "haushaltswaren": 0.0043,
+      "korperpflege_gesundheit": 0.0043,
+      "sonstiges": 0.0153
+     },
+     "confidence": 0.7727
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0059,
+      "milchprodukte_eier": 0.9264,
+      "brot_backwaren": 0.0105,
+      "fleisch_fisch": 0.0049,
+      "teigwaren": 0.0038,
+      "getranke": 0.0048,
+      "susswaren_snacks": 0.0054,
+      "tiefkuhl_konserven": 0.0051,
+      "grundzutaten": 0.0143,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0046,
+      "korperpflege_gesundheit": 0.0032,
+      "sonstiges": 0.0078
+     },
+     "confidence": 0.8471
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0459,
+      "milchprodukte_eier": 0.0174,
+      "brot_backwaren": 0.0147,
+      "fleisch_fisch": 0.6799,
+      "teigwaren": 0.0188,
+      "getranke": 0.0154,
+      "susswaren_snacks": 0.0136,
+      "tiefkuhl_konserven": 0.0627,
+      "grundzutaten": 0.0336,
+      "haushalt_reinigung": 0.0109,
+      "haushaltswaren": 0.0144,
+      "korperpflege_gesundheit": 0.0089,
+      "sonstiges": 0.0637
+     },
+     "confidence": 0.4315
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0093,
+      "milchprodukte_eier": 0.0278,
+      "brot_backwaren": 0.7695,
+      "fleisch_fisch": 0.008,
+      "teigwaren": 0.0163,
+      "getranke": 0.0077,
+      "susswaren_snacks": 0.0637,
+      "tiefkuhl_konserven": 0.0166,
+      "grundzutaten": 0.0296,
+      "haushalt_reinigung": 0.0053,
+      "haushaltswaren": 0.0096,
+      "korperpflege_gesundheit": 0.005,
+      "sonstiges": 0.0315
+     },
+     "confidence": 0.5664
+    }
+   },
+   "usage": {
+    "input_tokens": 13993,
+    "output_tokens": 0,
+    "cost": 0.000265867,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000531734,
+     "upstream_inference_prompt_cost": 0.000531734,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555876-2OZPjxNYiCQysodWHQOV",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.008009910583496
+ },
+ {
+  "names": [
+   "Apfel Kl. 2 Herisau per kg"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9113,
+      "milchprodukte_eier": 0.0083,
+      "brot_backwaren": 0.0081,
+      "fleisch_fisch": 0.0094,
+      "teigwaren": 0.0067,
+      "getranke": 0.0073,
+      "susswaren_snacks": 0.0083,
+      "tiefkuhl_konserven": 0.0076,
+      "grundzutaten": 0.0089,
+      "haushalt_reinigung": 0.0049,
+      "haushaltswaren": 0.0051,
+      "korperpflege_gesundheit": 0.0055,
+      "sonstiges": 0.0086
+     },
+     "confidence": 0.817
+    }
+   },
+   "usage": {
+    "input_tokens": 1072,
+    "output_tokens": 0,
+    "cost": 2.0368e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.0736e-05,
+     "upstream_inference_prompt_cost": 4.0736e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555877-wCgjoER8w20iC8njtlOo",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.5423407554626465
+ },
+ {
+  "names": [
+   "MClass Joghurt Mokka",
+   "Fleischkase",
+   "Rindshackfleisch",
+   "Rindshackfleisch",
+   "MBud Doppelkeks",
+   "Fleischkäse Appenz.",
+   "Barilla Fusilli",
+   "Tempo 56x10",
+   "MBud Pizza",
+   "Migros Tortillas",
+   "M-Bud Puffreis Milcher",
+   "MClass Bärentatzen",
+   "MBud Toast hell",
+   "Bon Chef Chili Carne",
+   "Rote Kidney Bohnen",
+   "I AM Shower Men Energy",
+   "Klaus Lebkuchen",
+   "Migros Sandwiches",
+   "Pane Passione classic",
+   "MClass Meersalz"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0138,
+      "milchprodukte_eier": 0.7178,
+      "brot_backwaren": 0.018,
+      "fleisch_fisch": 0.0147,
+      "teigwaren": 0.0084,
+      "getranke": 0.1118,
+      "susswaren_snacks": 0.02,
+      "tiefkuhl_konserven": 0.0296,
+      "grundzutaten": 0.0246,
+      "haushalt_reinigung": 0.006,
+      "haushaltswaren": 0.0074,
+      "korperpflege_gesundheit": 0.0089,
+      "sonstiges": 0.0191
+     },
+     "confidence": 0.4918
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0066,
+      "milchprodukte_eier": 0.6858,
+      "brot_backwaren": 0.0137,
+      "fleisch_fisch": 0.1383,
+      "teigwaren": 0.0131,
+      "getranke": 0.0064,
+      "susswaren_snacks": 0.0222,
+      "tiefkuhl_konserven": 0.0449,
+      "grundzutaten": 0.0281,
+      "haushalt_reinigung": 0.0047,
+      "haushaltswaren": 0.0062,
+      "korperpflege_gesundheit": 0.0058,
+      "sonstiges": 0.0244
+     },
+     "confidence": 0.4517
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0041,
+      "milchprodukte_eier": 0.0046,
+      "brot_backwaren": 0.002,
+      "fleisch_fisch": 0.9505,
+      "teigwaren": 0.0026,
+      "getranke": 0.0014,
+      "susswaren_snacks": 0.0015,
+      "tiefkuhl_konserven": 0.0144,
+      "grundzutaten": 0.0114,
+      "haushalt_reinigung": 0.0013,
+      "haushaltswaren": 0.0013,
+      "korperpflege_gesundheit": 0.0013,
+      "sonstiges": 0.0035
+     },
+     "confidence": 0.8959
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0033,
+      "milchprodukte_eier": 0.0031,
+      "brot_backwaren": 0.0018,
+      "fleisch_fisch": 0.9586,
+      "teigwaren": 0.0023,
+      "getranke": 0.0015,
+      "susswaren_snacks": 0.0017,
+      "tiefkuhl_konserven": 0.0084,
+      "grundzutaten": 0.0117,
+      "haushalt_reinigung": 0.0015,
+      "haushaltswaren": 0.0015,
+      "korperpflege_gesundheit": 0.0013,
+      "sonstiges": 0.0034
+     },
+     "confidence": 0.9125
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0034,
+      "milchprodukte_eier": 0.005,
+      "brot_backwaren": 0.1043,
+      "fleisch_fisch": 0.0039,
+      "teigwaren": 0.009,
+      "getranke": 0.0047,
+      "susswaren_snacks": 0.8172,
+      "tiefkuhl_konserven": 0.007,
+      "grundzutaten": 0.016,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0044,
+      "korperpflege_gesundheit": 0.003,
+      "sonstiges": 0.019
+     },
+     "confidence": 0.6528
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0093,
+      "milchprodukte_eier": 0.7217,
+      "brot_backwaren": 0.018,
+      "fleisch_fisch": 0.112,
+      "teigwaren": 0.0109,
+      "getranke": 0.008,
+      "susswaren_snacks": 0.0228,
+      "tiefkuhl_konserven": 0.0321,
+      "grundzutaten": 0.0138,
+      "haushalt_reinigung": 0.006,
+      "haushaltswaren": 0.007,
+      "korperpflege_gesundheit": 0.0077,
+      "sonstiges": 0.0306
+     },
+     "confidence": 0.4982
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0021,
+      "milchprodukte_eier": 0.0013,
+      "brot_backwaren": 0.0046,
+      "fleisch_fisch": 0.0018,
+      "teigwaren": 0.9524,
+      "getranke": 0.0014,
+      "susswaren_snacks": 0.0018,
+      "tiefkuhl_konserven": 0.0055,
+      "grundzutaten": 0.0184,
+      "haushalt_reinigung": 0.0013,
+      "haushaltswaren": 0.002,
+      "korperpflege_gesundheit": 0.0012,
+      "sonstiges": 0.0061
+     },
+     "confidence": 0.8998
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0039,
+      "milchprodukte_eier": 0.0037,
+      "brot_backwaren": 0.0063,
+      "fleisch_fisch": 0.0039,
+      "teigwaren": 0.0047,
+      "getranke": 0.0039,
+      "susswaren_snacks": 0.0052,
+      "tiefkuhl_konserven": 0.0046,
+      "grundzutaten": 0.0043,
+      "haushalt_reinigung": 0.8711,
+      "haushaltswaren": 0.0442,
+      "korperpflege_gesundheit": 0.0244,
+      "sonstiges": 0.0196
+     },
+     "confidence": 0.7422
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0052,
+      "milchprodukte_eier": 0.0034,
+      "brot_backwaren": 0.0629,
+      "fleisch_fisch": 0.0143,
+      "teigwaren": 0.0186,
+      "getranke": 0.0038,
+      "susswaren_snacks": 0.012,
+      "tiefkuhl_konserven": 0.8287,
+      "grundzutaten": 0.0124,
+      "haushalt_reinigung": 0.0029,
+      "haushaltswaren": 0.0053,
+      "korperpflege_gesundheit": 0.0026,
+      "sonstiges": 0.0279
+     },
+     "confidence": 0.6668
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0303,
+      "milchprodukte_eier": 0.0083,
+      "brot_backwaren": 0.7455,
+      "fleisch_fisch": 0.0193,
+      "teigwaren": 0.0225,
+      "getranke": 0.0059,
+      "susswaren_snacks": 0.0338,
+      "tiefkuhl_konserven": 0.0276,
+      "grundzutaten": 0.0499,
+      "haushalt_reinigung": 0.0064,
+      "haushaltswaren": 0.0181,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0285
+     },
+     "confidence": 0.5269
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0454,
+      "milchprodukte_eier": 0.065,
+      "brot_backwaren": 0.0322,
+      "fleisch_fisch": 0.0279,
+      "teigwaren": 0.0931,
+      "getranke": 0.0275,
+      "susswaren_snacks": 0.0263,
+      "tiefkuhl_konserven": 0.1794,
+      "grundzutaten": 0.4188,
+      "haushalt_reinigung": 0.0054,
+      "haushaltswaren": 0.0084,
+      "korperpflege_gesundheit": 0.0042,
+      "sonstiges": 0.0665
+     },
+     "confidence": 0.1662
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.183,
+      "milchprodukte_eier": 0.058,
+      "brot_backwaren": 0.1233,
+      "fleisch_fisch": 0.0673,
+      "teigwaren": 0.0375,
+      "getranke": 0.0668,
+      "susswaren_snacks": 0.1666,
+      "tiefkuhl_konserven": 0.0711,
+      "grundzutaten": 0.0722,
+      "haushalt_reinigung": 0.0296,
+      "haushaltswaren": 0.0231,
+      "korperpflege_gesundheit": 0.0363,
+      "sonstiges": 0.0652
+     },
+     "confidence": 0.0331
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0045,
+      "milchprodukte_eier": 0.0041,
+      "brot_backwaren": 0.9271,
+      "fleisch_fisch": 0.0062,
+      "teigwaren": 0.004,
+      "getranke": 0.0044,
+      "susswaren_snacks": 0.0098,
+      "tiefkuhl_konserven": 0.0045,
+      "grundzutaten": 0.0153,
+      "haushalt_reinigung": 0.0032,
+      "haushaltswaren": 0.0065,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0078
+     },
+     "confidence": 0.8485
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0419,
+      "milchprodukte_eier": 0.0089,
+      "brot_backwaren": 0.0279,
+      "fleisch_fisch": 0.2129,
+      "teigwaren": 0.0555,
+      "getranke": 0.008,
+      "susswaren_snacks": 0.0167,
+      "tiefkuhl_konserven": 0.4283,
+      "grundzutaten": 0.1213,
+      "haushalt_reinigung": 0.0067,
+      "haushaltswaren": 0.0104,
+      "korperpflege_gesundheit": 0.0049,
+      "sonstiges": 0.0564
+     },
+     "confidence": 0.1907
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.189,
+      "milchprodukte_eier": 0.0072,
+      "brot_backwaren": 0.0139,
+      "fleisch_fisch": 0.0277,
+      "teigwaren": 0.035,
+      "getranke": 0.0146,
+      "susswaren_snacks": 0.0072,
+      "tiefkuhl_konserven": 0.4826,
+      "grundzutaten": 0.1769,
+      "haushalt_reinigung": 0.005,
+      "haushaltswaren": 0.0048,
+      "korperpflege_gesundheit": 0.0028,
+      "sonstiges": 0.0334
+     },
+     "confidence": 0.2456
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.004,
+      "milchprodukte_eier": 0.011,
+      "brot_backwaren": 0.0046,
+      "fleisch_fisch": 0.0046,
+      "teigwaren": 0.0044,
+      "getranke": 0.0558,
+      "susswaren_snacks": 0.0088,
+      "tiefkuhl_konserven": 0.0069,
+      "grundzutaten": 0.0046,
+      "haushalt_reinigung": 0.0272,
+      "haushaltswaren": 0.0168,
+      "korperpflege_gesundheit": 0.811,
+      "sonstiges": 0.0402
+     },
+     "confidence": 0.6358
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0027,
+      "milchprodukte_eier": 0.0022,
+      "brot_backwaren": 0.0763,
+      "fleisch_fisch": 0.0031,
+      "teigwaren": 0.0053,
+      "getranke": 0.0027,
+      "susswaren_snacks": 0.8735,
+      "tiefkuhl_konserven": 0.0052,
+      "grundzutaten": 0.0096,
+      "haushalt_reinigung": 0.0021,
+      "haushaltswaren": 0.003,
+      "korperpflege_gesundheit": 0.0023,
+      "sonstiges": 0.0121
+     },
+     "confidence": 0.7499
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0232,
+      "milchprodukte_eier": 0.0211,
+      "brot_backwaren": 0.6464,
+      "fleisch_fisch": 0.1177,
+      "teigwaren": 0.0132,
+      "getranke": 0.011,
+      "susswaren_snacks": 0.0353,
+      "tiefkuhl_konserven": 0.0433,
+      "grundzutaten": 0.0275,
+      "haushalt_reinigung": 0.005,
+      "haushaltswaren": 0.0106,
+      "korperpflege_gesundheit": 0.0055,
+      "sonstiges": 0.0401
+     },
+     "confidence": 0.3919
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0332,
+      "milchprodukte_eier": 0.045,
+      "brot_backwaren": 0.1215,
+      "fleisch_fisch": 0.0583,
+      "teigwaren": 0.0714,
+      "getranke": 0.1713,
+      "susswaren_snacks": 0.1471,
+      "tiefkuhl_konserven": 0.1187,
+      "grundzutaten": 0.0737,
+      "haushalt_reinigung": 0.0159,
+      "haushaltswaren": 0.0307,
+      "korperpflege_gesundheit": 0.0284,
+      "sonstiges": 0.0848
+     },
+     "confidence": 0.0316
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0224,
+      "milchprodukte_eier": 0.0079,
+      "brot_backwaren": 0.0113,
+      "fleisch_fisch": 0.013,
+      "teigwaren": 0.0056,
+      "getranke": 0.0048,
+      "susswaren_snacks": 0.0058,
+      "tiefkuhl_konserven": 0.0086,
+      "grundzutaten": 0.8146,
+      "haushalt_reinigung": 0.0505,
+      "haushaltswaren": 0.0172,
+      "korperpflege_gesundheit": 0.0172,
+      "sonstiges": 0.0214
+     },
+     "confidence": 0.6405
+    }
+   },
+   "usage": {
+    "input_tokens": 19952,
+    "output_tokens": 0,
+    "cost": 0.000379088,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000758176,
+     "upstream_inference_prompt_cost": 0.000758176,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555877-0MveUmOMRe0489zuEVAu",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.534749984741211
+ },
+ {
+  "names": [
+   "Migros Ice Coffee",
+   "Migros Erdbeer-Milch",
+   "Kartoffeln festkochend",
+   "Bananen",
+   "Butterkuchenteig",
+   "Valflora Vollrahm UHT",
+   "Vorderschinken",
+   "MBud Tortell.Ric./Spin",
+   "Le Gruyère 130g"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0211,
+      "milchprodukte_eier": 0.0376,
+      "brot_backwaren": 0.0205,
+      "fleisch_fisch": 0.0101,
+      "teigwaren": 0.0087,
+      "getranke": 0.7925,
+      "susswaren_snacks": 0.0205,
+      "tiefkuhl_konserven": 0.0205,
+      "grundzutaten": 0.0183,
+      "haushalt_reinigung": 0.0091,
+      "haushaltswaren": 0.011,
+      "korperpflege_gesundheit": 0.0097,
+      "sonstiges": 0.0205
+     },
+     "confidence": 0.6018
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0099,
+      "milchprodukte_eier": 0.8877,
+      "brot_backwaren": 0.005,
+      "fleisch_fisch": 0.0046,
+      "teigwaren": 0.0046,
+      "getranke": 0.046,
+      "susswaren_snacks": 0.0103,
+      "tiefkuhl_konserven": 0.0068,
+      "grundzutaten": 0.0074,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0034,
+      "korperpflege_gesundheit": 0.0038,
+      "sonstiges": 0.0073
+     },
+     "confidence": 0.7732
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.894,
+      "milchprodukte_eier": 0.0076,
+      "brot_backwaren": 0.0089,
+      "fleisch_fisch": 0.0069,
+      "teigwaren": 0.0089,
+      "getranke": 0.0063,
+      "susswaren_snacks": 0.0054,
+      "tiefkuhl_konserven": 0.0235,
+      "grundzutaten": 0.0188,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.004,
+      "korperpflege_gesundheit": 0.0041,
+      "sonstiges": 0.0074
+     },
+     "confidence": 0.784
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9176,
+      "milchprodukte_eier": 0.0083,
+      "brot_backwaren": 0.0087,
+      "fleisch_fisch": 0.0047,
+      "teigwaren": 0.0054,
+      "getranke": 0.0103,
+      "susswaren_snacks": 0.0097,
+      "tiefkuhl_konserven": 0.0059,
+      "grundzutaten": 0.01,
+      "haushalt_reinigung": 0.0039,
+      "haushaltswaren": 0.0038,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0078
+     },
+     "confidence": 0.8294
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0104,
+      "milchprodukte_eier": 0.07,
+      "brot_backwaren": 0.2502,
+      "fleisch_fisch": 0.012,
+      "teigwaren": 0.0431,
+      "getranke": 0.0107,
+      "susswaren_snacks": 0.0668,
+      "tiefkuhl_konserven": 0.052,
+      "grundzutaten": 0.3528,
+      "haushalt_reinigung": 0.012,
+      "haushaltswaren": 0.0363,
+      "korperpflege_gesundheit": 0.006,
+      "sonstiges": 0.0775
+     },
+     "confidence": 0.143
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0069,
+      "milchprodukte_eier": 0.8115,
+      "brot_backwaren": 0.0101,
+      "fleisch_fisch": 0.0065,
+      "teigwaren": 0.0078,
+      "getranke": 0.0797,
+      "susswaren_snacks": 0.0093,
+      "tiefkuhl_konserven": 0.014,
+      "grundzutaten": 0.0174,
+      "haushalt_reinigung": 0.0049,
+      "haushaltswaren": 0.0067,
+      "korperpflege_gesundheit": 0.0052,
+      "sonstiges": 0.02
+     },
+     "confidence": 0.6384
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0103,
+      "milchprodukte_eier": 0.0152,
+      "brot_backwaren": 0.0117,
+      "fleisch_fisch": 0.8867,
+      "teigwaren": 0.0067,
+      "getranke": 0.0065,
+      "susswaren_snacks": 0.0092,
+      "tiefkuhl_konserven": 0.0159,
+      "grundzutaten": 0.013,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.0049,
+      "korperpflege_gesundheit": 0.0048,
+      "sonstiges": 0.0108
+     },
+     "confidence": 0.7698
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0165,
+      "milchprodukte_eier": 0.0163,
+      "brot_backwaren": 0.0373,
+      "fleisch_fisch": 0.0295,
+      "teigwaren": 0.6305,
+      "getranke": 0.007,
+      "susswaren_snacks": 0.0104,
+      "tiefkuhl_konserven": 0.1778,
+      "grundzutaten": 0.0329,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.0056,
+      "korperpflege_gesundheit": 0.0039,
+      "sonstiges": 0.0281
+     },
+     "confidence": 0.3868
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0052,
+      "milchprodukte_eier": 0.9219,
+      "brot_backwaren": 0.0078,
+      "fleisch_fisch": 0.0073,
+      "teigwaren": 0.006,
+      "getranke": 0.0066,
+      "susswaren_snacks": 0.008,
+      "tiefkuhl_konserven": 0.0072,
+      "grundzutaten": 0.0092,
+      "haushalt_reinigung": 0.0032,
+      "haushaltswaren": 0.0042,
+      "korperpflege_gesundheit": 0.0036,
+      "sonstiges": 0.0098
+     },
+     "confidence": 0.8381
+    }
+   },
+   "usage": {
+    "input_tokens": 9024,
+    "output_tokens": 0,
+    "cost": 0.000171456,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000342912,
+     "upstream_inference_prompt_cost": 0.000342912,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555879-oTuODFnrjQtLZwmBMLKr",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.9059507846832275
+ },
+ {
+  "names": [
+   "Philadelphia Nature",
+   "Poulet Schnitzel",
+   "Valflora Drink UHI",
+   "Migros Hörnli gross",
+   "Bon Chef Minestrone",
+   "Le Gruyere 130g",
+   "Bon Chef Currysauce",
+   "Binden Normal",
+   "Poulet Geschnetzeltes",
+   "Cipollata",
+   "Knorr Noodles Vegeta",
+   "Wilk Aftershave Lotion",
+   "Poulet Schnitzel",
+   "MBud Trockenfleisch",
+   "Klaus Lebkuchen",
+   "HH Supreme Tab Len 35",
+   "Bon Chef Bratensauce",
+   "Vorderschinken",
+   "St. Galler Brot ruch",
+   "Eisbergsalat"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.1211,
+      "milchprodukte_eier": 0.1394,
+      "brot_backwaren": 0.0586,
+      "fleisch_fisch": 0.0824,
+      "teigwaren": 0.05,
+      "getranke": 0.1304,
+      "susswaren_snacks": 0.0622,
+      "tiefkuhl_konserven": 0.0897,
+      "grundzutaten": 0.0856,
+      "haushalt_reinigung": 0.0361,
+      "haushaltswaren": 0.0287,
+      "korperpflege_gesundheit": 0.0494,
+      "sonstiges": 0.0664
+     },
+     "confidence": 0.0164
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0151,
+      "milchprodukte_eier": 0.0144,
+      "brot_backwaren": 0.0117,
+      "fleisch_fisch": 0.7367,
+      "teigwaren": 0.0149,
+      "getranke": 0.0065,
+      "susswaren_snacks": 0.0102,
+      "tiefkuhl_konserven": 0.111,
+      "grundzutaten": 0.0319,
+      "haushalt_reinigung": 0.0049,
+      "haushaltswaren": 0.0078,
+      "korperpflege_gesundheit": 0.0059,
+      "sonstiges": 0.029
+     },
+     "confidence": 0.5212
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0357,
+      "milchprodukte_eier": 0.2048,
+      "brot_backwaren": 0.007,
+      "fleisch_fisch": 0.0081,
+      "teigwaren": 0.0061,
+      "getranke": 0.532,
+      "susswaren_snacks": 0.0165,
+      "tiefkuhl_konserven": 0.0288,
+      "grundzutaten": 0.0285,
+      "haushalt_reinigung": 0.02,
+      "haushaltswaren": 0.0144,
+      "korperpflege_gesundheit": 0.041,
+      "sonstiges": 0.0571
+     },
+     "confidence": 0.2784
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0157,
+      "milchprodukte_eier": 0.0115,
+      "brot_backwaren": 0.029,
+      "fleisch_fisch": 0.0086,
+      "teigwaren": 0.8089,
+      "getranke": 0.0094,
+      "susswaren_snacks": 0.0361,
+      "tiefkuhl_konserven": 0.0257,
+      "grundzutaten": 0.0247,
+      "haushalt_reinigung": 0.0043,
+      "haushaltswaren": 0.0065,
+      "korperpflege_gesundheit": 0.0027,
+      "sonstiges": 0.0169
+     },
+     "confidence": 0.6303
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0271,
+      "milchprodukte_eier": 0.0059,
+      "brot_backwaren": 0.0121,
+      "fleisch_fisch": 0.0101,
+      "teigwaren": 0.0469,
+      "getranke": 0.0136,
+      "susswaren_snacks": 0.0062,
+      "tiefkuhl_konserven": 0.7478,
+      "grundzutaten": 0.0657,
+      "haushalt_reinigung": 0.0083,
+      "haushaltswaren": 0.0098,
+      "korperpflege_gesundheit": 0.0052,
+      "sonstiges": 0.0413
+     },
+     "confidence": 0.5329
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0045,
+      "milchprodukte_eier": 0.937,
+      "brot_backwaren": 0.0041,
+      "fleisch_fisch": 0.0071,
+      "teigwaren": 0.0046,
+      "getranke": 0.0047,
+      "susswaren_snacks": 0.005,
+      "tiefkuhl_konserven": 0.0067,
+      "grundzutaten": 0.0071,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0036,
+      "korperpflege_gesundheit": 0.0034,
+      "sonstiges": 0.0089
+     },
+     "confidence": 0.8682
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0167,
+      "milchprodukte_eier": 0.0053,
+      "brot_backwaren": 0.0092,
+      "fleisch_fisch": 0.0092,
+      "teigwaren": 0.0146,
+      "getranke": 0.0094,
+      "susswaren_snacks": 0.0079,
+      "tiefkuhl_konserven": 0.0888,
+      "grundzutaten": 0.7811,
+      "haushalt_reinigung": 0.0117,
+      "haushaltswaren": 0.0119,
+      "korperpflege_gesundheit": 0.0054,
+      "sonstiges": 0.0288
+     },
+     "confidence": 0.5883
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0146,
+      "milchprodukte_eier": 0.0305,
+      "brot_backwaren": 0.0232,
+      "fleisch_fisch": 0.0097,
+      "teigwaren": 0.0239,
+      "getranke": 0.023,
+      "susswaren_snacks": 0.0235,
+      "tiefkuhl_konserven": 0.033,
+      "grundzutaten": 0.0312,
+      "haushalt_reinigung": 0.3234,
+      "haushaltswaren": 0.155,
+      "korperpflege_gesundheit": 0.1199,
+      "sonstiges": 0.1891
+     },
+     "confidence": 0.1162
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0365,
+      "milchprodukte_eier": 0.0131,
+      "brot_backwaren": 0.0151,
+      "fleisch_fisch": 0.5461,
+      "teigwaren": 0.0397,
+      "getranke": 0.0089,
+      "susswaren_snacks": 0.0087,
+      "tiefkuhl_konserven": 0.1627,
+      "grundzutaten": 0.0784,
+      "haushalt_reinigung": 0.0082,
+      "haushaltswaren": 0.0132,
+      "korperpflege_gesundheit": 0.0083,
+      "sonstiges": 0.0611
+     },
+     "confidence": 0.2833
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.2774,
+      "milchprodukte_eier": 0.0339,
+      "brot_backwaren": 0.0394,
+      "fleisch_fisch": 0.0646,
+      "teigwaren": 0.0568,
+      "getranke": 0.1229,
+      "susswaren_snacks": 0.028,
+      "tiefkuhl_konserven": 0.1214,
+      "grundzutaten": 0.0796,
+      "haushalt_reinigung": 0.0326,
+      "haushaltswaren": 0.031,
+      "korperpflege_gesundheit": 0.0217,
+      "sonstiges": 0.0907
+     },
+     "confidence": 0.0626
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0265,
+      "milchprodukte_eier": 0.007,
+      "brot_backwaren": 0.0192,
+      "fleisch_fisch": 0.0098,
+      "teigwaren": 0.5475,
+      "getranke": 0.0186,
+      "susswaren_snacks": 0.0107,
+      "tiefkuhl_konserven": 0.115,
+      "grundzutaten": 0.1583,
+      "haushalt_reinigung": 0.0109,
+      "haushaltswaren": 0.0149,
+      "korperpflege_gesundheit": 0.0065,
+      "sonstiges": 0.0551
+     },
+     "confidence": 0.2884
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0059,
+      "milchprodukte_eier": 0.0084,
+      "brot_backwaren": 0.0054,
+      "fleisch_fisch": 0.0051,
+      "teigwaren": 0.0062,
+      "getranke": 0.0083,
+      "susswaren_snacks": 0.0057,
+      "tiefkuhl_konserven": 0.0065,
+      "grundzutaten": 0.006,
+      "haushalt_reinigung": 0.0168,
+      "haushaltswaren": 0.021,
+      "korperpflege_gesundheit": 0.8568,
+      "sonstiges": 0.0479
+     },
+     "confidence": 0.7156
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0087,
+      "milchprodukte_eier": 0.0056,
+      "brot_backwaren": 0.0068,
+      "fleisch_fisch": 0.8645,
+      "teigwaren": 0.0082,
+      "getranke": 0.0046,
+      "susswaren_snacks": 0.005,
+      "tiefkuhl_konserven": 0.0423,
+      "grundzutaten": 0.0218,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.006,
+      "korperpflege_gesundheit": 0.0042,
+      "sonstiges": 0.0181
+     },
+     "confidence": 0.7295
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0401,
+      "milchprodukte_eier": 0.014,
+      "brot_backwaren": 0.0161,
+      "fleisch_fisch": 0.7005,
+      "teigwaren": 0.0146,
+      "getranke": 0.0147,
+      "susswaren_snacks": 0.0252,
+      "tiefkuhl_konserven": 0.0739,
+      "grundzutaten": 0.0344,
+      "haushalt_reinigung": 0.0089,
+      "haushaltswaren": 0.0117,
+      "korperpflege_gesundheit": 0.0083,
+      "sonstiges": 0.0376
+     },
+     "confidence": 0.4607
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0057,
+      "milchprodukte_eier": 0.0048,
+      "brot_backwaren": 0.107,
+      "fleisch_fisch": 0.0044,
+      "teigwaren": 0.0099,
+      "getranke": 0.0069,
+      "susswaren_snacks": 0.7812,
+      "tiefkuhl_konserven": 0.0106,
+      "grundzutaten": 0.019,
+      "haushalt_reinigung": 0.0046,
+      "haushaltswaren": 0.0067,
+      "korperpflege_gesundheit": 0.0056,
+      "sonstiges": 0.0336
+     },
+     "confidence": 0.5924
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0203,
+      "milchprodukte_eier": 0.0332,
+      "brot_backwaren": 0.0211,
+      "fleisch_fisch": 0.0209,
+      "teigwaren": 0.0235,
+      "getranke": 0.1288,
+      "susswaren_snacks": 0.0487,
+      "tiefkuhl_konserven": 0.0396,
+      "grundzutaten": 0.0255,
+      "haushalt_reinigung": 0.225,
+      "haushaltswaren": 0.0925,
+      "korperpflege_gesundheit": 0.1679,
+      "sonstiges": 0.153
+     },
+     "confidence": 0.0628
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0151,
+      "milchprodukte_eier": 0.0075,
+      "brot_backwaren": 0.0124,
+      "fleisch_fisch": 0.0242,
+      "teigwaren": 0.0121,
+      "getranke": 0.0102,
+      "susswaren_snacks": 0.0085,
+      "tiefkuhl_konserven": 0.0805,
+      "grundzutaten": 0.7628,
+      "haushalt_reinigung": 0.0113,
+      "haushaltswaren": 0.0144,
+      "korperpflege_gesundheit": 0.0069,
+      "sonstiges": 0.0341
+     },
+     "confidence": 0.5572
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0122,
+      "milchprodukte_eier": 0.0128,
+      "brot_backwaren": 0.0071,
+      "fleisch_fisch": 0.8942,
+      "teigwaren": 0.0056,
+      "getranke": 0.0056,
+      "susswaren_snacks": 0.0062,
+      "tiefkuhl_konserven": 0.0175,
+      "grundzutaten": 0.0112,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0053,
+      "korperpflege_gesundheit": 0.0058,
+      "sonstiges": 0.0121
+     },
+     "confidence": 0.784
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0182,
+      "milchprodukte_eier": 0.0093,
+      "brot_backwaren": 0.8319,
+      "fleisch_fisch": 0.0124,
+      "teigwaren": 0.0127,
+      "getranke": 0.0203,
+      "susswaren_snacks": 0.0158,
+      "tiefkuhl_konserven": 0.0121,
+      "grundzutaten": 0.0245,
+      "haushalt_reinigung": 0.0073,
+      "haushaltswaren": 0.0087,
+      "korperpflege_gesundheit": 0.0061,
+      "sonstiges": 0.0207
+     },
+     "confidence": 0.6694
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8442,
+      "milchprodukte_eier": 0.0073,
+      "brot_backwaren": 0.0148,
+      "fleisch_fisch": 0.0091,
+      "teigwaren": 0.007,
+      "getranke": 0.0121,
+      "susswaren_snacks": 0.0064,
+      "tiefkuhl_konserven": 0.0397,
+      "grundzutaten": 0.0219,
+      "haushalt_reinigung": 0.0071,
+      "haushaltswaren": 0.0074,
+      "korperpflege_gesundheit": 0.0055,
+      "sonstiges": 0.0175
+     },
+     "confidence": 0.6921
+    }
+   },
+   "usage": {
+    "input_tokens": 19955,
+    "output_tokens": 0,
+    "cost": 0.00075829,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00075829,
+     "upstream_inference_prompt_cost": 0.00075829,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555880-GaWNrRfjEJOUW4IIblVw",
+   "provider": "Cloudflare"
+  },
+  "seconds": 1.0669488906860352
+ },
+ {
+  "names": [
+   "Syoss Max H. Vax",
+   "Nüsslisalat"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0113,
+      "milchprodukte_eier": 0.0189,
+      "brot_backwaren": 0.0138,
+      "fleisch_fisch": 0.0147,
+      "teigwaren": 0.015,
+      "getranke": 0.0337,
+      "susswaren_snacks": 0.0255,
+      "tiefkuhl_konserven": 0.0247,
+      "grundzutaten": 0.0354,
+      "haushalt_reinigung": 0.2253,
+      "haushaltswaren": 0.0548,
+      "korperpflege_gesundheit": 0.4677,
+      "sonstiges": 0.0592
+     },
+     "confidence": 0.2208
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.8562,
+      "milchprodukte_eier": 0.0059,
+      "brot_backwaren": 0.0117,
+      "fleisch_fisch": 0.0083,
+      "teigwaren": 0.0091,
+      "getranke": 0.0075,
+      "susswaren_snacks": 0.0134,
+      "tiefkuhl_konserven": 0.0218,
+      "grundzutaten": 0.0243,
+      "haushalt_reinigung": 0.0091,
+      "haushaltswaren": 0.0078,
+      "korperpflege_gesundheit": 0.0117,
+      "sonstiges": 0.0132
+     },
+     "confidence": 0.713
+    }
+   },
+   "usage": {
+    "input_tokens": 2062,
+    "output_tokens": 0,
+    "cost": 3.9178e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 7.8356e-05,
+     "upstream_inference_prompt_cost": 7.8356e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555881-JG7hobM5gYo5kaMsPzLp",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.8087549209594727
+ },
+ {
+  "names": [
+   "Tischsets 12 Stück",
+   "MClass Joghurt Mokka",
+   "Binden Normal",
+   "MClass Japonais 115g",
+   "M-Bud Puffreis Milcher",
+   "Potz Javel Nature",
+   "Paprika Wave Chips",
+   "Servietten 33x33cm",
+   "Blevita Tom.&Basilikun",
+   "Raccard Nature Scheib",
+   "Condy CH Cornichans",
+   "Eisbergsalat",
+   "Migros Buns",
+   "HH Regeneriersalz",
+   "Eier Freiland",
+   "Migros Ice Coffee",
+   "Poulet Geschnetzeltes",
+   "Migros Erdbeer-Milch",
+   "Cipollata",
+   "Rind Hamburger"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0111,
+      "milchprodukte_eier": 0.0251,
+      "brot_backwaren": 0.0251,
+      "fleisch_fisch": 0.0145,
+      "teigwaren": 0.0332,
+      "getranke": 0.0208,
+      "susswaren_snacks": 0.0359,
+      "tiefkuhl_konserven": 0.0354,
+      "grundzutaten": 0.0365,
+      "haushalt_reinigung": 0.0961,
+      "haushaltswaren": 0.5259,
+      "korperpflege_gesundheit": 0.028,
+      "sonstiges": 0.1124
+     },
+     "confidence": 0.2484
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0071,
+      "milchprodukte_eier": 0.8134,
+      "brot_backwaren": 0.0083,
+      "fleisch_fisch": 0.0052,
+      "teigwaren": 0.0061,
+      "getranke": 0.0694,
+      "susswaren_snacks": 0.0168,
+      "tiefkuhl_konserven": 0.0148,
+      "grundzutaten": 0.0148,
+      "haushalt_reinigung": 0.0046,
+      "haushaltswaren": 0.0094,
+      "korperpflege_gesundheit": 0.0094,
+      "sonstiges": 0.0208
+     },
+     "confidence": 0.6403
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "sonstiges",
+     "probabilities": {
+      "fruchte_gemuse": 0.0106,
+      "milchprodukte_eier": 0.0544,
+      "brot_backwaren": 0.0282,
+      "fleisch_fisch": 0.0133,
+      "teigwaren": 0.0657,
+      "getranke": 0.0305,
+      "susswaren_snacks": 0.0282,
+      "tiefkuhl_konserven": 0.0392,
+      "grundzutaten": 0.0466,
+      "haushalt_reinigung": 0.1885,
+      "haushaltswaren": 0.1539,
+      "korperpflege_gesundheit": 0.1515,
+      "sonstiges": 0.1893
+     },
+     "confidence": 0.0595
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0434,
+      "milchprodukte_eier": 0.0313,
+      "brot_backwaren": 0.0303,
+      "fleisch_fisch": 0.1291,
+      "teigwaren": 0.3511,
+      "getranke": 0.0205,
+      "susswaren_snacks": 0.0584,
+      "tiefkuhl_konserven": 0.1678,
+      "grundzutaten": 0.0774,
+      "haushalt_reinigung": 0.01,
+      "haushaltswaren": 0.0162,
+      "korperpflege_gesundheit": 0.0128,
+      "sonstiges": 0.0516
+     },
+     "confidence": 0.1169
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0276,
+      "milchprodukte_eier": 0.0515,
+      "brot_backwaren": 0.0276,
+      "fleisch_fisch": 0.015,
+      "teigwaren": 0.1742,
+      "getranke": 0.0155,
+      "susswaren_snacks": 0.0259,
+      "tiefkuhl_konserven": 0.109,
+      "grundzutaten": 0.4791,
+      "haushalt_reinigung": 0.0098,
+      "haushaltswaren": 0.0155,
+      "korperpflege_gesundheit": 0.0048,
+      "sonstiges": 0.0447
+     },
+     "confidence": 0.2193
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0311,
+      "milchprodukte_eier": 0.0341,
+      "brot_backwaren": 0.0089,
+      "fleisch_fisch": 0.022,
+      "teigwaren": 0.0204,
+      "getranke": 0.0546,
+      "susswaren_snacks": 0.0164,
+      "tiefkuhl_konserven": 0.0467,
+      "grundzutaten": 0.0425,
+      "haushalt_reinigung": 0.4844,
+      "haushaltswaren": 0.0546,
+      "korperpflege_gesundheit": 0.1137,
+      "sonstiges": 0.0706
+     },
+     "confidence": 0.2047
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0141,
+      "milchprodukte_eier": 0.0032,
+      "brot_backwaren": 0.0259,
+      "fleisch_fisch": 0.0051,
+      "teigwaren": 0.0138,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.8663,
+      "tiefkuhl_konserven": 0.0154,
+      "grundzutaten": 0.01,
+      "haushalt_reinigung": 0.004,
+      "haushaltswaren": 0.0073,
+      "korperpflege_gesundheit": 0.0034,
+      "sonstiges": 0.0275
+     },
+     "confidence": 0.7322
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0036,
+      "milchprodukte_eier": 0.0034,
+      "brot_backwaren": 0.0062,
+      "fleisch_fisch": 0.0035,
+      "teigwaren": 0.0043,
+      "getranke": 0.0044,
+      "susswaren_snacks": 0.0047,
+      "tiefkuhl_konserven": 0.0043,
+      "grundzutaten": 0.0038,
+      "haushalt_reinigung": 0.2082,
+      "haushaltswaren": 0.7209,
+      "korperpflege_gesundheit": 0.0109,
+      "sonstiges": 0.0219
+     },
+     "confidence": 0.5275
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.1719,
+      "milchprodukte_eier": 0.0271,
+      "brot_backwaren": 0.0284,
+      "fleisch_fisch": 0.051,
+      "teigwaren": 0.0676,
+      "getranke": 0.0574,
+      "susswaren_snacks": 0.0122,
+      "tiefkuhl_konserven": 0.3113,
+      "grundzutaten": 0.1719,
+      "haushalt_reinigung": 0.0192,
+      "haushaltswaren": 0.0192,
+      "korperpflege_gesundheit": 0.0098,
+      "sonstiges": 0.053
+     },
+     "confidence": 0.1028
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0668,
+      "milchprodukte_eier": 0.1137,
+      "brot_backwaren": 0.0734,
+      "fleisch_fisch": 0.4584,
+      "teigwaren": 0.016,
+      "getranke": 0.0355,
+      "susswaren_snacks": 0.029,
+      "tiefkuhl_konserven": 0.0567,
+      "grundzutaten": 0.0264,
+      "haushalt_reinigung": 0.0153,
+      "haushaltswaren": 0.0276,
+      "korperpflege_gesundheit": 0.0256,
+      "sonstiges": 0.0558
+     },
+     "confidence": 0.1809
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.1709,
+      "milchprodukte_eier": 0.0083,
+      "brot_backwaren": 0.0233,
+      "fleisch_fisch": 0.0237,
+      "teigwaren": 0.0146,
+      "getranke": 0.0081,
+      "susswaren_snacks": 0.0182,
+      "tiefkuhl_konserven": 0.5264,
+      "grundzutaten": 0.1221,
+      "haushalt_reinigung": 0.0173,
+      "haushaltswaren": 0.0129,
+      "korperpflege_gesundheit": 0.0057,
+      "sonstiges": 0.0486
+     },
+     "confidence": 0.2697
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9101,
+      "milchprodukte_eier": 0.0048,
+      "brot_backwaren": 0.0072,
+      "fleisch_fisch": 0.0056,
+      "teigwaren": 0.0046,
+      "getranke": 0.0052,
+      "susswaren_snacks": 0.0036,
+      "tiefkuhl_konserven": 0.0239,
+      "grundzutaten": 0.0122,
+      "haushalt_reinigung": 0.0042,
+      "haushaltswaren": 0.0058,
+      "korperpflege_gesundheit": 0.0029,
+      "sonstiges": 0.01
+     },
+     "confidence": 0.8151
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0224,
+      "milchprodukte_eier": 0.0198,
+      "brot_backwaren": 0.6944,
+      "fleisch_fisch": 0.0297,
+      "teigwaren": 0.0288,
+      "getranke": 0.0186,
+      "susswaren_snacks": 0.0412,
+      "tiefkuhl_konserven": 0.0183,
+      "grundzutaten": 0.0387,
+      "haushalt_reinigung": 0.0109,
+      "haushaltswaren": 0.0217,
+      "korperpflege_gesundheit": 0.0081,
+      "sonstiges": 0.0474
+     },
+     "confidence": 0.4492
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.002,
+      "milchprodukte_eier": 0.0023,
+      "brot_backwaren": 0.002,
+      "fleisch_fisch": 0.002,
+      "teigwaren": 0.0022,
+      "getranke": 0.002,
+      "susswaren_snacks": 0.0017,
+      "tiefkuhl_konserven": 0.0036,
+      "grundzutaten": 0.0071,
+      "haushalt_reinigung": 0.9552,
+      "haushaltswaren": 0.0085,
+      "korperpflege_gesundheit": 0.0059,
+      "sonstiges": 0.0056
+     },
+     "confidence": 0.9054
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.009,
+      "milchprodukte_eier": 0.9128,
+      "brot_backwaren": 0.006,
+      "fleisch_fisch": 0.0179,
+      "teigwaren": 0.0063,
+      "getranke": 0.004,
+      "susswaren_snacks": 0.0037,
+      "tiefkuhl_konserven": 0.005,
+      "grundzutaten": 0.0115,
+      "haushalt_reinigung": 0.0031,
+      "haushaltswaren": 0.0044,
+      "korperpflege_gesundheit": 0.0039,
+      "sonstiges": 0.0125
+     },
+     "confidence": 0.8203
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0094,
+      "milchprodukte_eier": 0.0265,
+      "brot_backwaren": 0.0139,
+      "fleisch_fisch": 0.006,
+      "teigwaren": 0.0075,
+      "getranke": 0.8264,
+      "susswaren_snacks": 0.0185,
+      "tiefkuhl_konserven": 0.0324,
+      "grundzutaten": 0.0114,
+      "haushalt_reinigung": 0.006,
+      "haushaltswaren": 0.0102,
+      "korperpflege_gesundheit": 0.0066,
+      "sonstiges": 0.0252
+     },
+     "confidence": 0.6602
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.032,
+      "milchprodukte_eier": 0.0101,
+      "brot_backwaren": 0.0265,
+      "fleisch_fisch": 0.4723,
+      "teigwaren": 0.0451,
+      "getranke": 0.0065,
+      "susswaren_snacks": 0.0081,
+      "tiefkuhl_konserven": 0.246,
+      "grundzutaten": 0.0688,
+      "haushalt_reinigung": 0.0067,
+      "haushaltswaren": 0.0129,
+      "korperpflege_gesundheit": 0.0051,
+      "sonstiges": 0.0598
+     },
+     "confidence": 0.2374
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0083,
+      "milchprodukte_eier": 0.8766,
+      "brot_backwaren": 0.0057,
+      "fleisch_fisch": 0.0044,
+      "teigwaren": 0.0044,
+      "getranke": 0.0491,
+      "susswaren_snacks": 0.0088,
+      "tiefkuhl_konserven": 0.0117,
+      "grundzutaten": 0.0079,
+      "haushalt_reinigung": 0.003,
+      "haushaltswaren": 0.0037,
+      "korperpflege_gesundheit": 0.0033,
+      "sonstiges": 0.0132
+     },
+     "confidence": 0.7523
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.2334,
+      "milchprodukte_eier": 0.0257,
+      "brot_backwaren": 0.0519,
+      "fleisch_fisch": 0.1325,
+      "teigwaren": 0.0791,
+      "getranke": 0.0472,
+      "susswaren_snacks": 0.0325,
+      "tiefkuhl_konserven": 0.1378,
+      "grundzutaten": 0.0954,
+      "haushalt_reinigung": 0.0296,
+      "haushaltswaren": 0.033,
+      "korperpflege_gesundheit": 0.0158,
+      "sonstiges": 0.0862
+     },
+     "confidence": 0.0495
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0058,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0081,
+      "fleisch_fisch": 0.9123,
+      "teigwaren": 0.0056,
+      "getranke": 0.0029,
+      "susswaren_snacks": 0.0045,
+      "tiefkuhl_konserven": 0.0249,
+      "grundzutaten": 0.0137,
+      "haushalt_reinigung": 0.0027,
+      "haushaltswaren": 0.0042,
+      "korperpflege_gesundheit": 0.0026,
+      "sonstiges": 0.0083
+     },
+     "confidence": 0.8194
+    }
+   },
+   "usage": {
+    "input_tokens": 19965,
+    "output_tokens": 0,
+    "cost": 0.000379335,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00075867,
+     "upstream_inference_prompt_cost": 0.00075867,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555882-yFhDYCweztcAt1QNf61p",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.9006671905517578
+ },
+ {
+  "names": [
+   "Trauben Italia",
+   "Heinz MayoMix 415ml",
+   "Ketec Glyco. Gloss Sn",
+   "XL Kuchenteig",
+   "Cantadou Pfeffer"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.6671,
+      "milchprodukte_eier": 0.0232,
+      "brot_backwaren": 0.0259,
+      "fleisch_fisch": 0.0302,
+      "teigwaren": 0.0312,
+      "getranke": 0.0343,
+      "susswaren_snacks": 0.044,
+      "tiefkuhl_konserven": 0.0365,
+      "grundzutaten": 0.037,
+      "haushalt_reinigung": 0.0101,
+      "haushaltswaren": 0.0141,
+      "korperpflege_gesundheit": 0.0143,
+      "sonstiges": 0.0322
+     },
+     "confidence": 0.41
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0115,
+      "milchprodukte_eier": 0.0108,
+      "brot_backwaren": 0.0078,
+      "fleisch_fisch": 0.0062,
+      "teigwaren": 0.0057,
+      "getranke": 0.0083,
+      "susswaren_snacks": 0.0138,
+      "tiefkuhl_konserven": 0.0167,
+      "grundzutaten": 0.8872,
+      "haushalt_reinigung": 0.0088,
+      "haushaltswaren": 0.0075,
+      "korperpflege_gesundheit": 0.0046,
+      "sonstiges": 0.0111
+     },
+     "confidence": 0.7707
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0462,
+      "milchprodukte_eier": 0.0225,
+      "brot_backwaren": 0.0455,
+      "fleisch_fisch": 0.0229,
+      "teigwaren": 0.0408,
+      "getranke": 0.0979,
+      "susswaren_snacks": 0.2422,
+      "tiefkuhl_konserven": 0.0652,
+      "grundzutaten": 0.0603,
+      "haushalt_reinigung": 0.0837,
+      "haushaltswaren": 0.047,
+      "korperpflege_gesundheit": 0.1338,
+      "sonstiges": 0.0919
+     },
+     "confidence": 0.0452
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0132,
+      "milchprodukte_eier": 0.0124,
+      "brot_backwaren": 0.2978,
+      "fleisch_fisch": 0.0085,
+      "teigwaren": 0.0467,
+      "getranke": 0.0078,
+      "susswaren_snacks": 0.0419,
+      "tiefkuhl_konserven": 0.0538,
+      "grundzutaten": 0.4118,
+      "haushalt_reinigung": 0.0091,
+      "haushaltswaren": 0.0353,
+      "korperpflege_gesundheit": 0.0062,
+      "sonstiges": 0.0555
+     },
+     "confidence": 0.2092
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0279,
+      "milchprodukte_eier": 0.0046,
+      "brot_backwaren": 0.0072,
+      "fleisch_fisch": 0.0089,
+      "teigwaren": 0.0065,
+      "getranke": 0.0095,
+      "susswaren_snacks": 0.0081,
+      "tiefkuhl_konserven": 0.0098,
+      "grundzutaten": 0.8711,
+      "haushalt_reinigung": 0.0104,
+      "haushaltswaren": 0.0104,
+      "korperpflege_gesundheit": 0.0081,
+      "sonstiges": 0.0172
+     },
+     "confidence": 0.7407
+    }
+   },
+   "usage": {
+    "input_tokens": 5042,
+    "output_tokens": 0,
+    "cost": 9.5798e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000191596,
+     "upstream_inference_prompt_cost": 0.000191596,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555883-eaRkwm0EJlars0SwHIUw",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.5264689922332764
+ },
+ {
+  "names": [
+   "MBud Doppelkeks",
+   "M-Bud Puffreis Milcher",
+   "MClass Joghurt Mokka",
+   "Migros Erdbeer-Milch",
+   "Migros Ice Coffee",
+   "Binden Normal",
+   "Sélec Chips Roots",
+   "MBud Toast hell",
+   "M-Drink UHT Brik 12x11",
+   "Valflora Kaffeerahm",
+   "MClass Barentatzen",
+   "Paprika Wave Chips",
+   "MBud Pizza",
+   "Migros Spaghetti",
+   "Migros Sandwiches",
+   "Apfel Braeburn",
+   "NC Cremereiniger",
+   "Fleischkäse",
+   "Toastauflage",
+   "MBud Bratspeck"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0084,
+      "milchprodukte_eier": 0.0397,
+      "brot_backwaren": 0.3158,
+      "fleisch_fisch": 0.0151,
+      "teigwaren": 0.0219,
+      "getranke": 0.0219,
+      "susswaren_snacks": 0.4008,
+      "tiefkuhl_konserven": 0.0367,
+      "grundzutaten": 0.0367,
+      "haushalt_reinigung": 0.0179,
+      "haushaltswaren": 0.0203,
+      "korperpflege_gesundheit": 0.0206,
+      "sonstiges": 0.0443
+     },
+     "confidence": 0.2081
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0477,
+      "milchprodukte_eier": 0.0837,
+      "brot_backwaren": 0.0349,
+      "fleisch_fisch": 0.0318,
+      "teigwaren": 0.0948,
+      "getranke": 0.0205,
+      "susswaren_snacks": 0.0408,
+      "tiefkuhl_konserven": 0.2213,
+      "grundzutaten": 0.3619,
+      "haushalt_reinigung": 0.0057,
+      "haushaltswaren": 0.0085,
+      "korperpflege_gesundheit": 0.0038,
+      "sonstiges": 0.0448
+     },
+     "confidence": 0.1384
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0048,
+      "milchprodukte_eier": 0.8362,
+      "brot_backwaren": 0.0071,
+      "fleisch_fisch": 0.0035,
+      "teigwaren": 0.0046,
+      "getranke": 0.0725,
+      "susswaren_snacks": 0.0175,
+      "tiefkuhl_konserven": 0.0126,
+      "grundzutaten": 0.0118,
+      "haushalt_reinigung": 0.0026,
+      "haushaltswaren": 0.004,
+      "korperpflege_gesundheit": 0.007,
+      "sonstiges": 0.0159
+     },
+     "confidence": 0.681
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.005,
+      "milchprodukte_eier": 0.9413,
+      "brot_backwaren": 0.0022,
+      "fleisch_fisch": 0.0019,
+      "teigwaren": 0.0024,
+      "getranke": 0.0216,
+      "susswaren_snacks": 0.0063,
+      "tiefkuhl_konserven": 0.0045,
+      "grundzutaten": 0.0051,
+      "haushalt_reinigung": 0.0013,
+      "haushaltswaren": 0.0014,
+      "korperpflege_gesundheit": 0.0014,
+      "sonstiges": 0.0057
+     },
+     "confidence": 0.8772
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.0085,
+      "milchprodukte_eier": 0.0583,
+      "brot_backwaren": 0.0116,
+      "fleisch_fisch": 0.0053,
+      "teigwaren": 0.0082,
+      "getranke": 0.8017,
+      "susswaren_snacks": 0.0203,
+      "tiefkuhl_konserven": 0.0295,
+      "grundzutaten": 0.0109,
+      "haushalt_reinigung": 0.0055,
+      "haushaltswaren": 0.0086,
+      "korperpflege_gesundheit": 0.0064,
+      "sonstiges": 0.0253
+     },
+     "confidence": 0.6193
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0119,
+      "milchprodukte_eier": 0.043,
+      "brot_backwaren": 0.0404,
+      "fleisch_fisch": 0.0197,
+      "teigwaren": 0.043,
+      "getranke": 0.0277,
+      "susswaren_snacks": 0.0373,
+      "tiefkuhl_konserven": 0.0324,
+      "grundzutaten": 0.0391,
+      "haushalt_reinigung": 0.2378,
+      "haushaltswaren": 0.1283,
+      "korperpflege_gesundheit": 0.1548,
+      "sonstiges": 0.1845
+     },
+     "confidence": 0.0701
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0123,
+      "milchprodukte_eier": 0.003,
+      "brot_backwaren": 0.023,
+      "fleisch_fisch": 0.0041,
+      "teigwaren": 0.0085,
+      "getranke": 0.0037,
+      "susswaren_snacks": 0.8985,
+      "tiefkuhl_konserven": 0.0135,
+      "grundzutaten": 0.0054,
+      "haushalt_reinigung": 0.0031,
+      "haushaltswaren": 0.0052,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0174
+     },
+     "confidence": 0.7926
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0035,
+      "milchprodukte_eier": 0.0049,
+      "brot_backwaren": 0.9273,
+      "fleisch_fisch": 0.0062,
+      "teigwaren": 0.004,
+      "getranke": 0.005,
+      "susswaren_snacks": 0.0091,
+      "tiefkuhl_konserven": 0.0044,
+      "grundzutaten": 0.016,
+      "haushalt_reinigung": 0.0026,
+      "haushaltswaren": 0.0062,
+      "korperpflege_gesundheit": 0.0023,
+      "sonstiges": 0.0085
+     },
+     "confidence": 0.8489
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0066,
+      "milchprodukte_eier": 0.725,
+      "brot_backwaren": 0.0078,
+      "fleisch_fisch": 0.0072,
+      "teigwaren": 0.008,
+      "getranke": 0.1586,
+      "susswaren_snacks": 0.0072,
+      "tiefkuhl_konserven": 0.0149,
+      "grundzutaten": 0.0169,
+      "haushalt_reinigung": 0.0048,
+      "haushaltswaren": 0.0085,
+      "korperpflege_gesundheit": 0.0048,
+      "sonstiges": 0.0296
+     },
+     "confidence": 0.5153
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0073,
+      "milchprodukte_eier": 0.6761,
+      "brot_backwaren": 0.0162,
+      "fleisch_fisch": 0.0078,
+      "teigwaren": 0.0075,
+      "getranke": 0.1491,
+      "susswaren_snacks": 0.0173,
+      "tiefkuhl_konserven": 0.012,
+      "grundzutaten": 0.0354,
+      "haushalt_reinigung": 0.0092,
+      "haushaltswaren": 0.0143,
+      "korperpflege_gesundheit": 0.0139,
+      "sonstiges": 0.0338
+     },
+     "confidence": 0.44
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0905,
+      "milchprodukte_eier": 0.0593,
+      "brot_backwaren": 0.0705,
+      "fleisch_fisch": 0.3361,
+      "teigwaren": 0.0642,
+      "getranke": 0.0349,
+      "susswaren_snacks": 0.0652,
+      "tiefkuhl_konserven": 0.0843,
+      "grundzutaten": 0.048,
+      "haushalt_reinigung": 0.0247,
+      "haushaltswaren": 0.0232,
+      "korperpflege_gesundheit": 0.0308,
+      "sonstiges": 0.0683
+     },
+     "confidence": 0.085
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0112,
+      "milchprodukte_eier": 0.0029,
+      "brot_backwaren": 0.0179,
+      "fleisch_fisch": 0.0044,
+      "teigwaren": 0.0078,
+      "getranke": 0.0036,
+      "susswaren_snacks": 0.9132,
+      "tiefkuhl_konserven": 0.0109,
+      "grundzutaten": 0.0066,
+      "haushalt_reinigung": 0.0028,
+      "haushaltswaren": 0.0034,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0127
+     },
+     "confidence": 0.8211
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0046,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0698,
+      "fleisch_fisch": 0.0175,
+      "teigwaren": 0.0284,
+      "getranke": 0.0054,
+      "susswaren_snacks": 0.0157,
+      "tiefkuhl_konserven": 0.8022,
+      "grundzutaten": 0.013,
+      "haushalt_reinigung": 0.0026,
+      "haushaltswaren": 0.0062,
+      "korperpflege_gesundheit": 0.0027,
+      "sonstiges": 0.0271
+     },
+     "confidence": 0.6217
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.003,
+      "milchprodukte_eier": 0.0021,
+      "brot_backwaren": 0.0055,
+      "fleisch_fisch": 0.0035,
+      "teigwaren": 0.93,
+      "getranke": 0.0019,
+      "susswaren_snacks": 0.0017,
+      "tiefkuhl_konserven": 0.0121,
+      "grundzutaten": 0.0283,
+      "haushalt_reinigung": 0.0014,
+      "haushaltswaren": 0.0019,
+      "korperpflege_gesundheit": 0.0013,
+      "sonstiges": 0.0073
+     },
+     "confidence": 0.8548
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0179,
+      "milchprodukte_eier": 0.0209,
+      "brot_backwaren": 0.7063,
+      "fleisch_fisch": 0.0834,
+      "teigwaren": 0.0102,
+      "getranke": 0.0102,
+      "susswaren_snacks": 0.0304,
+      "tiefkuhl_konserven": 0.0339,
+      "grundzutaten": 0.0252,
+      "haushalt_reinigung": 0.0048,
+      "haushaltswaren": 0.0121,
+      "korperpflege_gesundheit": 0.0068,
+      "sonstiges": 0.0379
+     },
+     "confidence": 0.4703
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9424,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0049,
+      "fleisch_fisch": 0.0036,
+      "teigwaren": 0.0024,
+      "getranke": 0.0075,
+      "susswaren_snacks": 0.0039,
+      "tiefkuhl_konserven": 0.0072,
+      "grundzutaten": 0.0101,
+      "haushalt_reinigung": 0.002,
+      "haushaltswaren": 0.0022,
+      "korperpflege_gesundheit": 0.0021,
+      "sonstiges": 0.0071
+     },
+     "confidence": 0.8793
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.003,
+      "milchprodukte_eier": 0.0063,
+      "brot_backwaren": 0.0042,
+      "fleisch_fisch": 0.0037,
+      "teigwaren": 0.0037,
+      "getranke": 0.0042,
+      "susswaren_snacks": 0.0042,
+      "tiefkuhl_konserven": 0.0058,
+      "grundzutaten": 0.0039,
+      "haushalt_reinigung": 0.8967,
+      "haushaltswaren": 0.0204,
+      "korperpflege_gesundheit": 0.0262,
+      "sonstiges": 0.0178
+     },
+     "confidence": 0.7895
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0083,
+      "milchprodukte_eier": 0.5956,
+      "brot_backwaren": 0.047,
+      "fleisch_fisch": 0.1591,
+      "teigwaren": 0.0153,
+      "getranke": 0.0084,
+      "susswaren_snacks": 0.0355,
+      "tiefkuhl_konserven": 0.0493,
+      "grundzutaten": 0.0215,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0103,
+      "korperpflege_gesundheit": 0.0069,
+      "sonstiges": 0.0384
+     },
+     "confidence": 0.3375
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "haushaltswaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0158,
+      "milchprodukte_eier": 0.0351,
+      "brot_backwaren": 0.1841,
+      "fleisch_fisch": 0.0238,
+      "teigwaren": 0.0179,
+      "getranke": 0.0194,
+      "susswaren_snacks": 0.0374,
+      "tiefkuhl_konserven": 0.0274,
+      "grundzutaten": 0.0404,
+      "haushalt_reinigung": 0.1033,
+      "haushaltswaren": 0.3269,
+      "korperpflege_gesundheit": 0.0274,
+      "sonstiges": 0.1411
+     },
+     "confidence": 0.1101
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0155,
+      "milchprodukte_eier": 0.017,
+      "brot_backwaren": 0.0187,
+      "fleisch_fisch": 0.8098,
+      "teigwaren": 0.0061,
+      "getranke": 0.0059,
+      "susswaren_snacks": 0.0121,
+      "tiefkuhl_konserven": 0.0545,
+      "grundzutaten": 0.0255,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0073,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0193
+     },
+     "confidence": 0.6327
+    }
+   },
+   "usage": {
+    "input_tokens": 19957,
+    "output_tokens": 0,
+    "cost": 0.000379183,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000758366,
+     "upstream_inference_prompt_cost": 0.000758366,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555883-G9BBK5LwNc6w0u2S8hN6",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.886638879776001
+ },
+ {
+  "names": [
+   "Knorr Noodles Vegeta.",
+   "Borot Deo Active Citru",
+   "MBud Wienerli Hot Dog",
+   "I AM Shower Men Energy",
+   "Tomatenpüree 140g",
+   "Migros Spätzle",
+   "St. Galler Brot ruch",
+   "Bündnerfleisch",
+   "Migros Mandeln gestift",
+   "Tuist Dry Ersatztücher",
+   "MBud Butter Modeli",
+   "Elmex Sensitive Zahnp,",
+   "Sennenmutschli",
+   "Sojasauce 150ml",
+   "Ketec Glyco. Gloss Sh",
+   "Bananen",
+   "Klaus Lebkuchen",
+   "Sun Queen Ananasstücke",
+   "Philadelphia Nature",
+   "Mandarinenschnitze"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0232,
+      "milchprodukte_eier": 0.0064,
+      "brot_backwaren": 0.0106,
+      "fleisch_fisch": 0.0073,
+      "teigwaren": 0.6828,
+      "getranke": 0.0058,
+      "susswaren_snacks": 0.0157,
+      "tiefkuhl_konserven": 0.0635,
+      "grundzutaten": 0.1512,
+      "haushalt_reinigung": 0.0084,
+      "haushaltswaren": 0.0079,
+      "korperpflege_gesundheit": 0.0045,
+      "sonstiges": 0.0128
+     },
+     "confidence": 0.4523
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0043,
+      "milchprodukte_eier": 0.0039,
+      "brot_backwaren": 0.0033,
+      "fleisch_fisch": 0.0029,
+      "teigwaren": 0.004,
+      "getranke": 0.0031,
+      "susswaren_snacks": 0.005,
+      "tiefkuhl_konserven": 0.0056,
+      "grundzutaten": 0.0048,
+      "haushalt_reinigung": 0.0245,
+      "haushaltswaren": 0.0158,
+      "korperpflege_gesundheit": 0.9119,
+      "sonstiges": 0.0109
+     },
+     "confidence": 0.8188
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0273,
+      "milchprodukte_eier": 0.0089,
+      "brot_backwaren": 0.1408,
+      "fleisch_fisch": 0.3651,
+      "teigwaren": 0.0486,
+      "getranke": 0.0158,
+      "susswaren_snacks": 0.0909,
+      "tiefkuhl_konserven": 0.1779,
+      "grundzutaten": 0.0486,
+      "haushalt_reinigung": 0.0057,
+      "haushaltswaren": 0.0123,
+      "korperpflege_gesundheit": 0.0071,
+      "sonstiges": 0.051
+     },
+     "confidence": 0.1351
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0073,
+      "milchprodukte_eier": 0.0102,
+      "brot_backwaren": 0.0062,
+      "fleisch_fisch": 0.0055,
+      "teigwaren": 0.0093,
+      "getranke": 0.0351,
+      "susswaren_snacks": 0.0116,
+      "tiefkuhl_konserven": 0.0123,
+      "grundzutaten": 0.0066,
+      "haushalt_reinigung": 0.0185,
+      "haushaltswaren": 0.0131,
+      "korperpflege_gesundheit": 0.8301,
+      "sonstiges": 0.0341
+     },
+     "confidence": 0.6671
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.1485,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0091,
+      "fleisch_fisch": 0.0068,
+      "teigwaren": 0.0148,
+      "getranke": 0.006,
+      "susswaren_snacks": 0.0056,
+      "tiefkuhl_konserven": 0.3675,
+      "grundzutaten": 0.4099,
+      "haushalt_reinigung": 0.0037,
+      "haushaltswaren": 0.0041,
+      "korperpflege_gesundheit": 0.0034,
+      "sonstiges": 0.016
+     },
+     "confidence": 0.2697
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0184,
+      "milchprodukte_eier": 0.0027,
+      "brot_backwaren": 0.0179,
+      "fleisch_fisch": 0.0055,
+      "teigwaren": 0.8416,
+      "getranke": 0.0026,
+      "susswaren_snacks": 0.0042,
+      "tiefkuhl_konserven": 0.0675,
+      "grundzutaten": 0.0219,
+      "haushalt_reinigung": 0.0023,
+      "haushaltswaren": 0.0036,
+      "korperpflege_gesundheit": 0.0023,
+      "sonstiges": 0.0094
+     },
+     "confidence": 0.6903
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0094,
+      "milchprodukte_eier": 0.0046,
+      "brot_backwaren": 0.8942,
+      "fleisch_fisch": 0.0115,
+      "teigwaren": 0.0094,
+      "getranke": 0.0132,
+      "susswaren_snacks": 0.0083,
+      "tiefkuhl_konserven": 0.0103,
+      "grundzutaten": 0.0145,
+      "haushalt_reinigung": 0.0039,
+      "haushaltswaren": 0.0057,
+      "korperpflege_gesundheit": 0.0049,
+      "sonstiges": 0.0103
+     },
+     "confidence": 0.7841
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0131,
+      "milchprodukte_eier": 0.0095,
+      "brot_backwaren": 0.0102,
+      "fleisch_fisch": 0.8814,
+      "teigwaren": 0.0061,
+      "getranke": 0.0045,
+      "susswaren_snacks": 0.0125,
+      "tiefkuhl_konserven": 0.0245,
+      "grundzutaten": 0.0098,
+      "haushalt_reinigung": 0.0033,
+      "haushaltswaren": 0.0057,
+      "korperpflege_gesundheit": 0.0043,
+      "sonstiges": 0.0151
+     },
+     "confidence": 0.76
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.1596,
+      "milchprodukte_eier": 0.0094,
+      "brot_backwaren": 0.0335,
+      "fleisch_fisch": 0.0094,
+      "teigwaren": 0.0166,
+      "getranke": 0.0091,
+      "susswaren_snacks": 0.1512,
+      "tiefkuhl_konserven": 0.0257,
+      "grundzutaten": 0.5015,
+      "haushalt_reinigung": 0.0078,
+      "haushaltswaren": 0.0144,
+      "korperpflege_gesundheit": 0.0146,
+      "sonstiges": 0.0472
+     },
+     "confidence": 0.2469
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0101,
+      "milchprodukte_eier": 0.0077,
+      "brot_backwaren": 0.0141,
+      "fleisch_fisch": 0.0072,
+      "teigwaren": 0.0105,
+      "getranke": 0.0111,
+      "susswaren_snacks": 0.0136,
+      "tiefkuhl_konserven": 0.0178,
+      "grundzutaten": 0.0092,
+      "haushalt_reinigung": 0.5537,
+      "haushaltswaren": 0.2255,
+      "korperpflege_gesundheit": 0.0584,
+      "sonstiges": 0.0612
+     },
+     "confidence": 0.3129
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0062,
+      "milchprodukte_eier": 0.9162,
+      "brot_backwaren": 0.0108,
+      "fleisch_fisch": 0.0063,
+      "teigwaren": 0.0058,
+      "getranke": 0.004,
+      "susswaren_snacks": 0.0068,
+      "tiefkuhl_konserven": 0.0096,
+      "grundzutaten": 0.0163,
+      "haushalt_reinigung": 0.0031,
+      "haushaltswaren": 0.0048,
+      "korperpflege_gesundheit": 0.0032,
+      "sonstiges": 0.007
+     },
+     "confidence": 0.8269
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0046,
+      "milchprodukte_eier": 0.0056,
+      "brot_backwaren": 0.0044,
+      "fleisch_fisch": 0.0036,
+      "teigwaren": 0.0058,
+      "getranke": 0.004,
+      "susswaren_snacks": 0.0049,
+      "tiefkuhl_konserven": 0.0048,
+      "grundzutaten": 0.004,
+      "haushalt_reinigung": 0.007,
+      "haushaltswaren": 0.0066,
+      "korperpflege_gesundheit": 0.934,
+      "sonstiges": 0.0108
+     },
+     "confidence": 0.8621
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0771,
+      "milchprodukte_eier": 0.1176,
+      "brot_backwaren": 0.1038,
+      "fleisch_fisch": 0.1038,
+      "teigwaren": 0.0771,
+      "getranke": 0.0747,
+      "susswaren_snacks": 0.1463,
+      "tiefkuhl_konserven": 0.0902,
+      "grundzutaten": 0.0742,
+      "haushalt_reinigung": 0.0095,
+      "haushaltswaren": 0.0201,
+      "korperpflege_gesundheit": 0.0297,
+      "sonstiges": 0.0759
+     },
+     "confidence": 0.0196
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0109,
+      "milchprodukte_eier": 0.0032,
+      "brot_backwaren": 0.0043,
+      "fleisch_fisch": 0.0084,
+      "teigwaren": 0.0079,
+      "getranke": 0.0069,
+      "susswaren_snacks": 0.0052,
+      "tiefkuhl_konserven": 0.0238,
+      "grundzutaten": 0.9083,
+      "haushalt_reinigung": 0.0045,
+      "haushaltswaren": 0.0043,
+      "korperpflege_gesundheit": 0.0028,
+      "sonstiges": 0.0095
+     },
+     "confidence": 0.8115
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0182,
+      "milchprodukte_eier": 0.0261,
+      "brot_backwaren": 0.0305,
+      "fleisch_fisch": 0.0123,
+      "teigwaren": 0.0237,
+      "getranke": 0.0587,
+      "susswaren_snacks": 0.0828,
+      "tiefkuhl_konserven": 0.0324,
+      "grundzutaten": 0.0362,
+      "haushalt_reinigung": 0.1132,
+      "haushaltswaren": 0.0719,
+      "korperpflege_gesundheit": 0.3755,
+      "sonstiges": 0.1186
+     },
+     "confidence": 0.1207
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9641,
+      "milchprodukte_eier": 0.0022,
+      "brot_backwaren": 0.0043,
+      "fleisch_fisch": 0.0023,
+      "teigwaren": 0.0027,
+      "getranke": 0.003,
+      "susswaren_snacks": 0.0042,
+      "tiefkuhl_konserven": 0.0033,
+      "grundzutaten": 0.0059,
+      "haushalt_reinigung": 0.0014,
+      "haushaltswaren": 0.0015,
+      "korperpflege_gesundheit": 0.0015,
+      "sonstiges": 0.0035
+     },
+     "confidence": 0.9238
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.007,
+      "milchprodukte_eier": 0.0044,
+      "brot_backwaren": 0.1107,
+      "fleisch_fisch": 0.0053,
+      "teigwaren": 0.012,
+      "getranke": 0.0053,
+      "susswaren_snacks": 0.7914,
+      "tiefkuhl_konserven": 0.0105,
+      "grundzutaten": 0.0167,
+      "haushalt_reinigung": 0.0041,
+      "haushaltswaren": 0.0065,
+      "korperpflege_gesundheit": 0.0051,
+      "sonstiges": 0.0211
+     },
+     "confidence": 0.6097
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5649,
+      "milchprodukte_eier": 0.0075,
+      "brot_backwaren": 0.0241,
+      "fleisch_fisch": 0.0123,
+      "teigwaren": 0.0123,
+      "getranke": 0.0356,
+      "susswaren_snacks": 0.0624,
+      "tiefkuhl_konserven": 0.1644,
+      "grundzutaten": 0.0471,
+      "haushalt_reinigung": 0.006,
+      "haushaltswaren": 0.0084,
+      "korperpflege_gesundheit": 0.0058,
+      "sonstiges": 0.0494
+     },
+     "confidence": 0.3034
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0514,
+      "milchprodukte_eier": 0.3951,
+      "brot_backwaren": 0.0359,
+      "fleisch_fisch": 0.0574,
+      "teigwaren": 0.0243,
+      "getranke": 0.0531,
+      "susswaren_snacks": 0.0413,
+      "tiefkuhl_konserven": 0.0809,
+      "grundzutaten": 0.0468,
+      "haushalt_reinigung": 0.0332,
+      "haushaltswaren": 0.0235,
+      "korperpflege_gesundheit": 0.0961,
+      "sonstiges": 0.0611
+     },
+     "confidence": 0.1244
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.6596,
+      "milchprodukte_eier": 0.0058,
+      "brot_backwaren": 0.0177,
+      "fleisch_fisch": 0.0104,
+      "teigwaren": 0.0096,
+      "getranke": 0.0369,
+      "susswaren_snacks": 0.0474,
+      "tiefkuhl_konserven": 0.1155,
+      "grundzutaten": 0.0352,
+      "haushalt_reinigung": 0.0057,
+      "haushaltswaren": 0.0075,
+      "korperpflege_gesundheit": 0.006,
+      "sonstiges": 0.0425
+     },
+     "confidence": 0.4104
+    }
+   },
+   "usage": {
+    "input_tokens": 19964,
+    "output_tokens": 0,
+    "cost": 0.000379316,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000758632,
+     "upstream_inference_prompt_cost": 0.000758632,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555884-0NgZEwkdawMcK0WeAbpM",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.999176025390625
+ },
+ {
+  "names": [
+   "Zitrone"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9211,
+      "milchprodukte_eier": 0.006,
+      "brot_backwaren": 0.007,
+      "fleisch_fisch": 0.0095,
+      "teigwaren": 0.0048,
+      "getranke": 0.0062,
+      "susswaren_snacks": 0.0066,
+      "tiefkuhl_konserven": 0.006,
+      "grundzutaten": 0.0126,
+      "haushalt_reinigung": 0.0039,
+      "haushaltswaren": 0.0045,
+      "korperpflege_gesundheit": 0.0048,
+      "sonstiges": 0.0072
+     },
+     "confidence": 0.8363
+    }
+   },
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 0,
+    "cost": 2.0235e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 4.047e-05,
+     "upstream_inference_prompt_cost": 4.047e-05,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555885-dtFdcD567jk1eTZ0eElx",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.7590069770812988
+ },
+ {
+  "names": [
+   "MClass Joghurt Mokka",
+   "Soft Comfort Recycling",
+   "Ragusa Cadeau 400g",
+   "F Branches Milk 50x27g",
+   "Paprika Wave Chips",
+   "MBud Magerquark 500g",
+   "Migros Ice Coffee",
+   "Migros Erdbeer-Milch",
+   "MBud Doppelkeks",
+   "Twist Classic 4x",
+   "M-Bud Puffreis Milcher",
+   "F Kug. classics 1kg",
+   "MBud Family Pizza",
+   "Bon Chef Curry Madras",
+   "Poulet Schnitzel",
+   "Schweinsplätzli",
+   "Bon Chef Minestrone",
+   "M-Bud Cremeseife NFB",
+   "Rexona Deo AE Cott 72h",
+   "Bon Chef Bratensauce"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0127,
+      "milchprodukte_eier": 0.7596,
+      "brot_backwaren": 0.0137,
+      "fleisch_fisch": 0.0108,
+      "teigwaren": 0.0077,
+      "getranke": 0.0925,
+      "susswaren_snacks": 0.0187,
+      "tiefkuhl_konserven": 0.0262,
+      "grundzutaten": 0.0211,
+      "haushalt_reinigung": 0.0048,
+      "haushaltswaren": 0.0067,
+      "korperpflege_gesundheit": 0.0082,
+      "sonstiges": 0.0173
+     },
+     "confidence": 0.7396
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "haushalt_reinigung",
+     "probabilities": {
+      "fruchte_gemuse": 0.0107,
+      "milchprodukte_eier": 0.0429,
+      "brot_backwaren": 0.0093,
+      "fleisch_fisch": 0.005,
+      "teigwaren": 0.0144,
+      "getranke": 0.073,
+      "susswaren_snacks": 0.0309,
+      "tiefkuhl_konserven": 0.0373,
+      "grundzutaten": 0.0176,
+      "haushalt_reinigung": 0.5188,
+      "haushaltswaren": 0.0789,
+      "korperpflege_gesundheit": 0.084,
+      "sonstiges": 0.0771
+     },
+     "confidence": 0.4787
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0849,
+      "milchprodukte_eier": 0.0641,
+      "brot_backwaren": 0.0325,
+      "fleisch_fisch": 0.0661,
+      "teigwaren": 0.1078,
+      "getranke": 0.0561,
+      "susswaren_snacks": 0.1812,
+      "tiefkuhl_konserven": 0.0929,
+      "grundzutaten": 0.0738,
+      "haushalt_reinigung": 0.0732,
+      "haushaltswaren": 0.0317,
+      "korperpflege_gesundheit": 0.0704,
+      "sonstiges": 0.0651
+     },
+     "confidence": 0.113
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0092,
+      "milchprodukte_eier": 0.6774,
+      "brot_backwaren": 0.0111,
+      "fleisch_fisch": 0.013,
+      "teigwaren": 0.0302,
+      "getranke": 0.0737,
+      "susswaren_snacks": 0.0426,
+      "tiefkuhl_konserven": 0.0275,
+      "grundzutaten": 0.0228,
+      "haushalt_reinigung": 0.0126,
+      "haushaltswaren": 0.0109,
+      "korperpflege_gesundheit": 0.0275,
+      "sonstiges": 0.0413
+     },
+     "confidence": 0.6505
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0098,
+      "milchprodukte_eier": 0.0031,
+      "brot_backwaren": 0.0199,
+      "fleisch_fisch": 0.0026,
+      "teigwaren": 0.0085,
+      "getranke": 0.0031,
+      "susswaren_snacks": 0.9057,
+      "tiefkuhl_konserven": 0.0122,
+      "grundzutaten": 0.0075,
+      "haushalt_reinigung": 0.003,
+      "haushaltswaren": 0.0039,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0181
+     },
+     "confidence": 0.8978
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0018,
+      "milchprodukte_eier": 0.9653,
+      "brot_backwaren": 0.0017,
+      "fleisch_fisch": 0.003,
+      "teigwaren": 0.0025,
+      "getranke": 0.0022,
+      "susswaren_snacks": 0.0024,
+      "tiefkuhl_konserven": 0.0053,
+      "grundzutaten": 0.0074,
+      "haushalt_reinigung": 0.0012,
+      "haushaltswaren": 0.0013,
+      "korperpflege_gesundheit": 0.0016,
+      "sonstiges": 0.0042
+     },
+     "confidence": 0.9624
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.009,
+      "milchprodukte_eier": 0.0428,
+      "brot_backwaren": 0.0103,
+      "fleisch_fisch": 0.0039,
+      "teigwaren": 0.0051,
+      "getranke": 0.8265,
+      "susswaren_snacks": 0.0205,
+      "tiefkuhl_konserven": 0.0268,
+      "grundzutaten": 0.0121,
+      "haushalt_reinigung": 0.0051,
+      "haushaltswaren": 0.0082,
+      "korperpflege_gesundheit": 0.0072,
+      "sonstiges": 0.0225
+     },
+     "confidence": 0.812
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0056,
+      "milchprodukte_eier": 0.8995,
+      "brot_backwaren": 0.003,
+      "fleisch_fisch": 0.0022,
+      "teigwaren": 0.0025,
+      "getranke": 0.0528,
+      "susswaren_snacks": 0.008,
+      "tiefkuhl_konserven": 0.0065,
+      "grundzutaten": 0.0048,
+      "haushalt_reinigung": 0.0016,
+      "haushaltswaren": 0.0019,
+      "korperpflege_gesundheit": 0.0025,
+      "sonstiges": 0.0092
+     },
+     "confidence": 0.8911
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0042,
+      "milchprodukte_eier": 0.0086,
+      "brot_backwaren": 0.133,
+      "fleisch_fisch": 0.0037,
+      "teigwaren": 0.013,
+      "getranke": 0.0052,
+      "susswaren_snacks": 0.7622,
+      "tiefkuhl_konserven": 0.0079,
+      "grundzutaten": 0.0227,
+      "haushalt_reinigung": 0.0034,
+      "haushaltswaren": 0.0056,
+      "korperpflege_gesundheit": 0.004,
+      "sonstiges": 0.0266
+     },
+     "confidence": 0.7424
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0265,
+      "milchprodukte_eier": 0.0296,
+      "brot_backwaren": 0.1016,
+      "fleisch_fisch": 0.0495,
+      "teigwaren": 0.0495,
+      "getranke": 0.1275,
+      "susswaren_snacks": 0.2299,
+      "tiefkuhl_konserven": 0.0444,
+      "grundzutaten": 0.032,
+      "haushalt_reinigung": 0.0544,
+      "haushaltswaren": 0.0552,
+      "korperpflege_gesundheit": 0.0773,
+      "sonstiges": 0.1226
+     },
+     "confidence": 0.1657
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.035,
+      "milchprodukte_eier": 0.0665,
+      "brot_backwaren": 0.0269,
+      "fleisch_fisch": 0.0269,
+      "teigwaren": 0.1923,
+      "getranke": 0.0304,
+      "susswaren_snacks": 0.0286,
+      "tiefkuhl_konserven": 0.1475,
+      "grundzutaten": 0.3593,
+      "haushalt_reinigung": 0.0051,
+      "haushaltswaren": 0.009,
+      "korperpflege_gesundheit": 0.0051,
+      "sonstiges": 0.0675
+     },
+     "confidence": 0.3059
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0713,
+      "milchprodukte_eier": 0.0795,
+      "brot_backwaren": 0.0619,
+      "fleisch_fisch": 0.2374,
+      "teigwaren": 0.1658,
+      "getranke": 0.0132,
+      "susswaren_snacks": 0.1083,
+      "tiefkuhl_konserven": 0.0753,
+      "grundzutaten": 0.068,
+      "haushalt_reinigung": 0.0177,
+      "haushaltswaren": 0.0221,
+      "korperpflege_gesundheit": 0.0221,
+      "sonstiges": 0.0573
+     },
+     "confidence": 0.1738
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0056,
+      "milchprodukte_eier": 0.0045,
+      "brot_backwaren": 0.0551,
+      "fleisch_fisch": 0.0158,
+      "teigwaren": 0.0314,
+      "getranke": 0.0041,
+      "susswaren_snacks": 0.01,
+      "tiefkuhl_konserven": 0.822,
+      "grundzutaten": 0.0144,
+      "haushalt_reinigung": 0.0027,
+      "haushaltswaren": 0.006,
+      "korperpflege_gesundheit": 0.0028,
+      "sonstiges": 0.0256
+     },
+     "confidence": 0.8072
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0482,
+      "milchprodukte_eier": 0.0098,
+      "brot_backwaren": 0.0192,
+      "fleisch_fisch": 0.0522,
+      "teigwaren": 0.0522,
+      "getranke": 0.0147,
+      "susswaren_snacks": 0.0118,
+      "tiefkuhl_konserven": 0.3536,
+      "grundzutaten": 0.3374,
+      "haushalt_reinigung": 0.0167,
+      "haushaltswaren": 0.0172,
+      "korperpflege_gesundheit": 0.0079,
+      "sonstiges": 0.0591
+     },
+     "confidence": 0.2997
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0147,
+      "milchprodukte_eier": 0.0075,
+      "brot_backwaren": 0.0094,
+      "fleisch_fisch": 0.8161,
+      "teigwaren": 0.0097,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0043,
+      "tiefkuhl_konserven": 0.0697,
+      "grundzutaten": 0.0316,
+      "haushalt_reinigung": 0.0029,
+      "haushaltswaren": 0.0058,
+      "korperpflege_gesundheit": 0.0032,
+      "sonstiges": 0.0217
+     },
+     "confidence": 0.8008
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0286,
+      "milchprodukte_eier": 0.0146,
+      "brot_backwaren": 0.0146,
+      "fleisch_fisch": 0.7376,
+      "teigwaren": 0.0403,
+      "getranke": 0.0043,
+      "susswaren_snacks": 0.0116,
+      "tiefkuhl_konserven": 0.0802,
+      "grundzutaten": 0.0248,
+      "haushalt_reinigung": 0.005,
+      "haushaltswaren": 0.0086,
+      "korperpflege_gesundheit": 0.0045,
+      "sonstiges": 0.0252
+     },
+     "confidence": 0.7157
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0359,
+      "milchprodukte_eier": 0.005,
+      "brot_backwaren": 0.0134,
+      "fleisch_fisch": 0.0147,
+      "teigwaren": 0.0483,
+      "getranke": 0.0062,
+      "susswaren_snacks": 0.005,
+      "tiefkuhl_konserven": 0.7528,
+      "grundzutaten": 0.0731,
+      "haushalt_reinigung": 0.0044,
+      "haushaltswaren": 0.0062,
+      "korperpflege_gesundheit": 0.0037,
+      "sonstiges": 0.0312
+     },
+     "confidence": 0.7322
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0023,
+      "milchprodukte_eier": 0.0057,
+      "brot_backwaren": 0.0022,
+      "fleisch_fisch": 0.0021,
+      "teigwaren": 0.0023,
+      "getranke": 0.0026,
+      "susswaren_snacks": 0.0026,
+      "tiefkuhl_konserven": 0.0027,
+      "grundzutaten": 0.0026,
+      "haushalt_reinigung": 0.0372,
+      "haushaltswaren": 0.0107,
+      "korperpflege_gesundheit": 0.9162,
+      "sonstiges": 0.0108
+     },
+     "confidence": 0.9092
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.003,
+      "milchprodukte_eier": 0.0051,
+      "brot_backwaren": 0.0028,
+      "fleisch_fisch": 0.0026,
+      "teigwaren": 0.0034,
+      "getranke": 0.0033,
+      "susswaren_snacks": 0.0039,
+      "tiefkuhl_konserven": 0.0035,
+      "grundzutaten": 0.003,
+      "haushalt_reinigung": 0.0078,
+      "haushaltswaren": 0.012,
+      "korperpflege_gesundheit": 0.9358,
+      "sonstiges": 0.0138
+     },
+     "confidence": 0.9304
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.015,
+      "milchprodukte_eier": 0.0069,
+      "brot_backwaren": 0.011,
+      "fleisch_fisch": 0.0294,
+      "teigwaren": 0.0099,
+      "getranke": 0.0071,
+      "susswaren_snacks": 0.0063,
+      "tiefkuhl_konserven": 0.0813,
+      "grundzutaten": 0.7836,
+      "haushalt_reinigung": 0.0082,
+      "haushaltswaren": 0.0099,
+      "korperpflege_gesundheit": 0.0042,
+      "sonstiges": 0.0272
+     },
+     "confidence": 0.7656
+    }
+   },
+   "usage": {
+    "input_tokens": 19983,
+    "output_tokens": 0,
+    "cost": 0.000759354,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000759354,
+     "upstream_inference_prompt_cost": 0.000759354,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555886-zBhjuqDCqql4ZLoPm4To",
+   "provider": "PrimeIntellect"
+  },
+  "seconds": 1.2182698249816895
+ },
+ {
+  "names": [
+   "IPS Kristallzucken",
+   "Rindshackfleisch",
+   "MBud Mostmöckli",
+   "Vernicelles-Becher",
+   "Crémecornets 2 Stück",
+   "Valflora Crème Fraiche",
+   "Poulet Schnitzel",
+   "M-Classic Curry hot",
+   "Nusskäse Finesse",
+   "Honiglebkuchen",
+   "St. Galler Brot ruch",
+   "MBud Joghurt Natur",
+   "Nivea volume sen.Mous.",
+   "Migros Hörnli gross",
+   "Total Gallenseife mit",
+   "Bananen",
+   "Le Gruyère 130g",
+   "Extra Kart: Amandine",
+   "Rapelli Salametti",
+   "M Apfelmus ohne Zucker"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0362,
+      "milchprodukte_eier": 0.0291,
+      "brot_backwaren": 0.0483,
+      "fleisch_fisch": 0.0119,
+      "teigwaren": 0.0176,
+      "getranke": 0.0335,
+      "susswaren_snacks": 0.1706,
+      "tiefkuhl_konserven": 0.0356,
+      "grundzutaten": 0.5114,
+      "haushalt_reinigung": 0.0197,
+      "haushaltswaren": 0.02,
+      "korperpflege_gesundheit": 0.0277,
+      "sonstiges": 0.0382
+     },
+     "confidence": 0.2428
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0067,
+      "milchprodukte_eier": 0.0061,
+      "brot_backwaren": 0.0026,
+      "fleisch_fisch": 0.9323,
+      "teigwaren": 0.0031,
+      "getranke": 0.002,
+      "susswaren_snacks": 0.0025,
+      "tiefkuhl_konserven": 0.0173,
+      "grundzutaten": 0.0166,
+      "haushalt_reinigung": 0.0017,
+      "haushaltswaren": 0.002,
+      "korperpflege_gesundheit": 0.002,
+      "sonstiges": 0.0051
+     },
+     "confidence": 0.8591
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "getranke",
+     "probabilities": {
+      "fruchte_gemuse": 0.1075,
+      "milchprodukte_eier": 0.0516,
+      "brot_backwaren": 0.103,
+      "fleisch_fisch": 0.0983,
+      "teigwaren": 0.0369,
+      "getranke": 0.1678,
+      "susswaren_snacks": 0.1002,
+      "tiefkuhl_konserven": 0.1136,
+      "grundzutaten": 0.0689,
+      "haushalt_reinigung": 0.027,
+      "haushaltswaren": 0.0257,
+      "korperpflege_gesundheit": 0.0296,
+      "sonstiges": 0.07
+     },
+     "confidence": 0.0238
+    },
+    "item_03": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0275,
+      "milchprodukte_eier": 0.0164,
+      "brot_backwaren": 0.0531,
+      "fleisch_fisch": 0.0052,
+      "teigwaren": 0.0195,
+      "getranke": 0.0692,
+      "susswaren_snacks": 0.5708,
+      "tiefkuhl_konserven": 0.0682,
+      "grundzutaten": 0.0164,
+      "haushalt_reinigung": 0.0205,
+      "haushaltswaren": 0.0407,
+      "korperpflege_gesundheit": 0.0181,
+      "sonstiges": 0.0743
+     },
+     "confidence": 0.2934
+    },
+    "item_04": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0215,
+      "milchprodukte_eier": 0.3723,
+      "brot_backwaren": 0.0837,
+      "fleisch_fisch": 0.0115,
+      "teigwaren": 0.0139,
+      "getranke": 0.0739,
+      "susswaren_snacks": 0.1601,
+      "tiefkuhl_konserven": 0.0678,
+      "grundzutaten": 0.0516,
+      "haushalt_reinigung": 0.0145,
+      "haushaltswaren": 0.0383,
+      "korperpflege_gesundheit": 0.024,
+      "sonstiges": 0.0668
+     },
+     "confidence": 0.1241
+    },
+    "item_05": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.007,
+      "milchprodukte_eier": 0.8664,
+      "brot_backwaren": 0.0079,
+      "fleisch_fisch": 0.0043,
+      "teigwaren": 0.0051,
+      "getranke": 0.0063,
+      "susswaren_snacks": 0.0103,
+      "tiefkuhl_konserven": 0.0176,
+      "grundzutaten": 0.0442,
+      "haushalt_reinigung": 0.0035,
+      "haushaltswaren": 0.0052,
+      "korperpflege_gesundheit": 0.0097,
+      "sonstiges": 0.0127
+     },
+     "confidence": 0.7329
+    },
+    "item_06": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0087,
+      "milchprodukte_eier": 0.0051,
+      "brot_backwaren": 0.0082,
+      "fleisch_fisch": 0.8557,
+      "teigwaren": 0.0087,
+      "getranke": 0.0028,
+      "susswaren_snacks": 0.0046,
+      "tiefkuhl_konserven": 0.063,
+      "grundzutaten": 0.0182,
+      "haushalt_reinigung": 0.0021,
+      "haushaltswaren": 0.0038,
+      "korperpflege_gesundheit": 0.0024,
+      "sonstiges": 0.0168
+     },
+     "confidence": 0.7151
+    },
+    "item_07": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0401,
+      "milchprodukte_eier": 0.01,
+      "brot_backwaren": 0.0349,
+      "fleisch_fisch": 0.0756,
+      "teigwaren": 0.0532,
+      "getranke": 0.075,
+      "susswaren_snacks": 0.0187,
+      "tiefkuhl_konserven": 0.4375,
+      "grundzutaten": 0.1737,
+      "haushalt_reinigung": 0.0091,
+      "haushaltswaren": 0.0108,
+      "korperpflege_gesundheit": 0.0066,
+      "sonstiges": 0.0549
+     },
+     "confidence": 0.1792
+    },
+    "item_08": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0069,
+      "milchprodukte_eier": 0.808,
+      "brot_backwaren": 0.0138,
+      "fleisch_fisch": 0.0156,
+      "teigwaren": 0.008,
+      "getranke": 0.0042,
+      "susswaren_snacks": 0.0387,
+      "tiefkuhl_konserven": 0.027,
+      "grundzutaten": 0.0381,
+      "haushalt_reinigung": 0.0034,
+      "haushaltswaren": 0.0064,
+      "korperpflege_gesundheit": 0.0045,
+      "sonstiges": 0.0254
+     },
+     "confidence": 0.6293
+    },
+    "item_09": {
+     "type": "choice",
+     "choice": "susswaren_snacks",
+     "probabilities": {
+      "fruchte_gemuse": 0.0022,
+      "milchprodukte_eier": 0.0016,
+      "brot_backwaren": 0.097,
+      "fleisch_fisch": 0.0017,
+      "teigwaren": 0.0039,
+      "getranke": 0.002,
+      "susswaren_snacks": 0.8614,
+      "tiefkuhl_konserven": 0.0049,
+      "grundzutaten": 0.0107,
+      "haushalt_reinigung": 0.0014,
+      "haushaltswaren": 0.0019,
+      "korperpflege_gesundheit": 0.0016,
+      "sonstiges": 0.0097
+     },
+     "confidence": 0.731
+    },
+    "item_10": {
+     "type": "choice",
+     "choice": "brot_backwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0093,
+      "milchprodukte_eier": 0.0047,
+      "brot_backwaren": 0.9011,
+      "fleisch_fisch": 0.0072,
+      "teigwaren": 0.007,
+      "getranke": 0.0148,
+      "susswaren_snacks": 0.0097,
+      "tiefkuhl_konserven": 0.0066,
+      "grundzutaten": 0.0153,
+      "haushalt_reinigung": 0.0032,
+      "haushaltswaren": 0.005,
+      "korperpflege_gesundheit": 0.0028,
+      "sonstiges": 0.0135
+     },
+     "confidence": 0.7974
+    },
+    "item_11": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0038,
+      "milchprodukte_eier": 0.9484,
+      "brot_backwaren": 0.0036,
+      "fleisch_fisch": 0.0028,
+      "teigwaren": 0.0027,
+      "getranke": 0.0097,
+      "susswaren_snacks": 0.0055,
+      "tiefkuhl_konserven": 0.0069,
+      "grundzutaten": 0.0049,
+      "haushalt_reinigung": 0.0015,
+      "haushaltswaren": 0.0017,
+      "korperpflege_gesundheit": 0.0022,
+      "sonstiges": 0.0063
+     },
+     "confidence": 0.8915
+    },
+    "item_12": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0046,
+      "milchprodukte_eier": 0.0063,
+      "brot_backwaren": 0.0049,
+      "fleisch_fisch": 0.0041,
+      "teigwaren": 0.0042,
+      "getranke": 0.0049,
+      "susswaren_snacks": 0.006,
+      "tiefkuhl_konserven": 0.0058,
+      "grundzutaten": 0.0048,
+      "haushalt_reinigung": 0.0401,
+      "haushaltswaren": 0.0338,
+      "korperpflege_gesundheit": 0.8121,
+      "sonstiges": 0.0682
+     },
+     "confidence": 0.6394
+    },
+    "item_13": {
+     "type": "choice",
+     "choice": "teigwaren",
+     "probabilities": {
+      "fruchte_gemuse": 0.0121,
+      "milchprodukte_eier": 0.0076,
+      "brot_backwaren": 0.029,
+      "fleisch_fisch": 0.008,
+      "teigwaren": 0.8396,
+      "getranke": 0.0054,
+      "susswaren_snacks": 0.0209,
+      "tiefkuhl_konserven": 0.0264,
+      "grundzutaten": 0.024,
+      "haushalt_reinigung": 0.0028,
+      "haushaltswaren": 0.0059,
+      "korperpflege_gesundheit": 0.0021,
+      "sonstiges": 0.0165
+     },
+     "confidence": 0.6837
+    },
+    "item_14": {
+     "type": "choice",
+     "choice": "korperpflege_gesundheit",
+     "probabilities": {
+      "fruchte_gemuse": 0.0057,
+      "milchprodukte_eier": 0.0103,
+      "brot_backwaren": 0.0062,
+      "fleisch_fisch": 0.0049,
+      "teigwaren": 0.0049,
+      "getranke": 0.0067,
+      "susswaren_snacks": 0.0059,
+      "tiefkuhl_konserven": 0.008,
+      "grundzutaten": 0.006,
+      "haushalt_reinigung": 0.2126,
+      "haushaltswaren": 0.0371,
+      "korperpflege_gesundheit": 0.6523,
+      "sonstiges": 0.0395
+     },
+     "confidence": 0.4303
+    },
+    "item_15": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.9571,
+      "milchprodukte_eier": 0.0029,
+      "brot_backwaren": 0.0051,
+      "fleisch_fisch": 0.0024,
+      "teigwaren": 0.0023,
+      "getranke": 0.0042,
+      "susswaren_snacks": 0.0046,
+      "tiefkuhl_konserven": 0.0039,
+      "grundzutaten": 0.0078,
+      "haushalt_reinigung": 0.0012,
+      "haushaltswaren": 0.0014,
+      "korperpflege_gesundheit": 0.0015,
+      "sonstiges": 0.0054
+     },
+     "confidence": 0.9093
+    },
+    "item_16": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0034,
+      "milchprodukte_eier": 0.9392,
+      "brot_backwaren": 0.0055,
+      "fleisch_fisch": 0.0059,
+      "teigwaren": 0.0041,
+      "getranke": 0.0035,
+      "susswaren_snacks": 0.0061,
+      "tiefkuhl_konserven": 0.007,
+      "grundzutaten": 0.0089,
+      "haushalt_reinigung": 0.0019,
+      "haushaltswaren": 0.0031,
+      "korperpflege_gesundheit": 0.0022,
+      "sonstiges": 0.0092
+     },
+     "confidence": 0.8726
+    },
+    "item_17": {
+     "type": "choice",
+     "choice": "tiefkuhl_konserven",
+     "probabilities": {
+      "fruchte_gemuse": 0.0429,
+      "milchprodukte_eier": 0.0226,
+      "brot_backwaren": 0.0529,
+      "fleisch_fisch": 0.2053,
+      "teigwaren": 0.0981,
+      "getranke": 0.0442,
+      "susswaren_snacks": 0.0758,
+      "tiefkuhl_konserven": 0.2246,
+      "grundzutaten": 0.0852,
+      "haushalt_reinigung": 0.0119,
+      "haushaltswaren": 0.0248,
+      "korperpflege_gesundheit": 0.0264,
+      "sonstiges": 0.0852
+     },
+     "confidence": 0.0586
+    },
+    "item_18": {
+     "type": "choice",
+     "choice": "fleisch_fisch",
+     "probabilities": {
+      "fruchte_gemuse": 0.0223,
+      "milchprodukte_eier": 0.0161,
+      "brot_backwaren": 0.0133,
+      "fleisch_fisch": 0.7933,
+      "teigwaren": 0.0095,
+      "getranke": 0.0075,
+      "susswaren_snacks": 0.0188,
+      "tiefkuhl_konserven": 0.0488,
+      "grundzutaten": 0.0245,
+      "haushalt_reinigung": 0.0055,
+      "haushaltswaren": 0.0082,
+      "korperpflege_gesundheit": 0.0077,
+      "sonstiges": 0.0245
+     },
+     "confidence": 0.604
+    },
+    "item_19": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.3346,
+      "milchprodukte_eier": 0.0164,
+      "brot_backwaren": 0.0619,
+      "fleisch_fisch": 0.0089,
+      "teigwaren": 0.0136,
+      "getranke": 0.0505,
+      "susswaren_snacks": 0.0922,
+      "tiefkuhl_konserven": 0.1202,
+      "grundzutaten": 0.2144,
+      "haushalt_reinigung": 0.0057,
+      "haushaltswaren": 0.0093,
+      "korperpflege_gesundheit": 0.0053,
+      "sonstiges": 0.0669
+     },
+     "confidence": 0.1251
+    }
+   },
+   "usage": {
+    "input_tokens": 19965,
+    "output_tokens": 0,
+    "cost": 0.000379335,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00075867,
+     "upstream_inference_prompt_cost": 0.00075867,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555887-Yk7GnTxw9kBmzJ4WrPMG",
+   "provider": "DeepInfra"
+  },
+  "seconds": 1.2373487949371338
+ },
+ {
+  "names": [
+   "Alnatura Rahmspinat",
+   "MBud Butter Mödeli",
+   "Cantadou Pfeffer"
+  ],
+  "answer": {
+   "model": "cloudflare/clef-flash",
+   "answers": {
+    "item_00": {
+     "type": "choice",
+     "choice": "fruchte_gemuse",
+     "probabilities": {
+      "fruchte_gemuse": 0.5346,
+      "milchprodukte_eier": 0.0876,
+      "brot_backwaren": 0.0185,
+      "fleisch_fisch": 0.033,
+      "teigwaren": 0.0282,
+      "getranke": 0.0249,
+      "susswaren_snacks": 0.0185,
+      "tiefkuhl_konserven": 0.1502,
+      "grundzutaten": 0.0473,
+      "haushalt_reinigung": 0.0093,
+      "haushaltswaren": 0.0112,
+      "korperpflege_gesundheit": 0.0114,
+      "sonstiges": 0.0253
+     },
+     "confidence": 0.2659
+    },
+    "item_01": {
+     "type": "choice",
+     "choice": "milchprodukte_eier",
+     "probabilities": {
+      "fruchte_gemuse": 0.0091,
+      "milchprodukte_eier": 0.8835,
+      "brot_backwaren": 0.0078,
+      "fleisch_fisch": 0.0088,
+      "teigwaren": 0.0086,
+      "getranke": 0.0073,
+      "susswaren_snacks": 0.01,
+      "tiefkuhl_konserven": 0.0157,
+      "grundzutaten": 0.0181,
+      "haushalt_reinigung": 0.0067,
+      "haushaltswaren": 0.0076,
+      "korperpflege_gesundheit": 0.0061,
+      "sonstiges": 0.0107
+     },
+     "confidence": 0.7638
+    },
+    "item_02": {
+     "type": "choice",
+     "choice": "grundzutaten",
+     "probabilities": {
+      "fruchte_gemuse": 0.0383,
+      "milchprodukte_eier": 0.009,
+      "brot_backwaren": 0.0082,
+      "fleisch_fisch": 0.0082,
+      "teigwaren": 0.0084,
+      "getranke": 0.0146,
+      "susswaren_snacks": 0.0087,
+      "tiefkuhl_konserven": 0.0133,
+      "grundzutaten": 0.8359,
+      "haushalt_reinigung": 0.015,
+      "haushaltswaren": 0.0119,
+      "korperpflege_gesundheit": 0.0084,
+      "sonstiges": 0.0202
+     },
+     "confidence": 0.677
+    }
+   },
+   "usage": {
+    "input_tokens": 3055,
+    "output_tokens": 0,
+    "cost": 5.8045e-05,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00011609,
+     "upstream_inference_prompt_cost": 0.00011609,
+     "upstream_inference_completions_cost": 0
+    }
+   },
+   "id": "gen-dec-1796555888-KDZiPVfeJGmUR61VcqgV",
+   "provider": "DeepInfra"
+  },
+  "seconds": 0.8598482608795166
+ }
+]

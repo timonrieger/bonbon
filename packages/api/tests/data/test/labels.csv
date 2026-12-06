@@ -1,0 +1,128 @@
+receipt,position,category
+beleg-01,0,Brot & Backwaren
+beleg-01,1,Milchprodukte & Eier
+beleg-01,2,Milchprodukte & Eier
+beleg-01,3,Fleisch & Fisch
+beleg-01,4,Fleisch & Fisch
+beleg-01,5,Fleisch & Fisch
+beleg-01,6,Süsswaren & Snacks
+beleg-02,0,Süsswaren & Snacks
+beleg-03,0,Haushaltswaren
+beleg-03,1,Milchprodukte & Eier
+beleg-03,2,Brot & Backwaren
+beleg-04,0,Getränke
+beleg-04,1,Haushaltswaren
+beleg-04,2,Brot & Backwaren
+beleg-04,3,Grundzutaten
+beleg-05,0,Getränke
+beleg-06,0,Brot & Backwaren
+beleg-06,1,Getränke
+beleg-07,0,Grundzutaten
+beleg-07,1,Süsswaren & Snacks
+beleg-08,0,Süsswaren & Snacks
+beleg-09,0,Milchprodukte & Eier
+beleg-09,1,Grundzutaten
+beleg-10,0,Süsswaren & Snacks
+beleg-11,0,Brot & Backwaren
+beleg-11,1,Brot & Backwaren
+beleg-11,2,Früchte & Gemüse
+beleg-11,3,Süsswaren & Snacks
+beleg-12,0,Getränke
+beleg-13,0,Sonstiges
+beleg-13,1,Sonstiges
+beleg-13,2,Sonstiges
+beleg-13,3,Sonstiges
+beleg-14,0,Sonstiges
+beleg-14,1,Körperpflege & Gesundheit
+beleg-14,2,Körperpflege & Gesundheit
+beleg-15,0,Sonstiges
+beleg-15,1,Getränke
+beleg-15,2,Getränke
+beleg-16,0,Früchte & Gemüse
+beleg-16,1,Früchte & Gemüse
+beleg-16,2,Früchte & Gemüse
+beleg-16,3,Früchte & Gemüse
+beleg-16,4,Früchte & Gemüse
+beleg-17,0,Getränke
+beleg-17,1,Getränke
+beleg-17,2,Milchprodukte & Eier
+beleg-17,3,Tiefkühl & Konserven
+beleg-17,4,Grundzutaten
+beleg-17,5,Milchprodukte & Eier
+beleg-17,6,Milchprodukte & Eier
+beleg-17,7,Milchprodukte & Eier
+beleg-17,8,Milchprodukte & Eier
+beleg-17,9,Fleisch & Fisch
+beleg-17,10,Fleisch & Fisch
+beleg-17,11,Milchprodukte & Eier
+beleg-17,12,Milchprodukte & Eier
+beleg-17,13,Süsswaren & Snacks
+beleg-17,14,Süsswaren & Snacks
+beleg-17,15,Grundzutaten
+beleg-17,16,Grundzutaten
+beleg-17,17,Grundzutaten
+beleg-17,18,Fleisch & Fisch
+beleg-17,19,Fleisch & Fisch
+beleg-17,20,Teigwaren
+beleg-17,21,Teigwaren
+beleg-17,22,Teigwaren
+beleg-17,23,Getränke
+beleg-17,24,Fleisch & Fisch
+beleg-17,25,Sonstiges
+beleg-18,0,Sonstiges
+beleg-19,0,Haushaltswaren
+beleg-19,1,Süsswaren & Snacks
+beleg-19,2,Süsswaren & Snacks
+beleg-19,3,Grundzutaten
+beleg-19,4,Grundzutaten
+beleg-19,5,Fleisch & Fisch
+beleg-19,6,Milchprodukte & Eier
+beleg-19,7,Milchprodukte & Eier
+beleg-19,8,Milchprodukte & Eier
+beleg-19,9,Süsswaren & Snacks
+beleg-19,10,Süsswaren & Snacks
+beleg-19,11,kein Artikel
+beleg-19,12,Süsswaren & Snacks
+beleg-19,13,Sonstiges
+beleg-19,14,Sonstiges
+beleg-19,15,kein Artikel
+beleg-20,0,Sonstiges
+beleg-21,0,Süsswaren & Snacks
+beleg-21,1,Haushalt & Reinigung
+beleg-21,2,Körperpflege & Gesundheit
+beleg-21,3,Fleisch & Fisch
+beleg-21,4,Fleisch & Fisch
+beleg-21,5,Körperpflege & Gesundheit
+beleg-21,6,kein Artikel
+beleg-21,7,Milchprodukte & Eier
+beleg-21,8,Milchprodukte & Eier
+beleg-21,9,Milchprodukte & Eier
+beleg-21,10,Brot & Backwaren
+beleg-21,11,Früchte & Gemüse
+beleg-21,12,Teigwaren
+beleg-21,13,Grundzutaten
+beleg-21,14,Milchprodukte & Eier
+beleg-21,15,Milchprodukte & Eier
+beleg-21,16,Milchprodukte & Eier
+beleg-21,17,Tiefkühl & Konserven
+beleg-21,18,Getränke
+beleg-21,19,Milchprodukte & Eier
+beleg-21,20,Tiefkühl & Konserven
+beleg-21,21,Tiefkühl & Konserven
+beleg-21,22,Fleisch & Fisch
+beleg-21,23,Fleisch & Fisch
+beleg-21,24,Grundzutaten
+beleg-21,25,Fleisch & Fisch
+beleg-21,26,Süsswaren & Snacks
+beleg-21,27,kein Artikel
+beleg-21,28,Grundzutaten
+beleg-21,29,Brot & Backwaren
+beleg-21,30,Fleisch & Fisch
+beleg-21,31,Fleisch & Fisch
+beleg-21,32,Brot & Backwaren
+beleg-21,33,Früchte & Gemüse
+beleg-21,34,Früchte & Gemüse
+beleg-21,35,Früchte & Gemüse
+beleg-21,36,Süsswaren & Snacks
+beleg-21,37,Süsswaren & Snacks
+beleg-21,38,Milchprodukte & Eier

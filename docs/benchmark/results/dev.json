@@ -1,0 +1,624 @@
+{
+ "set": "dev",
+ "items": 270,
+ "receipts": 21,
+ "excluded": {},
+ "floor": "Milchprodukte & Eier",
+ "models": {
+  "liquid/d1.3-ultra": {
+   "t1": 0.55,
+   "t2": 0.6,
+   "scenarios": {
+    "S0": {
+     "accuracy": 0.16296296296296298,
+     "ci": [
+      0.12790697674418605,
+      0.19428571428571428
+     ],
+     "chf_accuracy": 0.16274685680405004,
+     "sonstiges": 0.0
+    },
+    "S1": {
+     "accuracy": 0.8518518518518519,
+     "ci": [
+      0.8128342245989305,
+      0.8836206896551724
+     ],
+     "chf_accuracy": 0.8014883621934719,
+     "sonstiges": 0.04814814814814815
+    },
+    "S2": {
+     "accuracy": 0.8962962962962963,
+     "ci": [
+      0.8647686832740213,
+      0.9292452830188679
+     ],
+     "chf_accuracy": 0.8882588138711099,
+     "sonstiges": 0.0
+    },
+    "S3": {
+     "accuracy": 0.8925925925925926,
+     "ci": [
+      0.8490566037735849,
+      0.9248554913294798
+     ],
+     "chf_accuracy": 0.893655837146723,
+     "sonstiges": 0.0
+    },
+    "S4": {
+     "accuracy": 0.8777777777777778,
+     "ci": [
+      0.8380566801619433,
+      0.9076923076923077
+     ],
+     "chf_accuracy": 0.8608936254313818,
+     "sonstiges": 0.022222222222222223
+    },
+    "S5": {
+     "accuracy": 0.9296296296296296,
+     "ci": [
+      0.8888888888888888,
+      0.9615384615384616
+     ],
+     "chf_accuracy": 0.9185885643918087,
+     "sonstiges": 0.0
+    }
+   },
+   "mcnemar": {
+    "S5 vs S1": [
+     22,
+     1,
+     5.7220458984375e-06
+    ],
+    "S3 vs S1": [
+     11,
+     0,
+     0.0009765625
+    ],
+    "S5 vs S3": [
+     11,
+     1,
+     0.00634765625
+    ]
+   },
+   "per_category": {
+    "S1": {
+     "Brot & Backwaren": {
+      "items": 30,
+      "recall": 0.9,
+      "predicted": {
+       "Brot & Backwaren": 27,
+       "Milchprodukte & Eier": 2,
+       "Süsswaren & Snacks": 1
+      }
+     },
+     "Fleisch & Fisch": {
+      "items": 36,
+      "recall": 1.0,
+      "predicted": {
+       "Fleisch & Fisch": 36
+      }
+     },
+     "Früchte & Gemüse": {
+      "items": 30,
+      "recall": 0.9666666666666667,
+      "predicted": {
+       "Früchte & Gemüse": 29,
+       "Milchprodukte & Eier": 1
+      }
+     },
+     "Getränke": {
+      "items": 14,
+      "recall": 1.0,
+      "predicted": {
+       "Getränke": 14
+      }
+     },
+     "Grundzutaten": {
+      "items": 23,
+      "recall": 0.8260869565217391,
+      "predicted": {
+       "Grundzutaten": 19,
+       "Sonstiges": 2,
+       "Früchte & Gemüse": 2
+      }
+     },
+     "Haushalt & Reinigung": {
+      "items": 10,
+      "recall": 0.5,
+      "predicted": {
+       "Sonstiges": 3,
+       "Haushalt & Reinigung": 5,
+       "Körperpflege & Gesundheit": 1,
+       "Grundzutaten": 1
+      }
+     },
+     "Haushaltswaren": {
+      "items": 9,
+      "recall": 0.7777777777777778,
+      "predicted": {
+       "Haushaltswaren": 7,
+       "Sonstiges": 2
+      }
+     },
+     "Körperpflege & Gesundheit": {
+      "items": 15,
+      "recall": 0.8,
+      "predicted": {
+       "Körperpflege & Gesundheit": 12,
+       "Getränke": 2,
+       "Grundzutaten": 1
+      }
+     },
+     "Milchprodukte & Eier": {
+      "items": 44,
+      "recall": 0.7954545454545454,
+      "predicted": {
+       "Milchprodukte & Eier": 35,
+       "Grundzutaten": 4,
+       "Sonstiges": 2,
+       "Getränke": 3
+      }
+     },
+     "Süsswaren & Snacks": {
+      "items": 30,
+      "recall": 0.8333333333333334,
+      "predicted": {
+       "Süsswaren & Snacks": 25,
+       "Früchte & Gemüse": 3,
+       "Grundzutaten": 1,
+       "Sonstiges": 1
+      }
+     },
+     "Teigwaren": {
+      "items": 10,
+      "recall": 0.8,
+      "predicted": {
+       "Teigwaren": 8,
+       "Sonstiges": 2
+      }
+     },
+     "Tiefkühl & Konserven": {
+      "items": 19,
+      "recall": 0.6842105263157895,
+      "predicted": {
+       "Tiefkühl & Konserven": 13,
+       "Früchte & Gemüse": 3,
+       "Grundzutaten": 2,
+       "Sonstiges": 1
+      }
+     }
+    },
+    "S5": {
+     "Brot & Backwaren": {
+      "items": 30,
+      "recall": 0.9333333333333333,
+      "predicted": {
+       "Brot & Backwaren": 28,
+       "Milchprodukte & Eier": 2
+      }
+     },
+     "Fleisch & Fisch": {
+      "items": 36,
+      "recall": 1.0,
+      "predicted": {
+       "Fleisch & Fisch": 36
+      }
+     },
+     "Früchte & Gemüse": {
+      "items": 30,
+      "recall": 1.0,
+      "predicted": {
+       "Früchte & Gemüse": 30
+      }
+     },
+     "Getränke": {
+      "items": 14,
+      "recall": 1.0,
+      "predicted": {
+       "Getränke": 14
+      }
+     },
+     "Grundzutaten": {
+      "items": 23,
+      "recall": 0.9565217391304348,
+      "predicted": {
+       "Grundzutaten": 22,
+       "Früchte & Gemüse": 1
+      }
+     },
+     "Haushalt & Reinigung": {
+      "items": 10,
+      "recall": 0.7,
+      "predicted": {
+       "Getränke": 1,
+       "Haushalt & Reinigung": 7,
+       "Körperpflege & Gesundheit": 2
+      }
+     },
+     "Haushaltswaren": {
+      "items": 9,
+      "recall": 1.0,
+      "predicted": {
+       "Haushaltswaren": 9
+      }
+     },
+     "Körperpflege & Gesundheit": {
+      "items": 15,
+      "recall": 1.0,
+      "predicted": {
+       "Körperpflege & Gesundheit": 15
+      }
+     },
+     "Milchprodukte & Eier": {
+      "items": 44,
+      "recall": 0.8409090909090909,
+      "predicted": {
+       "Milchprodukte & Eier": 37,
+       "Grundzutaten": 4,
+       "Getränke": 3
+      }
+     },
+     "Süsswaren & Snacks": {
+      "items": 30,
+      "recall": 0.9,
+      "predicted": {
+       "Süsswaren & Snacks": 27,
+       "Früchte & Gemüse": 2,
+       "Grundzutaten": 1
+      }
+     },
+     "Teigwaren": {
+      "items": 10,
+      "recall": 1.0,
+      "predicted": {
+       "Teigwaren": 10
+      }
+     },
+     "Tiefkühl & Konserven": {
+      "items": 19,
+      "recall": 0.8421052631578947,
+      "predicted": {
+       "Tiefkühl & Konserven": 16,
+       "Grundzutaten": 1,
+       "Früchte & Gemüse": 2
+      }
+     }
+    }
+   },
+   "cost_per_receipt": 0.00044072800000000004,
+   "slowest_call_s": 1.0577459335327148,
+   "versions": [
+    "liquid/d1.3-ultra-20261130"
+   ]
+  },
+  "liquid/d1.2": {
+   "t1": 0.65,
+   "t2": 0.85,
+   "scenarios": {
+    "S0": {
+     "accuracy": 0.16296296296296298,
+     "ci": [
+      0.12790697674418605,
+      0.19428571428571428
+     ],
+     "chf_accuracy": 0.16274685680405004,
+     "sonstiges": 0.0
+    },
+    "S1": {
+     "accuracy": 0.8518518518518519,
+     "ci": [
+      0.8128342245989305,
+      0.8836206896551724
+     ],
+     "chf_accuracy": 0.8014883621934719,
+     "sonstiges": 0.04814814814814815
+    },
+    "S2": {
+     "accuracy": 0.8481481481481481,
+     "ci": [
+      0.8107142857142857,
+      0.8870967741935484
+     ],
+     "chf_accuracy": 0.816235158185992,
+     "sonstiges": 0.011111111111111112
+    },
+    "S3": {
+     "accuracy": 0.8851851851851852,
+     "ci": [
+      0.84375,
+      0.9158878504672897
+     ],
+     "chf_accuracy": 0.8694832540249632,
+     "sonstiges": 0.003703703703703704
+    },
+    "S4": {
+     "accuracy": 0.8777777777777778,
+     "ci": [
+      0.8366666666666667,
+      0.9068627450980392
+     ],
+     "chf_accuracy": 0.8575489912887484,
+     "sonstiges": 0.022222222222222223
+    },
+    "S5": {
+     "accuracy": 0.9074074074074074,
+     "ci": [
+      0.8602150537634409,
+      0.9442896935933147
+     ],
+     "chf_accuracy": 0.8894294358210316,
+     "sonstiges": 0.003703703703703704
+    }
+   },
+   "mcnemar": {
+    "S5 vs S1": [
+     15,
+     0,
+     6.103515625e-05
+    ],
+    "S3 vs S1": [
+     9,
+     0,
+     0.00390625
+    ],
+    "S5 vs S3": [
+     6,
+     0,
+     0.03125
+    ]
+   },
+   "cost_per_receipt": 0.0002098704761904762,
+   "slowest_call_s": 0.802905797958374,
+   "versions": [
+    "liquid/d1.2-20261116"
+   ]
+  },
+  "liquid/d1.2-ultra": {
+   "t1": 0.6,
+   "t2": 0.8,
+   "scenarios": {
+    "S0": {
+     "accuracy": 0.16296296296296298,
+     "ci": [
+      0.12790697674418605,
+      0.19428571428571428
+     ],
+     "chf_accuracy": 0.16274685680405004,
+     "sonstiges": 0.0
+    },
+    "S1": {
+     "accuracy": 0.8518518518518519,
+     "ci": [
+      0.8128342245989305,
+      0.8836206896551724
+     ],
+     "chf_accuracy": 0.8014883621934719,
+     "sonstiges": 0.04814814814814815
+    },
+    "S2": {
+     "accuracy": 0.8740740740740741,
+     "ci": [
+      0.8339100346020761,
+      0.9057377049180327
+     ],
+     "chf_accuracy": 0.8707678975933837,
+     "sonstiges": 0.003703703703703704
+    },
+    "S3": {
+     "accuracy": 0.8851851851851852,
+     "ci": [
+      0.8434504792332268,
+      0.9173553719008265
+     ],
+     "chf_accuracy": 0.8786049835048725,
+     "sonstiges": 0.0
+    },
+    "S4": {
+     "accuracy": 0.8814814814814815,
+     "ci": [
+      0.84,
+      0.9137055837563451
+     ],
+     "chf_accuracy": 0.8696352828496283,
+     "sonstiges": 0.018518518518518517
+    },
+    "S5": {
+     "accuracy": 0.9148148148148149,
+     "ci": [
+      0.8682634730538922,
+      0.9513513513513514
+     ],
+     "chf_accuracy": 0.9013256913510802,
+     "sonstiges": 0.0
+    }
+   },
+   "mcnemar": {
+    "S5 vs S1": [
+     17,
+     0,
+     1.52587890625e-05
+    ],
+    "S3 vs S1": [
+     9,
+     0,
+     0.00390625
+    ],
+    "S5 vs S3": [
+     8,
+     0,
+     0.0078125
+    ]
+   },
+   "cost_per_receipt": 0.00044072800000000004,
+   "slowest_call_s": 0.8957870006561279,
+   "versions": [
+    "liquid/d1.2-ultra-20261116"
+   ]
+  },
+  "typesafe/jev-1.14": {
+   "t1": 0.65,
+   "t2": 0.7,
+   "scenarios": {
+    "S0": {
+     "accuracy": 0.16296296296296298,
+     "ci": [
+      0.12790697674418605,
+      0.19428571428571428
+     ],
+     "chf_accuracy": 0.16274685680405004,
+     "sonstiges": 0.0
+    },
+    "S1": {
+     "accuracy": 0.8518518518518519,
+     "ci": [
+      0.8128342245989305,
+      0.8836206896551724
+     ],
+     "chf_accuracy": 0.8014883621934719,
+     "sonstiges": 0.04814814814814815
+    },
+    "S2": {
+     "accuracy": 0.8296296296296296,
+     "ci": [
+      0.7737226277372263,
+      0.8790035587188612
+     ],
+     "chf_accuracy": 0.8274396825638141,
+     "sonstiges": 0.0
+    },
+    "S3": {
+     "accuracy": 0.8814814814814815,
+     "ci": [
+      0.8388278388278388,
+      0.9140625
+     ],
+     "chf_accuracy": 0.8769326664335558,
+     "sonstiges": 0.0
+    },
+    "S4": {
+     "accuracy": 0.8814814814814815,
+     "ci": [
+      0.8388278388278388,
+      0.9140625
+     ],
+     "chf_accuracy": 0.8769326664335558,
+     "sonstiges": 0.018518518518518517
+    },
+    "S5": {
+     "accuracy": 0.9111111111111111,
+     "ci": [
+      0.84688995215311,
+      0.956953642384106
+     ],
+     "chf_accuracy": 0.907216808306855,
+     "sonstiges": 0.0
+    }
+   },
+   "mcnemar": {
+    "S5 vs S1": [
+     19,
+     3,
+     0.0008554458618164062
+    ],
+    "S3 vs S1": [
+     8,
+     0,
+     0.0078125
+    ],
+    "S5 vs S3": [
+     11,
+     3,
+     0.057373046875
+    ]
+   },
+   "cost_per_receipt": 0.00054555,
+   "slowest_call_s": 0.6724989414215088,
+   "versions": [
+    "typesafe/jev-1.14-20261014"
+   ]
+  },
+  "cloudflare/clef-flash": {
+   "t1": 0.5,
+   "t2": 0.8,
+   "scenarios": {
+    "S0": {
+     "accuracy": 0.16296296296296298,
+     "ci": [
+      0.12790697674418605,
+      0.19428571428571428
+     ],
+     "chf_accuracy": 0.16274685680405004,
+     "sonstiges": 0.0
+    },
+    "S1": {
+     "accuracy": 0.8518518518518519,
+     "ci": [
+      0.8128342245989305,
+      0.8836206896551724
+     ],
+     "chf_accuracy": 0.8014883621934719,
+     "sonstiges": 0.04814814814814815
+    },
+    "S2": {
+     "accuracy": 0.7592592592592593,
+     "ci": [
+      0.7128378378378378,
+      0.8108108108108109
+     ],
+     "chf_accuracy": 0.7680724265320705,
+     "sonstiges": 0.007407407407407408
+    },
+    "S3": {
+     "accuracy": 0.8777777777777778,
+     "ci": [
+      0.835,
+      0.9087837837837838
+     ],
+     "chf_accuracy": 0.8668227495933228,
+     "sonstiges": 0.003703703703703704
+    },
+    "S4": {
+     "accuracy": 0.8740740740740741,
+     "ci": [
+      0.8327645051194539,
+      0.9035532994923858
+     ],
+     "chf_accuracy": 0.8565608039284248,
+     "sonstiges": 0.025925925925925925
+    },
+    "S5": {
+     "accuracy": 0.9,
+     "ci": [
+      0.8528138528138528,
+      0.9357429718875502
+     ],
+     "chf_accuracy": 0.8862064247381304,
+     "sonstiges": 0.003703703703703704
+    }
+   },
+   "mcnemar": {
+    "S5 vs S1": [
+     13,
+     0,
+     0.000244140625
+    ],
+    "S3 vs S1": [
+     7,
+     0,
+     0.015625
+    ],
+    "S5 vs S3": [
+     6,
+     0,
+     0.03125
+    ]
+   },
+   "cost_per_receipt": 0.00030295590476190476,
+   "slowest_call_s": 1.534749984741211,
+   "versions": [
+    "cloudflare/clef-flash"
+   ]
+  }
+ }
+}
