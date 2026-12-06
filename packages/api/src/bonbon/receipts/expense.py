@@ -22,6 +22,8 @@ _AMOUNT = re.compile(r"^(-)?(\d+)(?:[.,](\d{1,2}))?(-)?$")
 # 17.11.2026, 17.11.26, 17/11/2026, possibly followed by a time.
 _DAY_FIRST = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
 _ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+# The VAT code Aldi, Lidl and Müller print after an amount: "8.34 A", "9.50a", "2.15 0".
+_VAT_CODE = re.compile(r"(?<=\d)\s*[A-Za-z]$|(?<=\d)\s+\d$")
 # "2 x 0.69" printed below an item; Textract often leaves QUANTITY out for it.
 _TIMES = re.compile(r"\b(\d{1,3})\s*[xX]\s*(\d+[.,]\d{2})\b")
 # Rows that repeat a sum instead of naming an item: "Total", "Zwischensumme", Lidl's
@@ -80,6 +82,7 @@ def parse_expense(result: dict[str, Any]) -> ExtractedReceipt:
 
 def parse_rappen(text: str) -> int | None:
     """An amount in CHF as printed on a receipt, in Rappen; None if it isn't one."""
+    text = _VAT_CODE.sub("", text.strip())
     cleaned = re.sub(r"\s|'|CHF|Fr\.", "", text, flags=re.IGNORECASE)
     match = _AMOUNT.match(cleaned)
     if not match:

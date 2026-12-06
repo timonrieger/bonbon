@@ -2,7 +2,12 @@
 
 Question: how well does Bonbon file receipt items into its 13 categories with keyword rules alone, with a decision model alone, and with the combinations below? Written and committed **before anyone has seen the test set**. Any change after that gets a new version of this file, and its numbers are reported as «after seeing the test set».
 
-Version 1, 2026-12-06.
+Version 2, 2026-12-06.
+
+| Version | Change | Seen of the test set at that point |
+|---|---|---|
+| 1 | First version (`1a9bb61`) | Nothing |
+| 2 | Duplicates are also found by total alone when one receipt has no date. `parse_rappen()` now reads amounts followed by a VAT code («8.34 A», «9.50a»); without that, Aldi, Lidl and Müller receipts lost every item, in production as well. Both change which rows are items, not how they're categorized | Store, date, total and item names from Textract, while building the set; no labels, no predictions |
 
 ## Data
 

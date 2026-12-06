@@ -79,6 +79,13 @@ def test_real_migros_receipt() -> None:
         ("1.5", 150),
         ("-1.20", -120),
         ("20.00-", -2000),
+        # Aldi, Lidl and Müller print a VAT code after the amount (#84 follow-up).
+        ("8.34 A", 834),
+        ("0.39 B", 39),
+        ("9.50a", 950),
+        ("2.15 0", 215),
+        ("-0.50 A", -50),
+        ("12.50 CHF", 1250),
         ("", None),
         ("abc", None),
         ("12.345", None),
