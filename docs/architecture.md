@@ -90,7 +90,7 @@ PostgreSQL on RDS, database `bonbon`, schema in [`packages/api/src/bonbon/migrat
 | `memberships` | (`household_id`, `user_id`) | role `owner`/`member`; at most one owner per household; a user with memberships can't be deleted |
 | `invite_codes` | `code_hash` | household, `expires_at` (48 h), `used_at`; only the hash of the code is stored |
 | `join_attempts` | `id` | failed joins per user, for the rate limit |
-| `receipts` | `id` uuid | uploaded_by, status `uploaded`/`done`/`failed`/`duplicate`, file_hash, store, purchase_date, total_rappen, created_at, processed_at; `file_hash` unique per household except for duplicates and failed receipts. The S3 key is derived from household and receipt id; the raw Textract result stays in S3 |
+| `receipts` | `id` uuid | uploaded_by, status `uploaded`/`done`/`failed`/`duplicate`, content_type (as uploaded; empty before 2026-12-06), file_hash, store, purchase_date, total_rappen, created_at, processed_at; `file_hash` unique per household except for duplicates and failed receipts. The S3 key is derived from household and receipt id; the raw Textract result stays in S3 |
 | `receipt_items` | (`receipt_id`, `position`) | name, quantity, unit and line amount, category (required) |
 | `categories`, `category_rules` | `id` | fixed category list and keyword rules, seeded by migrations; `Sonstiges` for items no rule matches and the decision model can't place |
 | `schema_migrations` | `version` | applied migration files |

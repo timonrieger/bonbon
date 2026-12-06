@@ -72,6 +72,8 @@ class ReceiptItem(BaseModel):
 class ReceiptDetail(ReceiptSummary):
     # Presigned GET URL for the original photo or PDF, valid for a few minutes.
     image_url: str
+    # Type of the original, as uploaded. None for receipts uploaded before 2026-12-06 (#78).
+    content_type: UploadContentType | None
     items: list[ReceiptItem]
 
 

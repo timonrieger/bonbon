@@ -482,10 +482,10 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
               </CardHeader>
               <CardContent className="min-w-0">
                 <ReceiptOriginal
-                  householdId={householdId}
-                  receiptId={receiptId}
                   revision={originalRevision}
                   url={data.image_url}
+                  contentType={data.content_type}
+                  fresh={receipt.isFetchedAfterMount}
                   processing={processing}
                   renewing={renewing}
                   onRenew={() => {

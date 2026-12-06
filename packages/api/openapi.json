@@ -1714,6 +1714,22 @@
             "type": "string",
             "title": "Image Url"
           },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "application/pdf"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type"
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/ReceiptItem"
@@ -1733,6 +1749,7 @@
           "created_at",
           "possible_duplicate",
           "image_url",
+          "content_type",
           "items"
         ],
         "title": "ReceiptDetail"

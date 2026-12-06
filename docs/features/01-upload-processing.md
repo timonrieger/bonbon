@@ -50,8 +50,9 @@ The core of the architecture: the upload ends in S3, everything after runs async
 The browser reads the page count with Mozilla's `pdfjs-dist` before it creates a
 receipt. pdf.js is loaded only when a PDF is selected and parses in its own
 worker. The browser rejects empty, oversized, encrypted, multi-page and
-unreadable files. Missing and generic MIME types are accepted for a `.pdf`
-file. Parsing is cancelled when the selection changes or the session ends.
+unreadable files. The browser-reported MIME type of a `.pdf` file isn't checked
+(systems report `application/x-pdf`, a generic type or none, #78): pdf.js reading
+exactly one page is the check. Parsing is cancelled when the selection changes or the session ends.
 pdf.js tolerates damaged files and trusts the page tree's `/Count`, so this is a
 best-effort check, not a conformance or safety check. A PDF that gets through
 and that Textract rejects ends up `failed` through the existing worker
@@ -59,13 +60,17 @@ handling.
 
 PDFs are uploaded unchanged as `application/pdf`, without image compression,
 conversion, or page splitting. Unsupported documents reaching Textract use the
-existing failure handling. The receipt detail classifies the original through
-the S3 response's Content-Type using a bounded presigned GET. PDFs use the
-browser's native viewer, with a new-tab link and authorized renewal. JPG/PNG
-retain their image preview when the MIME request fails on the network. An HTTP
-error (an expired URL) shows the fallback instead, and every new presigned URL
-is classified again. Renewal resets the preview while keeping the keyboard
-control mounted.
+existing failure handling. The receipt stores the type it was uploaded with
+(`content_type`, migration 0011; the upload URL signs exactly that type), and
+`ReceiptDetail` returns it, so the detail page picks the preview without
+requesting the file first (#78). PDFs use the browser's native viewer, with a
+new-tab link and authorized renewal; the viewer opens only on a URL fetched
+since the page opened, because a cached one may have expired and the viewer
+would show S3's error page. JPG/PNG show an image that falls back to «Die
+Vorschau ist nicht verfügbar.» when it doesn't load. Receipts uploaded before
+2026-12-06 have no stored type and are shown as images. Any https URL gets a
+preview and the «Original öffnen» link. Renewal resets the preview while keeping
+the keyboard control mounted.
 
 ### Backend / infrastructure — @timonrieger, @Dam-Mil
 
@@ -118,6 +123,11 @@ control mounted.
   - A single-page PDF reaches «Verarbeitet» and shows in the preview with «PDF öffnen». A two-page PDF is rejected with «Das PDF darf nur eine Seite enthalten.» and «Hochladen» stays disabled. PDF uploads only worked after #80.
   - The PDF preview still loads after the presigned URL expired (more than 5 minutes).
   - Uploading the same file again ends as «Duplikat».
+- On 2026-12-06 (#78), the real app in headless Chrome against `bonbon-dev`, with a throwaway account deleted afterwards:
+  - A single-page `.pdf` reported by the browser as `application/x-pdf` was accepted, uploaded and processed; `getReceipt` returned `content_type: application/pdf`, and the detail page showed the PDF viewer and «PDF öffnen».
+  - A JPEG returned `image/jpeg` and showed a loaded image and «Original öffnen».
+  - Back on the PDF after its URL had expired (5 min 10 s), the viewer opened only with a freshly signed URL, never the expired one.
+  - Not covered: a receipt without a stored type (none left on dev; it takes the image path, like the JPEG), Firefox and Safari.
   - A non-receipt image ends as «Verarbeitet» with nothing extracted, not as «Fehlgeschlagen» (#84), so the `failed` path couldn't be tested from the UI.
   - Both DLQs stayed empty, the alarm `OK`, and no Lambda logged an error.
 - On 2026-12-05, a scripted run through the API (`mise run stack:smoke`) on `bonbon-dev` and then on `bonbon-prod` (commit `e223486`, real Textract) verified that a JPG reaches «Verarbeitet» in about 8 s with store, date, total and all items, that the image link works, and that the same file again ends as «Duplikat». All three DLQs were empty and their alarms `OK`.

@@ -42,7 +42,7 @@ def create_receipt(household_id: str, body: CreateReceiptRequest) -> ReceiptUplo
     """
     user_id = current_user_id(router)
     require_membership(household_id, user_id)
-    receipt_id = repo.create(household_id, uploaded_by=user_id)
+    receipt_id = repo.create(household_id, uploaded_by=user_id, content_type=body.content_type)
     url, headers = storage.presigned_upload(
         storage.receipt_key(household_id, receipt_id),
         content_type=body.content_type,
@@ -121,8 +121,10 @@ def list_categories() -> CategoryList:
 
 
 def _detail(household_id: str, receipt_id: str) -> ReceiptDetail:
-    summary, items = repo.get(household_id, receipt_id)
+    summary, content_type, items = repo.get(household_id, receipt_id)
     image_url = storage.presigned_download(
         storage.receipt_key(household_id, summary.id), expires_in=IMAGE_URL_EXPIRES_IN
     )
-    return ReceiptDetail(**summary.model_dump(), image_url=image_url, items=items)
+    return ReceiptDetail(
+        **summary.model_dump(), image_url=image_url, content_type=content_type, items=items
+    )

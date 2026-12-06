@@ -86,6 +86,7 @@ export type ReceiptDetail = {
     created_at: string;
     possible_duplicate: boolean;
     image_url: string;
+    content_type: ("image/jpeg" | "image/png" | "application/pdf") | null;
     items: ReceiptItem[];
 };
 export type ItemCorrection = {

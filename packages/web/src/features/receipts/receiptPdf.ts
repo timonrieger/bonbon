@@ -33,13 +33,9 @@ async function countPages(file: File, signal: AbortSignal): Promise<number> {
 
 export async function validateReceiptPdf(file: File, signal: AbortSignal): Promise<void> {
   signal.throwIfAborted();
-  if (
-    file.type &&
-    file.type !== ContentType.ApplicationPdf &&
-    file.type !== 'application/octet-stream'
-  ) {
-    throw new Error('Dateityp und PDF-Dateiendung passen nicht zusammen.');
-  }
+  // No check of file.type: systems report .pdf files as application/x-pdf, octet-stream or
+  // nothing (#78). pdf.js reading exactly one page is the check; the upload is always sent as
+  // application/pdf.
   if (!file.size) throw new Error('Die PDF-Datei ist leer.');
   if (file.size > MAX_UPLOAD_BYTES) {
     throw new Error(

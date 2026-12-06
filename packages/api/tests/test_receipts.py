@@ -147,6 +147,23 @@ def test_detail_has_items_and_image_url(database: pg.Database, household_id: str
     assert "X-Amz-Signature" in parse_qs(url.query)
 
 
+@pytest.mark.parametrize("content_type", ["application/pdf", "image/png"])
+def test_detail_has_the_uploaded_content_type(household_id: str, content_type: str) -> None:
+    _, created = upload(household_id, content_type=content_type)
+    receipt_id = created["receipt_id"]
+    status, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
+    assert status == 200
+    assert body["content_type"] == content_type
+
+
+def test_receipt_uploaded_before_content_type_was_stored_has_none(
+    database: pg.Database, household_id: str
+) -> None:
+    receipt_id = add_receipt(database, household_id)
+    _, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
+    assert body["content_type"] is None
+
+
 @pytest.mark.parametrize("receipt_id", [RECEIPT_ID, "not-a-uuid"])
 def test_detail_of_unknown_receipt_is_404(household_id: str, receipt_id: str) -> None:
     status, _ = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")

@@ -8,7 +8,13 @@ from pg8000.native import Connection
 from bonbon import db
 from bonbon.receipts.categories import DEFAULT_CATEGORY, categorize
 from bonbon.receipts.expense import ExtractedReceipt
-from bonbon.receipts.models import ReceiptCorrection, ReceiptItem, ReceiptSummary, month_bounds
+from bonbon.receipts.models import (
+    ReceiptCorrection,
+    ReceiptItem,
+    ReceiptSummary,
+    UploadContentType,
+    month_bounds,
+)
 from bonbon.receipts.suggestions import Suggestion, choose
 
 # What the database worker did with a receipt: its new status, 'unchanged' if it had left
@@ -28,24 +34,26 @@ ABANDONED = "r.status = 'uploaded' AND r.created_at < now() - interval '30 minut
 
 # The last column is possible_duplicate: same store, date and total as another done receipt of
 # the household (see ReceiptSummary). Receipts missing one of the three are never flagged.
-SUMMARY = (
+_SUMMARY_COLUMNS = (
     "SELECT r.id, r.status, r.store, r.purchase_date, r.total_rappen, u.display_name,"
     " r.created_at,"
     " (r.status = 'done' AND EXISTS ("
     "   SELECT 1 FROM receipts o WHERE o.household_id = r.household_id AND o.id <> r.id"
     "   AND o.status = 'done' AND o.store = r.store AND o.purchase_date = r.purchase_date"
     "   AND o.total_rappen = r.total_rappen))"
-    " FROM receipts r LEFT JOIN users u ON u.user_id = r.uploaded_by"
 )
+_SUMMARY_FROM = " FROM receipts r LEFT JOIN users u ON u.user_id = r.uploaded_by"
+SUMMARY = _SUMMARY_COLUMNS + _SUMMARY_FROM
 
 
-def create(household_id: str, uploaded_by: str) -> str:
+def create(household_id: str, uploaded_by: str, content_type: UploadContentType) -> str:
     """Add a receipt in status 'uploaded' and return its id; the file follows via S3."""
     [[receipt_id]] = db.execute(
-        "INSERT INTO receipts (household_id, uploaded_by) VALUES (:household_id, :uploaded_by)"
-        " RETURNING id",
+        "INSERT INTO receipts (household_id, uploaded_by, content_type)"
+        " VALUES (:household_id, :uploaded_by, :content_type) RETURNING id",
         household_id=UUID(household_id),
         uploaded_by=uploaded_by,
+        content_type=content_type,
     )
     return str(receipt_id)
 
@@ -61,14 +69,19 @@ def list_for_household(household_id: str, month: str | None) -> list[ReceiptSumm
     return [_summary(*row) for row in db.query(sql, **params)]
 
 
-def get(household_id: str, receipt_id: str) -> tuple[ReceiptSummary, list[ReceiptItem]]:
-    """The receipt with its items; 404 if it doesn't exist in this household."""
+def get(
+    household_id: str, receipt_id: str
+) -> tuple[ReceiptSummary, UploadContentType | None, list[ReceiptItem]]:
+    """The receipt, the type of its original and its items; 404 if not in this household."""
     try:
         parsed = UUID(receipt_id)
     except ValueError:
         raise NotFoundError("Receipt not found") from None
     rows = db.query(
-        SUMMARY + " WHERE r.id = :receipt_id AND r.household_id = :household_id",
+        _SUMMARY_COLUMNS
+        + ", r.content_type"
+        + _SUMMARY_FROM
+        + " WHERE r.id = :receipt_id AND r.household_id = :household_id",
         receipt_id=parsed,
         household_id=UUID(household_id),
     )
@@ -80,17 +93,22 @@ def get(household_id: str, receipt_id: str) -> tuple[ReceiptSummary, list[Receip
         " WHERE i.receipt_id = :receipt_id ORDER BY i.position",
         receipt_id=parsed,
     )
-    return _summary(*rows[0]), [
-        ReceiptItem(
-            position=position,
-            name=name,
-            quantity=quantity,
-            unit_price_rappen=unit_price,
-            amount_rappen=amount,
-            category=category,
-        )
-        for position, name, quantity, unit_price, amount, category in items
-    ]
+    *summary, content_type = rows[0]
+    return (
+        _summary(*summary),
+        content_type,
+        [
+            ReceiptItem(
+                position=position,
+                name=name,
+                quantity=quantity,
+                unit_price_rappen=unit_price,
+                amount_rappen=amount,
+                category=category,
+            )
+            for position, name, quantity, unit_price, amount, category in items
+        ],
+    )
 
 
 def correct(household_id: str, receipt_id: str, correction: ReceiptCorrection) -> None:
