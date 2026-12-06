@@ -8,7 +8,7 @@ Version 3, 2026-12-06.
 |---|---|---|
 | 1 | First version (`1a9bb61`) | Nothing |
 | 2 | Duplicates are also found by total alone when one receipt has no date. `parse_rappen()` now reads amounts followed by a VAT code («8.34 A», «9.50a»); without that, Aldi, Lidl and Müller receipts lost every item, in production as well. Both change which rows are items, not how they're categorized | Store, date, total and item names from Textract, while building the set; no labels, no predictions |
-| 3 | Both labellers labelled every test row, so agreement covers all 127 rows instead of a sample. Disagreements were settled by Timon, who didn't label the test set, along the label rules. New label rule for rows where Textract paired a name with a neighbouring row's amount (receipt 21): the name decides. Code and data moved into the repo | The two labellers' labels; no predictions |
+| 3 | Both labellers labelled every test row, so agreement covers all 127 rows instead of a sample. Disagreements were settled by @timonrieger, who didn't label the test set, along the label rules. New label rule for rows where Textract paired a name with a neighbouring row's amount (receipt 21): the name decides. Code and data moved into the repo | The two labellers' labels; no predictions |
 
 ## Data
 

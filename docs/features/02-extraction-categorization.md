@@ -9,7 +9,7 @@
 - [x] Every item gets a category from the keyword rule table; no match → "Sonstiges" (rules + `categorize()` in #42; called by the database worker #38)
 - [x] Manual correction of store, purchase date, total, items, prices and categories
 - [x] Corrections only update the database; nothing is trained
-- [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reaches **85.2 %** against the labels reviewed for the [benchmark](../benchmark/protocol.md), short of the 90 % target and measured on the receipts the rules were tuned on, see Recognition quality
+- [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reaches **85.2 %** against the labels reviewed for the [benchmark](../benchmark/protocol.md), measured on the receipts the rules were tuned on. On 21 unseen receipts it's **56.9 %**; a decision model gets 81–83 % ([benchmark results](../benchmark/results.md))
 
 
 ## Implementation status
@@ -91,8 +91,9 @@ three rows were measured on 19 of them, before `textract_migros` and `medien` re
 Per store, reviewed labels: Aldi 100 %, Coop 88.5 %, LANDI 100 %, Lidl 80 %, Migros 84.8 %. The review settled 30 labels that contradicted each other or the rules (the same product filed under two categories, soups under Grundzutaten, tins under Früchte & Gemüse); the rules had been tuned partly to those labels. Textract
 reads date and total on all 21 receipts, and the store on 18 (13 before #84 took the chain name over the branch; the other three have no vendor field at all).
 
-**This is a training-set score.** The keyword rules were tuned on these same receipts, so on new
-receipts the rate will be lower. An honest figure needs receipts the rules have never seen. The
+**This is a training-set score.** The keyword rules were tuned on these same receipts. On 21
+receipts they had never seen, they file 56.9 % of items correctly and leave 39 % in Sonstiges
+([benchmark results](../benchmark/results.md)). The
 remaining errors are either OCR misreads (a read-rate problem, not categorisation) or cases that
 can only be fixed with a brand-specific exception, which we avoid (see below).
 
