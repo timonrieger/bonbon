@@ -2,6 +2,17 @@
 
 Only the infra owner (@timonrieger) deploys prod, by hand, from `main`. GitHub Actions doesn't deploy ([decisions/0009](../decisions/0009-manual-deploys.md)).
 
+## Once per AWS account
+
+Store the OpenRouter key for the category suggestions ([decisions/0011](../decisions/0011-decision-model-for-categories.md)) as a SecureString. Dev and prod in the same account share it; a dev stack without it files items by keywords only.
+
+```sh
+aws ssm put-parameter --name /bonbon/openrouter-api-key --type SecureString \
+  --value "$(grep '^OPENROUTER_API_KEY=' .openrouter | cut -d= -f2-)"
+```
+
+Give the key a spending limit on OpenRouter (the proposal asks for a strict cost limit).
+
 ## Every deploy
 
 1. Start the Learner Lab and save fresh credentials, as in [setup.md, step 3](setup.md#3-connect-your-learner-lab-account). The keys stop working when the lab session ends (about 4 hours), so do this each session.

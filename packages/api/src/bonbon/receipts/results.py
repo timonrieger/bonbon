@@ -10,6 +10,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, TypeAdapter
 
+from bonbon.receipts.suggestions import Suggestion
+
 
 class ExtractedResult(BaseModel):
     """Textract read the file; the raw AnalyzeExpense JSON is in S3."""
@@ -21,6 +23,9 @@ class ExtractedResult(BaseModel):
     result_key: str = Field(pattern=r"^textract-results/")
     # SHA-256 of the original file, lowercase hex. Same hash in the household → 'duplicate'.
     file_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    # The decision model's category per parsed item, in item order; None where it gave none.
+    # Empty when the model wasn't asked or failed: the items are filed by the keywords alone.
+    suggestions: list[Suggestion | None] = []
 
 
 class FailedResult(BaseModel):

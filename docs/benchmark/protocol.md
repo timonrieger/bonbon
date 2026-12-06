@@ -8,7 +8,7 @@ Version 3, 2026-12-06.
 |---|---|---|
 | 1 | First version (`1a9bb61`) | Nothing |
 | 2 | Duplicates are also found by total alone when one receipt has no date. `parse_rappen()` now reads amounts followed by a VAT code («8.34 A», «9.50a»); without that, Aldi, Lidl and Müller receipts lost every item, in production as well. Both change which rows are items, not how they're categorized | Store, date, total and item names from Textract, while building the set; no labels, no predictions |
-| 3 | Both labellers labelled every test row, so agreement covers all 127 rows instead of a sample. Disagreements were settled by @timonrieger, who didn't label the test set, along the label rules. New label rule for rows where Textract paired a name with a neighbouring row's amount (receipt 21): the name decides. Code and data moved into the repo | The two labellers' labels; no predictions |
+| 3 | Both labellers labelled every test row, so agreement covers all 127 rows instead of a sample. Disagreements were settled along the label rules by the first labeller (@timonrieger), as version 1 planned. New label rule for rows where Textract paired a name with a neighbouring row's amount (receipt 21): the name decides. Code and data moved into the repo | The two labellers' labels; no predictions |
 
 ## Data
 
@@ -23,7 +23,7 @@ Nothing is trained: the keyword rules are hand-written, the decision models are 
 
 **Unit.** One item is one row as `parse_expense()` stores it (after the #84 fixes), named as Textract read it. That's what the categorization sees in production.
 
-**Labels.** Every test item is labelled by a person following the [label rules](label-rules.md), with the receipt photo at hand and **without** seeing any prediction. A second person labels the same items on their own; the agreement (Cohen's κ and the share of identical labels) is reported, and disagreements are settled by a third person along the rules (`labellers.csv` holds both, `labels.csv` the settled labels). Items labelled «kein Artikel» or «unklar» are left out of the accuracy and reported as counts.
+**Labels.** Every test item is labelled by a person following the [label rules](label-rules.md), with the receipt photo at hand and **without** seeing any prediction. A second person labels the same items on their own; the agreement (Cohen's κ and the share of identical labels) is reported, and disagreements are settled by the first labeller along the rules (`labellers.csv` holds both, `labels.csv` the settled labels). Items labelled «kein Artikel» or «unklar» are left out of the accuracy and reported as counts.
 
 ## Scenarios
 

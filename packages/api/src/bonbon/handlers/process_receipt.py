@@ -2,7 +2,8 @@
 
 First stage of the worker split (ADR 0007), runs OUTSIDE the VPC so it can reach Textract and
 S3. For each uploaded file it calls AnalyzeExpense, stores the raw JSON in S3 under
-textract-results/ and sends an ExtractedResult to the results queue. The database worker
+textract-results/, asks the decision model for a category per item (ADR 0011, best effort) and
+sends an ExtractedResult to the results queue. The database worker
 (ProcessResultFunction, inside the VPC) consumes it, categorizes the items, writes the receipt
 to PostgreSQL and removes the status=pending tag (#38).
 
@@ -34,8 +35,10 @@ from aws_lambda_powertools.utilities.typing import LambdaContext
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from bonbon.receipts import storage
+from bonbon.receipts import storage, suggestions
+from bonbon.receipts.expense import parse_expense
 from bonbon.receipts.results import ExtractedResult, FailedResult
+from bonbon.receipts.suggestions import Suggestion
 
 logger = Logger()
 # raise_on_entire_batch_failure=False: with BatchSize 1 a single transient error is the whole
@@ -66,6 +69,47 @@ def _textract():
 @cache
 def _sqs():
     return boto3.client("sqs", config=_CLIENT_CONFIG)
+
+
+@cache
+def _ssm():
+    return boto3.client("ssm", config=_CLIENT_CONFIG)
+
+
+# The OpenRouter key, read once per container. Only a definite answer is kept: a key, or "" when
+# the stack names no parameter or the parameter doesn't exist (a dev stack without the key).
+_key: str | None = None
+
+
+def _openrouter_key() -> str:
+    global _key  # noqa: PLW0603
+    if _key is None:
+        name = os.environ.get("OPENROUTER_KEY_PARAMETER", "")
+        try:
+            _key = (
+                _ssm().get_parameter(Name=name, WithDecryption=True)["Parameter"]["Value"]
+                if name
+                else ""
+            )
+        except ClientError as exc:
+            if exc.response["Error"]["Code"] != "ParameterNotFound":
+                raise
+            _key = ""
+    return _key
+
+
+def _suggest(result: dict) -> list[Suggestion | None]:
+    """The decision model's categories for the items Textract read; [] if it can't be asked."""
+    try:
+        receipt = parse_expense(result)
+        key = _openrouter_key() if receipt.items else ""
+        if not key:
+            return []
+        return suggestions.suggest(key, receipt.store, [item.name for item in receipt.items])
+    except Exception:
+        # The keywords still file every item: never fail a receipt over its suggestions.
+        logger.exception("Could not get category suggestions")
+        return []
 
 
 def _max_receive_count() -> int:
@@ -103,6 +147,7 @@ def process_record(record: SQSRecord) -> None:
                     receipt_id=receipt_id,
                     result_key=result_key,
                     file_hash=hashlib.sha256(image).hexdigest(),
+                    suggestions=_suggest(result),
                 )
             )
             logger.info(

@@ -653,6 +653,10 @@ Resources:
           # Same value as the queue's maxReceiveCount, so the last-attempt failure message is
           # sent on the delivery that SQS would otherwise drop to the DLQ.
           MAX_RECEIVE_COUNT: !FindInMap [Worker, Receipts, MaxReceiveCount]
+          # SecureString with the OpenRouter key for the category suggestions (ADR 0011),
+          # created by hand once per account (guides/deploy.md). The worker reads it at run time,
+          # so the key never passes through CloudFormation. Missing: keywords only.
+          OPENROUTER_KEY_PARAMETER: /bonbon/openrouter-api-key
       Events:
         ReceiptUploaded:
           Type: SQS

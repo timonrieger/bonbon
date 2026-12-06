@@ -69,7 +69,11 @@ def _finish(message: ExtractedResult | FailedResult) -> None:
             outcome = repo.finish_failed(message.household_id, message.receipt_id)
         else:
             outcome = repo.finish_extracted(
-                message.household_id, message.receipt_id, message.file_hash, receipt
+                message.household_id,
+                message.receipt_id,
+                message.file_hash,
+                receipt,
+                message.suggestions,
             )
         logger.info(
             "Receipt processed",
@@ -77,6 +81,7 @@ def _finish(message: ExtractedResult | FailedResult) -> None:
                 "outcome": outcome,
                 "empty": receipt.is_empty,
                 "items": len(receipt.items),
+                "suggestions": sum(s is not None for s in message.suggestions),
                 "household_id": household_id,
                 "receipt_id": receipt_id,
             },

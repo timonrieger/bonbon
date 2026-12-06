@@ -20,7 +20,7 @@ Two people labelled all 127 test rows on their own, from the [label rules](label
 | All rows | 127 | 72.4 % | 0.69 |
 | Rows both labelled as a product | 115 | 77.4 % | 0.75 |
 
-The 35 disagreements were settled along the rules. Against the settled labels, each labeller scores 86.2 %. That's the practical ceiling: a single careful human.
+The 35 disagreements were settled along the rules by the first labeller. Against the settled labels, each labeller scores 86.2 % (the first one wasn't favoured: both lost 17 rows). That's the practical ceiling: a single careful human.
 
 ## Primary model (`liquid/d1.3-ultra`), test set
 

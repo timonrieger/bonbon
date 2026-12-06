@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 from uuid import uuid4
@@ -8,7 +9,9 @@ from uuid import uuid4
 import boto3
 import pytest
 from bonbon.handlers import process_receipt
+from bonbon.receipts.expense import parse_expense
 from bonbon.receipts.storage import receipt_key, result_key
+from bonbon.receipts.suggestions import Suggestion
 from botocore.exceptions import ClientError
 from conftest import LambdaContext
 
@@ -24,6 +27,8 @@ def worker_env(monkeypatch: pytest.MonkeyPatch) -> None:
     # Reset the cached boto3 clients so each test gets ones bound to the moto mock.
     process_receipt._textract.cache_clear()
     process_receipt._sqs.cache_clear()
+    process_receipt._ssm.cache_clear()
+    process_receipt._key = None
 
 
 def s3_event(key: str) -> dict:
@@ -103,7 +108,68 @@ def test_extracts_and_sends_result() -> None:
         "receipt_id": RECEIPT,
         "result_key": out_key,
         "file_hash": hashlib.sha256(image).hexdigest(),
+        "suggestions": [],
     }
+
+
+MIGROS = json.loads((Path(__file__).parent / "data" / "textract_migros.json").read_text())
+KEY_PARAMETER = "/bonbon/openrouter-api-key"
+
+
+def extract_with_model(monkeypatch: pytest.MonkeyPatch, suggest: Any, *, key: str | None) -> dict:
+    """Run the worker on the Migros receipt; return the message it sent."""
+    monkeypatch.setenv("OPENROUTER_KEY_PARAMETER", KEY_PARAMETER)
+    if key is not None:
+        boto3.client("ssm", region_name="us-east-1").put_parameter(
+            Name=KEY_PARAMETER, Value=key, Type="SecureString"
+        )
+    s3_key = receipt_key(HOUSEHOLD, RECEIPT)
+    _, queue_url = seed_bucket_and_queue(b"receipt-bytes", s3_key)
+    with (
+        patch.object(process_receipt, "_textract") as textract,
+        patch.object(process_receipt.suggestions, "suggest", suggest),
+        patch.dict(os.environ, {"RESULTS_QUEUE_URL": queue_url}),
+    ):
+        textract.return_value.analyze_expense.return_value = MIGROS
+        assert invoke(s3_event(s3_key)) == {"batchItemFailures": []}
+    return read_one_message(queue_url)
+
+
+def test_sends_the_model_suggestions_along(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked = []
+
+    def suggest(key: str, store: str | None, names: list[str]) -> list:
+        asked.append((key, store, names))
+        return [Suggestion(name=names[0], category="Getränke", probability=0.7)] + [None] * (
+            len(names) - 1
+        )
+
+    message = extract_with_model(monkeypatch, suggest, key="sk-test")
+
+    [(key, store, names)] = asked
+    assert key == "sk-test"
+    assert store == "Migros"
+    assert names == [item.name for item in parse_expense(MIGROS).items]
+    assert message["suggestions"][0] == {
+        "name": names[0],
+        "category": "Getränke",
+        "probability": 0.7,
+    }
+    assert message["suggestions"][1:] == [None] * (len(names) - 1)
+
+
+def test_without_a_key_the_model_is_not_asked(monkeypatch: pytest.MonkeyPatch) -> None:
+    def suggest(*args: Any) -> list:
+        raise AssertionError("asked without a key")
+
+    assert extract_with_model(monkeypatch, suggest, key=None)["suggestions"] == []
+
+
+def test_a_failing_model_still_sends_the_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    def suggest(*args: Any) -> list:
+        raise RuntimeError("bug")
+
+    assert extract_with_model(monkeypatch, suggest, key="sk-test")["suggestions"] == []
 
 
 def test_ignores_s3_test_event() -> None:

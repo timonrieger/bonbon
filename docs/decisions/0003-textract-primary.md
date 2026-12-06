@@ -8,7 +8,7 @@ Swiss receipts have abbreviated item names. Textract AnalyzeExpense returns norm
 
 ## Decision
 
-Textract AnalyzeExpense (synchronous, single-page documents only). The external AI API stays a fallback only if the ~20-receipt test set shows insufficient quality.
+Textract AnalyzeExpense (synchronous, single-page documents only). The external AI API stays a fallback only if the ~20-receipt test set shows insufficient quality. For categorization it did: see [0011](0011-decision-model-for-categories.md).
 
 ## Consequences
 

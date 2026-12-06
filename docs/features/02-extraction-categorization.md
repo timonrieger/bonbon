@@ -7,6 +7,7 @@
 - [x] Extracts store, date, items, unit prices and total (Textract AnalyzeExpense; accuracy is checked with the test set below)
 - [x] Two-line items: if Textract doesn't return a name, use the last line of the row's raw text (`EXPENSE_ROW`)
 - [x] Every item gets a category from the keyword rule table; no match → "Sonstiges" (rules + `categorize()` in #42; called by the database worker #38)
+- [x] A decision model suggests a category per item; it fills in "Sonstiges" and overrides a keyword when confident (≥ 0.6). Without the model, keywords only ([ADR 0011](../decisions/0011-decision-model-for-categories.md), [benchmark](../benchmark/results.md): 81.3 % on unseen receipts instead of 56.9 %)
 - [x] Manual correction of store, purchase date, total, items, prices and categories
 - [x] Corrections only update the database; nothing is trained
 - [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reaches **85.2 %** against the labels reviewed for the [benchmark](../benchmark/protocol.md), measured on the receipts the rules were tuned on. On 21 unseen receipts it's **56.9 %**; a decision model gets 81–83 % ([benchmark results](../benchmark/results.md))

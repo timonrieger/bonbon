@@ -8,8 +8,10 @@ import boto3
 import pg
 import pytest
 from bonbon.handlers.process_result import handler
+from bonbon.receipts.expense import parse_expense
 from bonbon.receipts.results import ExtractedResult, FailedResult
 from bonbon.receipts.storage import PENDING_TAG, bucket_name, receipt_key, result_key
+from bonbon.receipts.suggestions import Suggestion
 from conftest import LambdaContext
 
 MIGROS = json.loads((Path(__file__).parent / "data" / "textract_migros.json").read_text())
@@ -103,6 +105,41 @@ def test_extracted_receipt_is_done_with_items_and_keeps_its_file(
     assert categorized["Paprika Wave Chips"] == "Snacks"
     assert categorized["Bananen"] == "Sonstiges"
     assert tags(s3, household_id, receipt_id) == []
+
+
+def test_model_suggestions_fill_in_sonstiges_and_override_when_confident(
+    database: pg.Database, s3: Any, household_id: UUID
+) -> None:
+    database.set_rules([("joghurt", "Milchprodukte & Eier"), ("chips", "Getränke")])
+    receipt_id = upload(database, s3, household_id)
+    names = [item.name for item in parse_expense(MIGROS).items]
+    model = {
+        # Keyword match, model unsure: the keyword stays.
+        "MClass Joghurt Mokka": ("Getränke", 0.5),
+        # Keyword match, model confident: the model wins.
+        "Paprika Wave Chips": ("Süsswaren & Snacks", 0.9),
+        # No keyword: the model fills in, however unsure.
+        "Bananen": ("Früchte & Gemüse", 0.3),
+    }
+    suggestions: list[Suggestion | None] = [
+        Suggestion(name=name, category=model[name][0], probability=model[name][1])
+        if name in model
+        else None
+        for name in names
+    ]
+    # A suggestion made for another name (the items moved) is ignored.
+    gruyere = names.index("Le Gruyère 130g")
+    suggestions[gruyere] = Suggestion(name="Bananen", category="Teigwaren", probability=1.0)
+    message = ExtractedResult.model_validate_json(extracted(household_id, receipt_id))
+    message.suggestions = suggestions
+
+    assert invoke(message.model_dump_json()) == {"batchItemFailures": []}
+
+    categorized = {item.name: item.category for item in database.receipt(receipt_id).items}
+    assert categorized["MClass Joghurt Mokka"] == "Milchprodukte & Eier"
+    assert categorized["Paprika Wave Chips"] == "Süsswaren & Snacks"
+    assert categorized["Bananen"] == "Früchte & Gemüse"
+    assert categorized["Le Gruyère 130g"] == "Sonstiges"
 
 
 def test_same_file_in_household_is_a_duplicate_without_items(

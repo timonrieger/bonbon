@@ -9,6 +9,7 @@ from bonbon import db
 from bonbon.receipts.categories import DEFAULT_CATEGORY, categorize
 from bonbon.receipts.expense import ExtractedReceipt
 from bonbon.receipts.models import ReceiptCorrection, ReceiptItem, ReceiptSummary, month_bounds
+from bonbon.receipts.suggestions import Suggestion, choose
 
 # What the database worker did with a receipt: its new status, 'unchanged' if it had left
 # 'uploaded' already (a second delivery), 'missing' if the receipt no longer exists.
@@ -166,7 +167,11 @@ def category_names() -> list[str]:
 
 
 def finish_extracted(
-    household_id: UUID, receipt_id: UUID, file_hash: str, receipt: ExtractedReceipt
+    household_id: UUID,
+    receipt_id: UUID,
+    file_hash: str,
+    receipt: ExtractedReceipt,
+    suggestions: list[Suggestion | None] | None = None,
 ) -> WorkerOutcome:
     """Store what Textract read and set 'done', or 'duplicate' for a file already in the household.
 
@@ -177,7 +182,10 @@ def finish_extracted(
     """
     # Before the transaction: categorize() may load its rules from the database, and a query
     # that reconnects in the middle of an open transaction would lose it.
-    categories = [categorize(item.name) for item in receipt.items]
+    categories = [
+        choose(categorize(item.name), _suggestion_for(item.name, position, suggestions or []))
+        for position, item in enumerate(receipt.items)
+    ]
     with db.transaction() as conn:
         status = _lock_uploaded(conn, household_id, receipt_id)
         if status != "uploaded":
@@ -225,6 +233,14 @@ def finish_extracted(
                     category=category,
                 )
         return outcome
+
+
+def _suggestion_for(
+    name: str, position: int, suggestions: list[Suggestion | None]
+) -> Suggestion | None:
+    """The suggestion for the item at `position`, if it was made for this very name."""
+    suggestion = suggestions[position] if position < len(suggestions) else None
+    return suggestion if suggestion is not None and suggestion.name == name else None
 
 
 def finish_failed(household_id: UUID, receipt_id: UUID) -> WorkerOutcome:

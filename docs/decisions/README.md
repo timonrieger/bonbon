@@ -16,3 +16,4 @@ Template: copy an existing file. Sections: **Context**, **Decision**, **Conseque
 | [0008](0008-frontend-on-amplify-hosting.md)     | Frontend on Amplify Hosting, because CloudFront is blocked in the Learner Lab |
 | [0009](0009-manual-deploys.md)                  | Deploys stay manual, no deployment from GitHub Actions                        |
 | [0010](0010-session-scoped-query-client.md)     | One frontend QueryClient per authenticated session                            |
+| [0011](0011-decision-model-for-categories.md)   | A decision model suggests categories on top of the keyword rules              |
