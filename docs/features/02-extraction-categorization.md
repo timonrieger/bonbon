@@ -51,11 +51,11 @@
 - Amounts in Rappen, also `CHF 12.50`, `12,50`, `1'234.50`, deductions as `-1.20` or `20.00-`, and amounts followed by the VAT code Aldi, Lidl and Müller print (`8.34 A`, `9.50a`). Before that was read, such receipts lost every item.
 - Items: name from `ITEM`, else the last line of `EXPENSE_ROW`; `PRICE` is the line amount, `UNIT_PRICE` stays as printed (per kg for weighed goods, before the reduction for reduced items); quantity from `QUANTITY`, else from an «n x price» in the row text when n × price is the line amount (Lidl prints «2 x 0.69» below the item, #84), else 1. Rows without a price are left out, and so are rows that repeat a sum: a name that is only «Total», «Zwischensumme», «Subtotal» or «Dein Lidl Preis», or a row whose amount equals both the receipt total and the sum of all other rows (#84). «Total Gallenseife» stays an item.
 - A result with neither a total nor any item (e.g. a photo that isn't a receipt) ends as `failed`, not `done` (#84).
-- Category: `categorize()` from `bonbon/receipts/categories.py` (#42), called before the transaction because it loads its rules from the database once per container.
+- Category: `categorize()` from `bonbon/receipts/categories.py` (#42), called before the transaction because it loads its rules from the database once per container. `choose()` from `bonbon/receipts/suggestions.py` then applies the decision model's suggestion from the result message: it replaces «Sonstiges», and a keyword category when the model is at least 60 % sure ([ADR 0011](../decisions/0011-decision-model-for-categories.md)).
 
 **Implemented** (@Dam-Mil):
 
-- Textract Lambda: `AnalyzeExpense`, raw JSON to S3, result on the queue (#41)
+- Textract Lambda: `AnalyzeExpense`, raw JSON to S3, result on the queue (#41). It also asks `liquid/d1.3-ultra` (OpenRouter Decisions API) for a category per item, with the key from Parameter Store, 20 items per request, at most 6 s; any failure leaves the suggestions empty
 - Categorization uses a fixed list of 13 categories and keyword rules. In `categorize()`
   (`bonbon/receipts/categories.py`), the match ending furthest right wins (head noun of a German
   compound), ties broken by the longer keyword, no match → `Sonstiges` (#42). Matching is
@@ -112,7 +112,7 @@ same labelled items. The rules scored ~66 %, the model ~84 % (≈ +18 points, ab
 noise floor at n≈348). The gain comes mostly from feeding the keyword list in as extra training
 examples — «ML on receipts only» (~68 %) is level with the rules. A model in production would be a
 scope change versus the proposal (keyword-based, «nothing is trained»), so it stays a documented
-option for a team/ADR decision, not part of #83. The benchmark is a throwaway script, not in the repo.
+option for a team/ADR decision, not part of #83. The benchmark is a throwaway script, not in the repo. The later [categorization benchmark](../benchmark/results.md) chose a decision model instead, which needs no training.
 
 
 The test receipts are our own and the repo is public, so the `scrub-receipts` pre-commit hook
@@ -139,4 +139,4 @@ doesn't know. If `parse_expense()` starts reading a new field, add it to the hoo
 - Spending per category adds up the items, the month and store totals add up the receipt totals. They can differ: Textract doesn't return vouchers such as Migros Cumulus-Bons as line items (on the test receipt the items add up to 215.70, the total is 185.70). We keep both as read and check how often this happens with the test set (#24).
 
 - Textract is confirmed available in the Learner Lab (SW5 test, ~3.3 s per call, 5 calls/s limit).
-- The external AI API is only a fallback, with its key in SSM Parameter Store and a strict cost limit. Don't build it unless the test set shows Textract isn't good enough.
+- The external AI API is used for categories only, with its key in SSM Parameter Store and a spending limit on the key. Extraction stays with Textract. The benchmark showed the keyword rules alone aren't good enough on new receipts ([ADR 0011](../decisions/0011-decision-model-for-categories.md)).

@@ -92,7 +92,7 @@ PostgreSQL on RDS, database `bonbon`, schema in [`packages/api/src/bonbon/migrat
 | `join_attempts` | `id` | failed joins per user, for the rate limit |
 | `receipts` | `id` uuid | uploaded_by, status `uploaded`/`done`/`failed`/`duplicate`, file_hash, store, purchase_date, total_rappen, created_at, processed_at; `file_hash` unique per household except for duplicates and failed receipts. The S3 key is derived from household and receipt id; the raw Textract result stays in S3 |
 | `receipt_items` | (`receipt_id`, `position`) | name, quantity, unit and line amount, category (required) |
-| `categories`, `category_rules` | `id` | fixed category list and keyword rules, seeded by migrations; `Sonstiges` for items no rule matches |
+| `categories`, `category_rules` | `id` | fixed category list and keyword rules, seeded by migrations; `Sonstiges` for items no rule matches and the decision model can't place |
 | `schema_migrations` | `version` | applied migration files |
 
 Deleting a household cascades to memberships, invite codes and receipts; deleting a receipt cascades to its items. Deleting a user sets `receipts.uploaded_by` to NULL and removes their join attempts; their memberships have to be gone first. Monthly totals are computed with `GROUP BY` at query time, nothing is pre-aggregated.
