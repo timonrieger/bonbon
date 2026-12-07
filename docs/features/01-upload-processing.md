@@ -63,14 +63,17 @@ conversion, or page splitting. Unsupported documents reaching Textract use the
 existing failure handling. The receipt stores the type it was uploaded with
 (`content_type`, migration 0011; the upload URL signs exactly that type), and
 `ReceiptDetail` returns it, so the detail page picks the preview without
-requesting the file first (#78). PDFs use the browser's native viewer, with a
-new-tab link and authorized renewal; the viewer opens only on a URL fetched
-since the page opened, because a cached one may have expired and the viewer
-would show S3's error page. JPG/PNG show an image that falls back to «Die
-Vorschau ist nicht verfügbar.» when it doesn't load. Receipts uploaded before
-2026-12-06 have no stored type and are shown as images. Any https URL gets a
-preview and the «Original öffnen» link. Renewal resets the preview while keeping
-the keyboard control mounted.
+requesting the file first (#78). The original preview is hidden by default behind
+an «Originalbeleg anzeigen» toggle (#85). PDFs use the browser's native viewer,
+with a new-tab link; the viewer opens only on a URL fetched since the page opened,
+because a cached one may have expired and the viewer would show S3's error page.
+JPG/PNG show an image that falls back to «Die Vorschau ist nicht verfügbar.» when
+it doesn't load. Receipts uploaded before 2026-12-06 have no stored type and are
+shown as images. Any https URL gets a preview and the «Original öffnen» link.
+Presigned URLs are renewed automatically before expiry (at 4 of 5 minutes) while
+the preview is visible, and also when opening the preview or clicking the link
+after the URL has aged beyond that point (#85). An image load failure also triggers
+renewal.
 
 ### Backend / infrastructure — @timonrieger, @Dam-Mil
 

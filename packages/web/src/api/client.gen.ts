@@ -52,6 +52,7 @@ export type ReceiptSummary = {
     uploaded_by_name: string | null;
     created_at: string;
     possible_duplicate: boolean;
+    items_total_rappen: number | null;
 };
 export type ReceiptList = {
     receipts: ReceiptSummary[];
@@ -85,6 +86,7 @@ export type ReceiptDetail = {
     uploaded_by_name: string | null;
     created_at: string;
     possible_duplicate: boolean;
+    items_total_rappen: number | null;
     image_url: string;
     content_type: ("image/jpeg" | "image/png" | "application/pdf") | null;
     items: ReceiptItem[];

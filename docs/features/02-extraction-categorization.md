@@ -25,9 +25,14 @@
   - Validates fields locally and sends the generated `ReceiptCorrection` shape to `onSave`. Prices are entered in CHF and sent in integer Rappen, including negative amounts.
   - A refetch of the same receipt keeps unsaved edits.
   - Correction mode includes every receipt item, regardless of the read-only table pagination (#62).
+  - New item rows can be added with «Position hinzufügen»; each row can be deleted individually (#85). Both actions respect the 500-item limit.
 - The receipt detail header offers the correction action for accessible, processed (`done`) receipts. It opens the form in the items section and focuses the store field. Cancelling or saving returns focus to the header action.
 - `src/pages/ReceiptPage.tsx` saves through `updateReceipt`. The response updates the detail cache and invalidates the household's receipt lists, monthly reports and trends.
 - Before replacing items, the frontend checks the current item list against the draft's starting snapshot. A write between that check and PATCH can still overwrite a concurrent edit. Closing that window requires a backend version precondition.
+- The original image/PDF is hidden by default behind an «Originalbeleg anzeigen» toggle. The original link remains accessible when the preview is open (#85).
+- Presigned URLs are renewed automatically before they expire (at 4 of 5 minutes). An image that fails to load also triggers renewal. The manual «Original-Link erneuern» button has been removed (#85). The PDF viewer uses a cached URL for stability; the image preview follows the latest URL.
+- «Positionen prüfen» appears in the receipt list and detail view when the sum of item amounts differs from the receipt total. This is advisory only: vouchers (e.g. Cumulus-Bon) cause a legitimate gap and must not block saving (#85).
+- «Gelöschtes Konto» replaces «Unbekannt» in the «Hochgeladen von» field when the uploader's account has been deleted (i.e. `uploaded_by_name` is `null`) (#85).
 
 ### API (#26)
 
@@ -40,6 +45,7 @@
 - Item names and categories are trimmed and must not be empty; quantity > 0 (three decimals kept); positions unique; amounts may be negative.
 - The total is never computed from the items: vouchers are often not line items (see Notes).
 - One transaction; the reports sum at query time, so the dashboard shows the correction immediately.
+- `ReceiptSummary` and `ReceiptDetail` include `items_total_rappen` (sum of all item amounts, `null` when there are no items). The list endpoint computes this in a correlated subquery, avoiding N+1 requests (#85).
 
 ### Backend (`packages/api`) — @nosernoel, @Dam-Mil
 

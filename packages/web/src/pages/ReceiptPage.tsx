@@ -16,6 +16,7 @@ import {
   formatDate,
   formatRappen,
   isReceiptProcessing,
+  itemsMismatch,
   RECEIPT_POLL_ERROR_INTERVAL,
   RECEIPT_POLL_INTERVAL
 } from '@/api/receipts';
@@ -194,7 +195,6 @@ export function ReceiptPage() {
 
 function ReceiptContent({ householdId, receiptId }: { householdId: string; receiptId: string }) {
   const [editSnapshot, setEditSnapshot] = useState<ReceiptDetail | null>(null);
-  const [renewing, setRenewing] = useState(false);
   const [originalRevision, setOriginalRevision] = useState(0);
   const renewingOriginal = useRef(false);
   const editing = editSnapshot !== null;
@@ -463,7 +463,11 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
                 </div>
                 <div>
                   <dt className="text-gray-600">Hochgeladen von</dt>
-                  <dd>{data.uploaded_by_name?.trim() || 'Unbekannt'}</dd>
+                  <dd>
+                    {data.uploaded_by_name === null
+                      ? 'Gelöschtes Konto'
+                      : data.uploaded_by_name.trim() || 'Unbekannt'}
+                  </dd>
                 </div>
               </dl>
             </CardContent>
@@ -472,6 +476,12 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
           {data.possible_duplicate && (
             <p className="rounded bg-yellow-50 p-3 text-sm text-yellow-800">
               Mögliches Duplikat: Ein anderer Beleg hat dasselbe Geschäft, Kaufdatum und Total.
+            </p>
+          )}
+
+          {itemsMismatch(data) && (
+            <p className="rounded bg-yellow-50 p-3 text-sm text-yellow-800">
+              Positionen prüfen: Die Summe der Positionen stimmt nicht mit dem Total überein.
             </p>
           )}
 
@@ -487,18 +497,26 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
                   contentType={data.content_type}
                   fresh={receipt.isFetchedAfterMount}
                   processing={processing}
-                  renewing={renewing}
-                  onRenew={() => {
-                    if (renewingOriginal.current) return;
+                  onRenew={(onDone) => {
+                    if (renewingOriginal.current) {
+                      // A renewal is already in flight; notify the caller when it settles
+                      // rather than starting another. The existing refetch will call onDone
+                      // through the already-registered .then(), but we have no hook into it
+                      // here — so we simply decline and let the in-flight one complete.
+                      onDone(false);
+                      return;
+                    }
                     renewingOriginal.current = true;
-                    setRenewing(true);
                     const signal = getSessionSignal();
                     void receipt.refetch({ cancelRefetch: false }).then((result) => {
-                      if (signal.aborted) return;
-                      if (result.isSuccess && result.data)
-                        setOriginalRevision((current) => current + 1);
+                      if (signal.aborted) {
+                        onDone(false);
+                        return;
+                      }
+                      const succeeded = result.isSuccess && Boolean(result.data);
+                      if (succeeded) setOriginalRevision((current) => current + 1);
                       renewingOriginal.current = false;
-                      setRenewing(false);
+                      onDone(succeeded);
                     });
                   }}
                 />

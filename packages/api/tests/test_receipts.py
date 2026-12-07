@@ -86,6 +86,123 @@ def test_list_shows_receipts_newest_first(database: pg.Database, household_id: s
     assert first["possible_duplicate"] is False
 
 
+def test_list_items_total_rappen_is_null_without_items(
+    database: pg.Database, household_id: str
+) -> None:
+    add_receipt(database, household_id)
+    _, body = list_receipts(household_id)
+    assert body["receipts"][0]["items_total_rappen"] is None
+
+
+def test_list_items_total_rappen_is_null_after_deleting_all_items(
+    database: pg.Database, household_id: str
+) -> None:
+    item = ReceiptItem(
+        position=1,
+        name="Milch",
+        quantity=1,
+        unit_price_rappen=165,
+        amount_rappen=165,
+        category="Sonstiges",
+    )
+    receipt_id = add_receipt(database, household_id, items=[item])
+    database.sql("DELETE FROM receipt_items WHERE receipt_id = :id", id=UUID(receipt_id))
+    _, body = list_receipts(household_id)
+    assert body["receipts"][0]["items_total_rappen"] is None
+
+
+def test_list_items_total_rappen_sums_item_amounts(
+    database: pg.Database, household_id: str
+) -> None:
+    item_a = ReceiptItem(
+        position=1,
+        name="Milch",
+        quantity=1,
+        unit_price_rappen=165,
+        amount_rappen=165,
+        category="Sonstiges",
+    )
+    item_b = ReceiptItem(
+        position=2,
+        name="Brot",
+        quantity=1,
+        unit_price_rappen=None,
+        amount_rappen=250,
+        category="Sonstiges",
+    )
+    add_receipt(database, household_id, items=[item_a, item_b])
+    _, body = list_receipts(household_id)
+    assert body["receipts"][0]["items_total_rappen"] == 415
+
+
+def test_list_items_total_rappen_includes_negative_amounts(
+    database: pg.Database, household_id: str
+) -> None:
+    item_pos = ReceiptItem(
+        position=1,
+        name="Artikel",
+        quantity=1,
+        unit_price_rappen=None,
+        amount_rappen=1000,
+        category="Sonstiges",
+    )
+    item_neg = ReceiptItem(
+        position=2,
+        name="Rabatt",
+        quantity=1,
+        unit_price_rappen=None,
+        amount_rappen=-100,
+        category="Sonstiges",
+    )
+    add_receipt(database, household_id, items=[item_pos, item_neg])
+    _, body = list_receipts(household_id)
+    assert body["receipts"][0]["items_total_rappen"] == 900
+
+
+def test_detail_items_total_rappen_matches_sum(database: pg.Database, household_id: str) -> None:
+    item = ReceiptItem(
+        position=1,
+        name="Milch",
+        quantity=1,
+        unit_price_rappen=165,
+        amount_rappen=165,
+        category="Sonstiges",
+    )
+    receipt_id = add_receipt(database, household_id, items=[item])
+    _, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
+    assert body["items_total_rappen"] == 165
+
+
+def test_detail_items_total_rappen_is_null_without_items(
+    database: pg.Database, household_id: str
+) -> None:
+    receipt_id = add_receipt(database, household_id)
+    _, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
+    assert body["items_total_rappen"] is None
+
+
+def test_uploaded_by_name_is_null_after_account_deletion(
+    database: pg.Database, household_id: str
+) -> None:
+    receipt_id = add_receipt(database, household_id)
+    # Simulate account deletion: NULL out uploaded_by as the FK ON DELETE SET NULL does.
+    database.sql(
+        "UPDATE receipts SET uploaded_by = NULL WHERE id = :id",
+        id=UUID(receipt_id),
+    )
+    _, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
+    assert body["uploaded_by_name"] is None
+
+
+def test_list_uploaded_by_name_is_null_after_account_deletion(
+    database: pg.Database, household_id: str
+) -> None:
+    add_receipt(database, household_id)
+    database.sql("UPDATE receipts SET uploaded_by = NULL")
+    _, body = list_receipts(household_id)
+    assert body["receipts"][0]["uploaded_by_name"] is None
+
+
 def test_list_filters_by_month(database: pg.Database, household_id: str) -> None:
     add_receipt(database, household_id, purchase_date=date(2026, 10, 31))
     november = add_receipt(database, household_id, purchase_date=date(2026, 11, 1))

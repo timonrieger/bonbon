@@ -55,6 +55,23 @@ export function formatDate(isoDate: string | null | undefined): string {
 }
 
 /**
+ * True when the sum of a receipt's item amounts differs from its total.
+ *
+ * The receipt total must be known and the receipt must be done. The items sum
+ * is treated as zero when null (no items). A mismatch is not an error — vouchers
+ * may cause a legitimate difference — so this is advisory only.
+ */
+export function itemsMismatch(
+  receipt: Pick<ReceiptSummary, 'status' | 'total_rappen' | 'items_total_rappen'>
+): boolean {
+  return (
+    receipt.status === Status.Done &&
+    receipt.total_rappen !== null &&
+    receipt.total_rappen !== (receipt.items_total_rappen ?? 0)
+  );
+}
+
+/**
  * Upload a file directly to S3 using the presigned PUT URL from createReceipt.
  *
  * S3 presigned URLs must NOT carry an Authorization header — the credentials

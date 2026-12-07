@@ -1710,6 +1710,17 @@
             "type": "boolean",
             "title": "Possible Duplicate"
           },
+          "items_total_rappen": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items Total Rappen"
+          },
           "image_url": {
             "type": "string",
             "title": "Image Url"
@@ -1748,6 +1759,7 @@
           "uploaded_by_name",
           "created_at",
           "possible_duplicate",
+          "items_total_rappen",
           "image_url",
           "content_type",
           "items"
@@ -1884,6 +1896,17 @@
           "possible_duplicate": {
             "type": "boolean",
             "title": "Possible Duplicate"
+          },
+          "items_total_rappen": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items Total Rappen"
           }
         },
         "type": "object",
@@ -1895,7 +1918,8 @@
           "total_rappen",
           "uploaded_by_name",
           "created_at",
-          "possible_duplicate"
+          "possible_duplicate",
+          "items_total_rappen"
         ],
         "title": "ReceiptSummary"
       },
