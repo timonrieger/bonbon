@@ -52,6 +52,9 @@ class ReceiptSummary(BaseModel):
     # Another done receipt in the household has the same store, date and total. Both still
     # count; the UI points it out and the member decides (docs/features/03-dashboard.md#rules).
     possible_duplicate: bool
+    # Sum of all item amounts for this receipt; None when there are no items. Used by the UI
+    # to warn when items don't add up to the receipt total (vouchers can cause a legitimate gap).
+    items_total_rappen: int | None
 
 
 class ReceiptList(BaseModel):

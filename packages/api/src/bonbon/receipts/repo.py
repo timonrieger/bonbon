@@ -32,15 +32,18 @@ RECEIPT_DAY = "COALESCE(r.purchase_date, (r.created_at AT TIME ZONE 'Europe/Zuri
 # out (the row itself stays).
 ABANDONED = "r.status = 'uploaded' AND r.created_at < now() - interval '30 minutes'"
 
-# The last column is possible_duplicate: same store, date and total as another done receipt of
-# the household (see ReceiptSummary). Receipts missing one of the three are never flagged.
+# The last two columns are:
+# - possible_duplicate: same store, date and total as another done receipt of the household
+#   (see ReceiptSummary). Receipts missing one of the three are never flagged.
+# - items_total_rappen: sum of all item amounts; NULL when the receipt has no items.
 _SUMMARY_COLUMNS = (
     "SELECT r.id, r.status, r.store, r.purchase_date, r.total_rappen, u.display_name,"
     " r.created_at,"
     " (r.status = 'done' AND EXISTS ("
     "   SELECT 1 FROM receipts o WHERE o.household_id = r.household_id AND o.id <> r.id"
     "   AND o.status = 'done' AND o.store = r.store AND o.purchase_date = r.purchase_date"
-    "   AND o.total_rappen = r.total_rappen))"
+    "   AND o.total_rappen = r.total_rappen)),"
+    " (SELECT SUM(i.amount_rappen) FROM receipt_items i WHERE i.receipt_id = r.id)"
 )
 _SUMMARY_FROM = " FROM receipts r LEFT JOIN users u ON u.user_id = r.uploaded_by"
 SUMMARY = _SUMMARY_COLUMNS + _SUMMARY_FROM
@@ -290,7 +293,15 @@ def _lock_uploaded(
 
 
 def _summary(
-    receipt_id, status, store, purchase_date, total, uploaded_by_name, created_at, duplicate
+    receipt_id,
+    status,
+    store,
+    purchase_date,
+    total,
+    uploaded_by_name,
+    created_at,
+    duplicate,
+    items_total,
 ) -> ReceiptSummary:
     return ReceiptSummary(
         id=str(receipt_id),
@@ -301,4 +312,5 @@ def _summary(
         uploaded_by_name=uploaded_by_name,
         created_at=created_at,
         possible_duplicate=duplicate,
+        items_total_rappen=int(items_total) if items_total is not None else None,
     )

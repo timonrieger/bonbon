@@ -16,6 +16,8 @@ import {
   formatDate,
   formatRappen,
   isReceiptProcessing,
+  itemsMismatch,
+  ORIGINAL_URL_REFRESH_INTERVAL,
   RECEIPT_POLL_ERROR_INTERVAL,
   RECEIPT_POLL_INTERVAL
 } from '@/api/receipts';
@@ -194,9 +196,6 @@ export function ReceiptPage() {
 
 function ReceiptContent({ householdId, receiptId }: { householdId: string; receiptId: string }) {
   const [editSnapshot, setEditSnapshot] = useState<ReceiptDetail | null>(null);
-  const [renewing, setRenewing] = useState(false);
-  const [originalRevision, setOriginalRevision] = useState(0);
-  const renewingOriginal = useRef(false);
   const editing = editSnapshot !== null;
   const submitting = useRef(false);
   const editButton = useRef<HTMLButtonElement>(null);
@@ -248,7 +247,9 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
     retry: false,
     refetchIntervalInBackground: false,
     refetchInterval: ({ state }) => {
-      if (!state.data || !isReceiptProcessing(state.data)) return false;
+      if (!state.data) return false;
+      // A done receipt still refetches to replace its presigned original URL before it expires.
+      if (!isReceiptProcessing(state.data)) return ORIGINAL_URL_REFRESH_INTERVAL;
       return state.status === 'error' ? RECEIPT_POLL_ERROR_INTERVAL : RECEIPT_POLL_INTERVAL;
     }
   });
@@ -463,7 +464,11 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
                 </div>
                 <div>
                   <dt className="text-gray-600">Hochgeladen von</dt>
-                  <dd>{data.uploaded_by_name?.trim() || 'Unbekannt'}</dd>
+                  <dd>
+                    {data.uploaded_by_name === null
+                      ? 'Gelöschtes Konto'
+                      : data.uploaded_by_name.trim() || 'Unbekannt'}
+                  </dd>
                 </div>
               </dl>
             </CardContent>
@@ -475,6 +480,12 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
             </p>
           )}
 
+          {itemsMismatch(data) && (
+            <p className="rounded bg-yellow-50 p-3 text-sm text-yellow-800">
+              Positionen prüfen: Die Summe der Positionen stimmt nicht mit dem Total überein.
+            </p>
+          )}
+
           <section aria-labelledby="receipt-image-heading">
             <Card>
               <CardHeader>
@@ -482,25 +493,10 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
               </CardHeader>
               <CardContent className="min-w-0">
                 <ReceiptOriginal
-                  revision={originalRevision}
                   url={data.image_url}
                   contentType={data.content_type}
                   fresh={receipt.isFetchedAfterMount}
                   processing={processing}
-                  renewing={renewing}
-                  onRenew={() => {
-                    if (renewingOriginal.current) return;
-                    renewingOriginal.current = true;
-                    setRenewing(true);
-                    const signal = getSessionSignal();
-                    void receipt.refetch({ cancelRefetch: false }).then((result) => {
-                      if (signal.aborted) return;
-                      if (result.isSuccess && result.data)
-                        setOriginalRevision((current) => current + 1);
-                      renewingOriginal.current = false;
-                      setRenewing(false);
-                    });
-                  }}
                 />
               </CardContent>
             </Card>

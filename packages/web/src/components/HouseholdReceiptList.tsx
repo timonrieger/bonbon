@@ -7,6 +7,7 @@ import {
   formatRappen,
   formatUploadTimestamp,
   isReceiptProcessing,
+  itemsMismatch,
   RECEIPT_POLL_ERROR_INTERVAL,
   RECEIPT_POLL_INTERVAL
 } from '@/api/receipts';
@@ -208,6 +209,11 @@ export function ReceiptRows({
                 {receipt.possible_duplicate && (
                   <span className="self-start rounded bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-800">
                     Mögliches Duplikat
+                  </span>
+                )}
+                {itemsMismatch(receipt) && (
+                  <span className="self-start rounded bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-800">
+                    Positionen prüfen
                   </span>
                 )}
               </div>

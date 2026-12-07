@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ContentType, type ReceiptDetail } from '@/api';
-import { buttonStyles } from '@/components/buttonStyles';
+import { Button } from '@/components/ui/button';
 
 // The URL comes from our own API (a presigned S3 GET). Any https form of it works (regional,
 // dualstack, accelerate); no credentials or port, so it can't smuggle a login into the request.
@@ -14,6 +14,8 @@ function ReceiptImage({ url, processing }: { url: string; processing: boolean })
   const [initialUrl] = useState(url);
   const [loadedUrl, setLoadedUrl] = useState<string>();
   const [failedUrl, setFailedUrl] = useState<string>();
+  // A failed URL is retried once the next refetch brings a new one, so an expired URL recovers
+  // and a file that can never load costs one attempt per refetch, not a loop.
   const previewUrl = loadedUrl ?? (processing ? initialUrl : url);
   if (failedUrl === previewUrl || !isOriginalUrl(previewUrl)) {
     return (
@@ -51,15 +53,13 @@ function ReceiptPdfFrame({ url }: { url: string }) {
 }
 
 export function ReceiptOriginal({
-  revision,
   url,
   contentType,
   fresh,
-  processing,
-  renewing,
-  onRenew
+  processing
 }: {
-  revision: number;
+  // Kept current by the detail query's refetch (ORIGINAL_URL_REFRESH_INTERVAL), so the link
+  // and a newly opened preview always get a live URL.
   url: ReceiptDetail['image_url'];
   // As uploaded; null for receipts from before it was stored (#78), shown as an image.
   contentType: ReceiptDetail['content_type'];
@@ -68,34 +68,32 @@ export function ReceiptOriginal({
   // error page. An image notices the failed load and shows the message instead.
   fresh: boolean;
   processing: boolean;
-  renewing: boolean;
-  onRenew: () => void;
 }) {
   const usable = isOriginalUrl(url);
   const pdf = contentType === ContentType.ApplicationPdf;
+  const [visible, setVisible] = useState(false);
   return (
     <div className="flex flex-col items-start gap-2">
-      <div role="status" className="text-sm text-gray-600">
-        {!usable && 'Die Vorschau ist nicht verfügbar.'}
-        {usable && pdf && !fresh && 'Das Original wird geladen…'}
-      </div>
-      {usable && pdf && fresh && <ReceiptPdfFrame key={revision} url={url} />}
-      {usable && !pdf && <ReceiptImage key={revision} url={url} processing={processing} />}
-      <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" aria-expanded={visible} onClick={() => setVisible((v) => !v)}>
+          {visible ? 'Originalbeleg ausblenden' : 'Originalbeleg anzeigen'}
+        </Button>
         {usable && (
-          <a href={url} target="_blank" rel="noopener noreferrer" className="underline">
+          <a href={url} target="_blank" rel="noopener noreferrer" className="text-sm underline">
             {pdf ? 'PDF öffnen' : 'Original öffnen'} <span className="sr-only">(neuer Tab)</span>
           </a>
         )}
-        <button
-          type="button"
-          aria-disabled={renewing}
-          onClick={onRenew}
-          className={`${buttonStyles.text} aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
-        >
-          {renewing ? 'Link wird erneuert…' : 'Original-Link erneuern'}
-        </button>
       </div>
+      {visible && (
+        <>
+          <div role="status" className="text-sm text-gray-600">
+            {!usable && 'Die Vorschau ist nicht verfügbar.'}
+            {usable && pdf && !fresh && 'Das Original wird geladen…'}
+          </div>
+          {usable && pdf && fresh && <ReceiptPdfFrame url={url} />}
+          {usable && !pdf && <ReceiptImage url={url} processing={processing} />}
+        </>
+      )}
     </div>
   );
 }

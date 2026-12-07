@@ -8,6 +8,9 @@ import { type ReceiptSummary, type ReceiptUpload, Status } from '@/api';
 
 export const RECEIPT_POLL_INTERVAL = 3_000;
 export const RECEIPT_POLL_ERROR_INTERVAL = 15_000;
+// Presigned original URLs last 5 minutes (IMAGE_URL_EXPIRES_IN in the receipts routes); the
+// detail page refetches a minute before that so its link and preview never get a dead one.
+export const ORIGINAL_URL_REFRESH_INTERVAL = 4 * 60_000;
 const ABANDONED_UPLOAD_AGE = 30 * 60_000;
 
 export function isReceiptProcessing(
@@ -52,6 +55,23 @@ export function formatDate(isoDate: string | null | undefined): string {
     year: 'numeric',
     timeZone: 'UTC'
   }).format(date);
+}
+
+/**
+ * True when the sum of a receipt's item amounts differs from its total.
+ *
+ * The receipt total must be known and the receipt must be done. The items sum
+ * is treated as zero when null (no items). A mismatch is not an error — vouchers
+ * may cause a legitimate difference — so this is advisory only.
+ */
+export function itemsMismatch(
+  receipt: Pick<ReceiptSummary, 'status' | 'total_rappen' | 'items_total_rappen'>
+): boolean {
+  return (
+    receipt.status === Status.Done &&
+    receipt.total_rappen !== null &&
+    receipt.total_rappen !== (receipt.items_total_rappen ?? 0)
+  );
 }
 
 /**

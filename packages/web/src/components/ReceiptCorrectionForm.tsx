@@ -1,5 +1,7 @@
+import { Plus, Trash2 } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ItemCorrection, ReceiptCorrection, ReceiptDetail } from '@/api';
+import { Button } from '@/components/ui/button';
 
 type ItemDraft = Pick<ItemCorrection, 'position' | 'name' | 'category'> & {
   quantity: string;
@@ -19,6 +21,8 @@ type ItemErrors = Partial<Record<ItemField, string>>;
 type FormErrors = Partial<Record<'store' | 'date' | 'total' | 'items', string>> & {
   rows: Record<number, ItemErrors>;
 };
+
+const MAX_ITEMS = 500;
 
 const amountError =
   'Gib einen CHF-Betrag mit höchstens zwei Dezimalstellen ein (maximal ±1 Million CHF).';
@@ -64,6 +68,11 @@ function receiptToDraft(receipt: ReceiptDetail): Draft {
   };
 }
 
+/** Return the next unused position for a new item. */
+function nextPosition(items: ItemDraft[]): number {
+  return items.length === 0 ? 1 : Math.max(...items.map((i) => i.position)) + 1;
+}
+
 function buildCorrection(draft: Draft, original: Draft, categories: readonly string[]) {
   const correction: ReceiptCorrection = {};
   const errors: FormErrors = { rows: {} };
@@ -93,8 +102,8 @@ function buildCorrection(draft: Draft, original: Draft, categories: readonly str
 
   // A header-only PATCH keeps the original items, including older API data.
   if (JSON.stringify(draft.items) !== JSON.stringify(original.items)) {
-    if (draft.items.length > 500)
-      errors.items = 'Es können höchstens 500 Positionen gespeichert werden.';
+    if (draft.items.length > MAX_ITEMS)
+      errors.items = `Es können höchstens ${MAX_ITEMS} Positionen gespeichert werden.`;
     const items: ItemCorrection[] = [];
     for (const item of draft.items) {
       const row: ItemErrors = {};
@@ -153,13 +162,15 @@ function ItemRow({
   baseId,
   categories,
   errors,
-  onChange
+  onChange,
+  onDelete
 }: {
   item: ItemDraft;
   baseId: string;
   categories: readonly string[];
   errors?: ItemErrors;
   onChange: (field: ItemField, value: string) => void;
+  onDelete: () => void;
 }) {
   const rowId = `${baseId}-item-${item.position}`;
   const categoryId = `${rowId}-category`;
@@ -210,6 +221,17 @@ function ItemRow({
         </select>
         <FieldError id={`${categoryId}-error`} error={errors?.category} />
       </td>
+      <td className="p-2">
+        <Button
+          type="button"
+          variant="destructiveOutline"
+          size="icon"
+          onClick={onDelete}
+          aria-label={`Position ${item.position} löschen`}
+        >
+          <Trash2 className="size-4" aria-hidden="true" />
+        </Button>
+      </td>
     </tr>
   );
 }
@@ -248,6 +270,35 @@ export function ReceiptCorrectionForm({
     if (!canSave || isSaving || !dirty) return;
     setSubmitted(true);
     if (result.valid) onSave(result.correction);
+  }
+
+  function addItem() {
+    if (draft.items.length >= MAX_ITEMS) return;
+    const position = nextPosition(draft.items);
+    // Prefer 'Sonstiges' as a neutral default so the user rarely has to touch the category.
+    // Fall back to the first available category, or '' which forces an explicit selection.
+    const defaultCategory = categories.includes('Sonstiges') ? 'Sonstiges' : (categories[0] ?? '');
+    setDraft({
+      ...draft,
+      items: [
+        ...draft.items,
+        {
+          position,
+          name: '',
+          quantity: '1',
+          unitPrice: '',
+          amount: '',
+          category: defaultCategory
+        }
+      ]
+    });
+  }
+
+  function deleteItem(index: number) {
+    setDraft({
+      ...draft,
+      items: draft.items.filter((_, i) => i !== index)
+    });
   }
 
   return (
@@ -303,6 +354,9 @@ export function ReceiptCorrectionForm({
                   <th scope="col" className="p-2">
                     Kategorie
                   </th>
+                  <th scope="col" className="p-2">
+                    <span className="sr-only">Aktionen</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -321,6 +375,7 @@ export function ReceiptCorrectionForm({
                         )
                       })
                     }
+                    onDelete={() => deleteItem(index)}
                   />
                 ))}
               </tbody>
@@ -331,22 +386,30 @@ export function ReceiptCorrectionForm({
         )}
         <FieldError id={`${baseId}-items-error`} error={errors.items} />
 
+        <div className="mt-3">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={draft.items.length >= MAX_ITEMS}
+            onClick={addItem}
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            Position hinzufügen
+          </Button>
+        </div>
+
         {submitted && !result.valid && (
           <p role="alert" className="mt-4 text-sm text-red-700">
             Prüfe die markierten Eingaben.
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-3">
-          <button
-            type="submit"
-            disabled={!canSave || !dirty || isSaving}
-            className="rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
-          >
+          <Button type="submit" variant="default" disabled={!canSave || !dirty || isSaving}>
             {isSaving ? 'Wird gespeichert…' : 'Korrekturen speichern'}
-          </button>
-          <button type="button" onClick={onCancel} className="rounded border px-4 py-2 text-sm">
+          </Button>
+          <Button type="button" variant="outline" onClick={onCancel}>
             Abbrechen
-          </button>
+          </Button>
         </div>
       </fieldset>
     </form>

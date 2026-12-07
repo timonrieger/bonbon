@@ -51,7 +51,8 @@
 `3531026`) verified all three cases. A sole member with a receipt was fully
 deleted in 6 s, with the household and its S3 files gone and then the Cognito
 user. The owner of a shared household was deleted in under 1 s; the other member
-became owner, and the receipt stayed with uploader `null` («Unbekannt», #85). A
+became owner, and the receipt stayed with uploader `null` (then shown as
+«Unbekannt», since #85 as «Gelöschtes Konto»). A
 user without a household was deleted in 4 s. The deletion DLQ stayed empty and
 the alarm `OK`. The preview in the dialog then reloaded on every tab focus and
 briefly disabled the buttons; #86 fixed that, and on 2026-12-02 a manual Firefox

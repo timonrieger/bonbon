@@ -56,7 +56,7 @@ components as props.
   inline actions. An icon-only button needs `size="icon"` and an accessible name.
   For navigation, use `<Button asChild><Link to="…">…</Link></Button>` or apply
   `buttonVariants` to the link. A focusable `aria-disabled` action needs a
-  handler that guards activation, as in original-document URL renewal.
+  handler that guards activation.
 - `components/buttonStyles.ts` maps the seven legacy class names to the same
   variants. Remove the adapter once its last consumer has migrated.
 - `Input` accepts native attributes and refs. Keep labels, validation messages,
