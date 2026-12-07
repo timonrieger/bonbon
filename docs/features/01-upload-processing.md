@@ -70,10 +70,11 @@ because a cached one may have expired and the viewer would show S3's error page.
 JPG/PNG show an image that falls back to «Die Vorschau ist nicht verfügbar.» when
 it doesn't load. Receipts uploaded before 2026-12-06 have no stored type and are
 shown as images. Any https URL gets a preview and the «Original öffnen» link.
-Presigned URLs are renewed automatically before expiry (at 4 of 5 minutes) while
-the preview is visible, and also when opening the preview or clicking the link
-after the URL has aged beyond that point (#85). An image load failure also triggers
-renewal.
+Presigned URLs last 5 minutes, so the open detail page refetches the receipt
+every 4 minutes (paused in hidden tabs, refetched on return), which keeps the link
+and a newly opened preview on a live URL; there is no manual renewal (#85). An
+open PDF viewer and a loaded image keep the URL they loaded with, so a refetch
+doesn't reload them. An image that failed tries again with the next URL.
 
 ### Backend / infrastructure — @timonrieger, @Dam-Mil
 

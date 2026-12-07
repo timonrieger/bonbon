@@ -113,7 +113,7 @@ function buildCorrection(draft: Draft, original: Draft, categories: readonly str
       const amount = toMoney(item.amount);
       if (!name || [...name].length > 200) row.name = 'Gib 1 bis 200 Zeichen ein.';
       if (Number.isNaN(quantity))
-        row.quantity = "Erlaubt sind 0.001 bis 9'999'999.999 mit höchstens drei Dezimalstellen.";
+        row.quantity = 'Erlaubt sind 0.001 bis 9’999’999.999 mit höchstens drei Dezimalstellen.';
       if (Number.isNaN(unitPrice)) row.unitPrice = amountError;
       if (amount === null || Number.isNaN(amount)) row.amount = amountError;
       if (!categories.includes(item.category)) row.category = 'Wähle eine verfügbare Kategorie.';

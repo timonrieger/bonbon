@@ -184,12 +184,8 @@ def test_detail_items_total_rappen_is_null_without_items(
 def test_uploaded_by_name_is_null_after_account_deletion(
     database: pg.Database, household_id: str
 ) -> None:
-    receipt_id = add_receipt(database, household_id)
-    # Simulate account deletion: NULL out uploaded_by as the FK ON DELETE SET NULL does.
-    database.sql(
-        "UPDATE receipts SET uploaded_by = NULL WHERE id = :id",
-        id=UUID(receipt_id),
-    )
+    # Account deletion leaves uploaded_by NULL (ON DELETE SET NULL).
+    receipt_id = str(database.add_receipt(UUID(household_id), None, status="done"))
     _, body = api_request(handler, "GET", f"/households/{household_id}/receipts/{receipt_id}")
     assert body["uploaded_by_name"] is None
 
@@ -197,8 +193,7 @@ def test_uploaded_by_name_is_null_after_account_deletion(
 def test_list_uploaded_by_name_is_null_after_account_deletion(
     database: pg.Database, household_id: str
 ) -> None:
-    add_receipt(database, household_id)
-    database.sql("UPDATE receipts SET uploaded_by = NULL")
+    database.add_receipt(UUID(household_id), None, status="done")
     _, body = list_receipts(household_id)
     assert body["receipts"][0]["uploaded_by_name"] is None
 

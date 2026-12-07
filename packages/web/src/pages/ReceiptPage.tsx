@@ -17,6 +17,7 @@ import {
   formatRappen,
   isReceiptProcessing,
   itemsMismatch,
+  ORIGINAL_URL_REFRESH_INTERVAL,
   RECEIPT_POLL_ERROR_INTERVAL,
   RECEIPT_POLL_INTERVAL
 } from '@/api/receipts';
@@ -195,8 +196,6 @@ export function ReceiptPage() {
 
 function ReceiptContent({ householdId, receiptId }: { householdId: string; receiptId: string }) {
   const [editSnapshot, setEditSnapshot] = useState<ReceiptDetail | null>(null);
-  const [originalRevision, setOriginalRevision] = useState(0);
-  const renewingOriginal = useRef(false);
   const editing = editSnapshot !== null;
   const submitting = useRef(false);
   const editButton = useRef<HTMLButtonElement>(null);
@@ -248,7 +247,9 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
     retry: false,
     refetchIntervalInBackground: false,
     refetchInterval: ({ state }) => {
-      if (!state.data || !isReceiptProcessing(state.data)) return false;
+      if (!state.data) return false;
+      // A done receipt still refetches to replace its presigned original URL before it expires.
+      if (!isReceiptProcessing(state.data)) return ORIGINAL_URL_REFRESH_INTERVAL;
       return state.status === 'error' ? RECEIPT_POLL_ERROR_INTERVAL : RECEIPT_POLL_INTERVAL;
     }
   });
@@ -492,33 +493,10 @@ function ReceiptContent({ householdId, receiptId }: { householdId: string; recei
               </CardHeader>
               <CardContent className="min-w-0">
                 <ReceiptOriginal
-                  revision={originalRevision}
                   url={data.image_url}
                   contentType={data.content_type}
                   fresh={receipt.isFetchedAfterMount}
                   processing={processing}
-                  onRenew={(onDone) => {
-                    if (renewingOriginal.current) {
-                      // A renewal is already in flight; notify the caller when it settles
-                      // rather than starting another. The existing refetch will call onDone
-                      // through the already-registered .then(), but we have no hook into it
-                      // here — so we simply decline and let the in-flight one complete.
-                      onDone(false);
-                      return;
-                    }
-                    renewingOriginal.current = true;
-                    const signal = getSessionSignal();
-                    void receipt.refetch({ cancelRefetch: false }).then((result) => {
-                      if (signal.aborted) {
-                        onDone(false);
-                        return;
-                      }
-                      const succeeded = result.isSuccess && Boolean(result.data);
-                      if (succeeded) setOriginalRevision((current) => current + 1);
-                      renewingOriginal.current = false;
-                      onDone(succeeded);
-                    });
-                  }}
                 />
               </CardContent>
             </Card>

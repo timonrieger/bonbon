@@ -8,6 +8,9 @@ import { type ReceiptSummary, type ReceiptUpload, Status } from '@/api';
 
 export const RECEIPT_POLL_INTERVAL = 3_000;
 export const RECEIPT_POLL_ERROR_INTERVAL = 15_000;
+// Presigned original URLs last 5 minutes (IMAGE_URL_EXPIRES_IN in the receipts routes); the
+// detail page refetches a minute before that so its link and preview never get a dead one.
+export const ORIGINAL_URL_REFRESH_INTERVAL = 4 * 60_000;
 const ABANDONED_UPLOAD_AGE = 30 * 60_000;
 
 export function isReceiptProcessing(

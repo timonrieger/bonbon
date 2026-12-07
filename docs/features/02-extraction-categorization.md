@@ -9,6 +9,7 @@
 - [x] Every item gets a category from the keyword rule table; no match → "Sonstiges" (rules + `categorize()` in #42; called by the database worker #38)
 - [x] A decision model suggests a category per item; it fills in "Sonstiges" and overrides a keyword when confident (≥ 0.6). Without the model, keywords only ([ADR 0011](../decisions/0011-decision-model-for-categories.md), [benchmark](../benchmark/results.md): 81.3 % on unseen receipts instead of 56.9 %)
 - [x] Manual correction of store, purchase date, total, items, prices and categories
+- [x] The correction form adds a missed item and deletes a single item; «Positionen prüfen» flags a receipt whose items don't add up to its total (#85)
 - [x] Corrections only update the database; nothing is trained
 - [x] Test set of ~20 real receipts (#34); categorisation measured separately from the OCR read-rate. Categorisation reaches **85.2 %** against the labels reviewed for the [benchmark](../benchmark/protocol.md), measured on the receipts the rules were tuned on. On 21 unseen receipts it's **56.9 %**; a decision model gets 81–83 % ([benchmark results](../benchmark/results.md))
 
@@ -29,8 +30,7 @@
 - The receipt detail header offers the correction action for accessible, processed (`done`) receipts. It opens the form in the items section and focuses the store field. Cancelling or saving returns focus to the header action.
 - `src/pages/ReceiptPage.tsx` saves through `updateReceipt`. The response updates the detail cache and invalidates the household's receipt lists, monthly reports and trends.
 - Before replacing items, the frontend checks the current item list against the draft's starting snapshot. A write between that check and PATCH can still overwrite a concurrent edit. Closing that window requires a backend version precondition.
-- The original image/PDF is hidden by default behind an «Originalbeleg anzeigen» toggle. The original link remains accessible when the preview is open (#85).
-- Presigned URLs are renewed automatically before they expire (at 4 of 5 minutes). An image that fails to load also triggers renewal. The manual «Original-Link erneuern» button has been removed (#85). The PDF viewer uses a cached URL for stability; the image preview follows the latest URL.
+- The original image/PDF is hidden behind an «Originalbeleg anzeigen» toggle, and its URL is refreshed automatically; see [01 Upload & processing](01-upload-processing.md#implementation-status) (#85).
 - «Positionen prüfen» appears in the receipt list and detail view when the sum of item amounts differs from the receipt total. This is advisory only: vouchers (e.g. Cumulus-Bon) cause a legitimate gap and must not block saving (#85).
 - «Gelöschtes Konto» replaces «Unbekannt» in the «Hochgeladen von» field when the uploader's account has been deleted (i.e. `uploaded_by_name` is `null`) (#85).
 
@@ -132,7 +132,7 @@ doesn't know. If `parse_expense()` starts reading a new field, add it to the hoo
 
 - For #62, the desktop and mobile pagination fixture passed the correction scenario starting on page 3. The form showed all 41 items, the PATCH preserved the complete ordered list with the last item corrected, and saving or cancelling returned to page 1. See [dashboard verification](03-dashboard.md#verification).
 - On 2026-11-20, a separate manual test on the live `bonbon-dev` stack verified that a processed Migros receipt showed a purchase date of 09.05.2018 and a total of CHF 26.00. The detail view displayed the original image and extracted items.
-- On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) with real Migros, Coop and Lidl receipts got store, date and total right on every receipt. Corrections from the detail page reached the dashboard right away. Item-level problems found there are tracked in #84 (subtotal line as an item, lost quantity on `2 x` lines, branch instead of chain name) and #83 (categories). On a slightly tilted phone photo, Textract paired item names with neighbouring prices (#85 adds a hint).
+- On 2026-11-30, the end-to-end test on `bonbon-prod` (commit `3531026`) with real Migros, Coop and Lidl receipts got store, date and total right on every receipt. Corrections from the detail page reached the dashboard right away. Item-level problems found there are tracked in #84 (subtotal line as an item, lost quantity on `2 x` lines, branch instead of chain name) and #83 (categories). On a slightly tilted phone photo, Textract paired item names with neighbouring prices (#85 added the «Positionen prüfen» hint).
 - An item category was corrected through the live PATCH API. The correction persisted after a full browser reload and appeared in the [dashboard](03-dashboard.md#verification).
 - For #61, the developer confirmed successful desktop and mobile browser tests, including keyboard activation of the header action. A manual browser fixture (removed on 2026-12-05) covered header layout and access for non-uploaders, keyboard activation and focus after cancellation, focus after a successful save, processing and failed states, and denied or revoked household access.
 
